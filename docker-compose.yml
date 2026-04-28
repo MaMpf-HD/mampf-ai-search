@@ -1,22 +1,19 @@
-version: '3.8'
-
 services:
   api:
     build: 
       context: .
       dockerfile: Dockerfile
     volumes:
-      # Mount the local directory into the container so edits show up instantly
       - .:/workspace
-    # Command to keep the container running indefinitely so VS Code can attach
     command: sleep infinity
     ports:
       - "8000:8000"
     depends_on:
       - db
+      - embedder
+      - reranker
 
   db:
-    # We need pgvector for the semantic dense embeddings
     image: ankane/pgvector:latest
     environment:
       POSTGRES_USER: mampf
@@ -26,6 +23,41 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+  
+  embedder:
+    image: vllm/vllm-openai-cpu:latest-x86_64
+    command: >
+      BAAI/bge-m3 
+      --host 0.0.0.0
+      --port 8001
+      --gpu-memory-utilization 0.1
+      --max-model-len 1024
+    ports:
+      - "8001:8001"
+    shm_size: '4gb'
+    cap_add:
+      - SYS_NICE
+    volumes:
+      - huggingface_cache:/root/.cache/huggingface
+
+  reranker:
+    image: vllm/vllm-openai-cpu:latest-x86_64
+    command: >
+      BAAI/bge-reranker-v2-m3 
+      --host 0.0.0.0
+      --port 8002
+      --gpu-memory-utilization 0.1
+      --max-model-len 1024
+    ports:
+      - "8002:8002"
+    shm_size: '4gb'
+    cap_add:
+      - SYS_NICE
+    volumes:
+      - huggingface_cache:/root/.cache/huggingface
+    depends_on:
+      - embedder
 
 volumes:
   postgres_data:
+  huggingface_cache:
