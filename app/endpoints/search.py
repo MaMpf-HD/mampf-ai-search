@@ -1,8 +1,11 @@
 import logging
 
 from fastapi import APIRouter, Depends
-from app.core.deps import get_http_client
+from app.core.deps import get_openai_client
+from app.core.config import Settings
 from app.models.schemas import SearchRequest
+
+from openai import AsyncOpenAI
 
 logger = logging.getLogger(__name__)
 
@@ -11,16 +14,16 @@ router = APIRouter()
 @router.post("/search")
 async def search_endpoint(
     request: SearchRequest,
-    http_client = Depends(get_http_client)
+    openai_client: AsyncOpenAI = Depends(get_openai_client)
     ):
 
-    response = await http_client.post(
-        "http://embedder:8001/v1/embeddings",
-        json={"model": "BAAI/bge-m3", "input": request.query},
-        timeout=10.0
+    response = await openai_client.embeddings.create(
+        model=Settings.EMBEDDING_MODEL_NAME,
+        input=request.query,
+        timeout=Settings.EMBEDDING_SINGLE_TIMEOUT
     )
     
     logger.info(f"Received search request: {request.query}")
-    logger.info(f"Embedding response: {response.json()}")
+    logger.info(f"Embedding response: {response.data}")
     
     return {"status": "success"}

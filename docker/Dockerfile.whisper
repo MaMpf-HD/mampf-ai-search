@@ -1,0 +1,16 @@
+FROM nvcr.io/nvidia/pytorch:24.03-py3
+
+RUN apt-get update && apt-get install -y \
+    ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install whisperx rq
+
+WORKDIR /app
+
+COPY worker.py .
+
+# Pre-download models to the image
+RUN python -c "import whisperx; whisperx.load_model('large-v3', 'cuda')"
+
+CMD ["python", "../app/services/ingest-worker.py"]

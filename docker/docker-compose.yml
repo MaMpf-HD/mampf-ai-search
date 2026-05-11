@@ -12,6 +12,25 @@ services:
       - db
       - embedder
       - reranker
+  
+  whisper:
+    build:
+      context: .
+      dockerfile: Dockerfile.whisper
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    depends_on:
+      - redis 
+      
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
 
   db:
     image: ankane/pgvector:latest

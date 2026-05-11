@@ -1,10 +1,14 @@
-import httpx
 import logging
+
+from openai import AsyncOpenAI
+from redis import Redis
+from rq import Queue
 
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 
 from app.endpoints import ingest, search
+from app.core.config import settings
 
 logging.basicConfig(
     level=logging.INFO,
@@ -15,9 +19,25 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.http_client = httpx.AsyncClient()
+    # Initialize the AsyncOpenAI client
+    app.state.openai_client = AsyncOpenAI(
+        base_url=settings.EMBEDDING_BASE_URL,
+        api_key="local"  # Dummy key for local embedder
+    )
+    
+    app.state.redis_conn = Redis(host=settings.REDIS_HOST, port=settings.REDIS_PORT)
+    
+    app.state.transcription_queue = Queue(
+            settings.TRANSCRIPTION_QUEUE_NAME,
+            connection=app.state.redis_conn,
+            default_timeout=settings.JOB_TIMEOUT_SECONDS
+            )
+    
+    
     yield
-    await app.state.http_client.aclose()
+    
+    app.state.redis_conn.close()
+    await app.state.openai_client.close()
 
 app = FastAPI(title="MaMpfsearch API", lifespan=lifespan)
 
