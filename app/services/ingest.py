@@ -3,8 +3,9 @@ from __future__ import annotations
 import os
 import logging
 from pathlib import Path
-from typing import Dict, TYPE_CHECKING
+from typing import Dict, List, TYPE_CHECKING
 
+from app.models.schemas import Chunk, ChunkWithEmbedding
 from app.services.whisper import transcribe_lecture
 from app.services.chunking import chunk_lecture
 from app.services.embedding import embed_lecture
@@ -14,6 +15,7 @@ from app.core.exceptions import TranscriptionError, ChunkingError, EmbeddingErro
 # Only import for type checking, not imported on actual execution
 if TYPE_CHECKING:
     from whisperx.asr import FasterWhisperPipeline
+    from whisperx.schema import SingleWordSegment
     from openai import OpenAI
 
 logger = logging.getLogger(__name__)
@@ -29,11 +31,11 @@ def ingest_lecture_pipeline(lecture_id: str,
     srt_path = f"/workspace/data/{lecture_id}.srt"
     
     try:
-        word_segments = transcribe_lecture(video_url, audio_path, srt_path, whisper_model, whisper_device)
+        word_segments: List[SingleWordSegment] = transcribe_lecture(video_url, audio_path, srt_path, whisper_model, whisper_device)
         
-        chunks = chunk_lecture(word_segments)
+        chunks: List[Chunk] = chunk_lecture(word_segments)
         
-        vectors = embed_lecture(chunks, embedding_client)
+        vectors: List[ChunkWithEmbedding] = embed_lecture(chunks, embedding_client)
         
         insert_db(lecture_id, metadata, chunks, vectors)
         

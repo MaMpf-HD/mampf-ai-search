@@ -1,3 +1,5 @@
+from typing import List
+
 import whisperx
 import subprocess
 import gc
@@ -6,13 +8,12 @@ import logging
 from whisperx.utils import get_writer
 from whisperx.schema import (
     AlignedTranscriptionResult,
-    SingleAlignedSegment,
     SingleWordSegment,
 )
 
-logger = logging.getLogger(__name__)
+logger: logging.Logger = logging.getLogger(__name__)
 
-def transcribe_lecture(video_url, audio_path, srt_path, model, device):
+def transcribe_lecture(video_url, audio_path, srt_path, model, device) -> List[SingleWordSegment]:
     
     logger.info(f"Starting transcription for video: {video_url}")
     
@@ -59,41 +60,36 @@ def transcribe_lecture(video_url, audio_path, srt_path, model, device):
     # Removes file extension from srt_path for the writer
     writer(aligned_result, audio_path.split('/')[-1].replace('.wav', ''), {})
 
-    words = []
-    
+    all_words: List[SingleWordSegment] = []
+    # Not all words have a timestamp for cases where alignment is uncertain.
+    # To ensure that every word has one, we approximate missing timestamps based on the nearest words with timestamp.
     for segment in aligned_result["segments"]:
         s_start, s_end = segment["start"], segment["end"]
-        seg_words = segment.get("words", [])
+        seg_words: List[SingleWordSegment] = segment.get("words", [])
 
         for i, word in enumerate(seg_words):
             # Best case: Timestamps exist
             if "start" in word and "end" in word:
-                words.append({
-                    "word": word["word"],
-                    "start": word["start"],
-                    "end": word["end"]
-                })
+                all_words.append(word)
                 continue
 
-            # Fallback Path: Use timestamps of nearest words in segment (if not on boundary)
+            # Fallback: Use timestamps of nearest words in segment (if not on boundary)
             # Look back for the nearest 'end'
-            start_time = s_start
+            start_time: float = s_start
             for j in range(i - 1, -1, -1):
                 if "end" in seg_words[j]:
                     start_time = seg_words[j]["end"]
                     break
             
             # Look forward for the nearest 'start'
-            end_time = s_end
+            end_time: float = s_end
             for j in range(i + 1, len(seg_words)):
                 if "start" in seg_words[j]:
                     end_time = seg_words[j]["start"]
                     break
 
-            words.append({
-                "word": word["word"],
-                "start": start_time,
-                "end": end_time
-            })
+            word["start"] = start_time
+            word["end"] = end_time
+            all_words.append(word)
 
-    return words
+    return all_words

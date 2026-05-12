@@ -1,8 +1,13 @@
+from __future__ import annotations
+
 import logging
 
 from app.core.config import settings
 from app.models.schemas import SingleWordSegment, Chunk
-from typing import TypedDict, List
+from typing import TypedDict, List, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from whisperx.schema import SingleWordSegment
 
     
 logger = logging.getLogger(__name__)
@@ -14,21 +19,21 @@ def chunk_lecture(word_segments: List[SingleWordSegment],
                   overlap_chunk_size: int =settings.OVERLAP_CHUNK_SIZE) -> List[Chunk]:
     
     chunks = []
-    current_words = [] 
+    current_words: List[SingleWordSegment] = [] 
     
-    for i, word_segment in enumerate(word_segments):
-        current_words.append(word_segment)
+    for i, word_data in enumerate(word_segments):
+        current_words.append(word_data)
         
         if len(current_words) < target_chunk_size:
             continue
 
-        if word_segment['word'].strip().endswith(('.', '?', '!')) or len(current_words) >= max_chunk_size:
+        if word_data['word'].strip().endswith(('.', '?', '!')) or len(current_words) >= max_chunk_size:
             chunk_text = " ".join([w["word"] for w in current_words])
             chunks.append(
                 Chunk(
                     text=chunk_text.strip(),
-                    start=current_words[0].start,
-                    end=current_words[-1].end,
+                    start=current_words[0]["start"],
+                    end=current_words[-1]["end"],
                     index=len(chunks)
                 )
             )
@@ -41,9 +46,10 @@ def chunk_lecture(word_segments: List[SingleWordSegment],
         chunks.append(
             Chunk(
                 text=chunk_text.strip(),
-                start=current_words[0].start,
-                end=current_words[-1].end,
-                index=len(chunks)
+                start=current_words[0]["start"],
+                end=current_words[-1]["end"],
+                index=len(chunks),
+                word_segments=current_words
             )
         )
     
