@@ -4,6 +4,11 @@ import gc
 import torch
 import logging
 from whisperx.utils import get_writer
+from whisperx.schema import (
+    AlignedTranscriptionResult,
+    SingleAlignedSegment,
+    SingleWordSegment,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -36,7 +41,7 @@ def transcribe_lecture(video_url, audio_path, srt_path, model, device):
     model_a, metadata = whisperx.load_align_model(
         language_code=result["language"], device=device
     )
-    aligned_result = whisperx.align(
+    aligned_result: AlignedTranscriptionResult = whisperx.align(
         result["segments"], model_a, metadata, audio, device, 
         return_char_alignments=False
     )
@@ -55,12 +60,40 @@ def transcribe_lecture(video_url, audio_path, srt_path, model, device):
     writer(aligned_result, audio_path.split('/')[-1].replace('.wav', ''), {})
 
     words = []
+    
     for segment in aligned_result["segments"]:
-        for word in segment.get("words", []):
+        s_start, s_end = segment["start"], segment["end"]
+        seg_words = segment.get("words", [])
+
+        for i, word in enumerate(seg_words):
+            # Best case: Timestamps exist
             if "start" in word and "end" in word:
                 words.append({
                     "word": word["word"],
                     "start": word["start"],
                     "end": word["end"]
                 })
+                continue
+
+            # Fallback Path: Use timestamps of nearest words in segment (if not on boundary)
+            # Look back for the nearest 'end'
+            start_time = s_start
+            for j in range(i - 1, -1, -1):
+                if "end" in seg_words[j]:
+                    start_time = seg_words[j]["end"]
+                    break
+            
+            # Look forward for the nearest 'start'
+            end_time = s_end
+            for j in range(i + 1, len(seg_words)):
+                if "start" in seg_words[j]:
+                    end_time = seg_words[j]["start"]
+                    break
+
+            words.append({
+                "word": word["word"],
+                "start": start_time,
+                "end": end_time
+            })
+
     return words
