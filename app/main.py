@@ -3,6 +3,7 @@ import logging
 from openai import AsyncOpenAI
 from redis import Redis
 from rq import Queue
+from sqlalchemy import create_engine
 
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
@@ -32,6 +33,11 @@ async def lifespan(app: FastAPI):
             connection=app.state.redis_conn,
             default_timeout=settings.JOB_TIMEOUT_SECONDS
             )
+    
+    app.state.database_engine = create_engine(
+        url=settings.DATABASE_URL,
+        echo=True
+    )
     
     
     yield

@@ -8,6 +8,7 @@ import logging
 from whisperx.utils import get_writer
 from whisperx.schema import (
     AlignedTranscriptionResult,
+    SingleAlignedSegment,
     SingleWordSegment,
 )
 

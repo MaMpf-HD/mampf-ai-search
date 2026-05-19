@@ -4,6 +4,8 @@ class Settings(BaseSettings):
     REDIS_HOST: str = "redis"
     REDIS_PORT: int = 6379
     
+    DATABASE_URL = "postgresql+psycopg://admin:password@localhost:5432/graphrag"
+    
     EMBEDDING_BASE_URL: str = "http://embedder:8001/v1"
     EMBEDDING_MODEL_NAME: str = "BAAI/bge-m3"
     EMBEDDING_BATCH_SIZE: int = 250

@@ -12,3 +12,5 @@ def get_redis_connection(request: Request):
 
 def get_transcription_queue(request: Request) -> Queue:
     return request.app.state.transcription_queue
+
+def get
