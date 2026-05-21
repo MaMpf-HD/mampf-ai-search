@@ -14,6 +14,7 @@ logger = logging.getLogger(__name__)
 
 
 def chunk_lecture(word_segments: List[SingleWordSegment],
+                  language: str,
                   target_chunk_size: int =settings.TARGET_CHUNK_SIZE,
                   max_chunk_size: int =settings.MAX_CHUNK_SIZE,
                   overlap_chunk_size: int =settings.OVERLAP_CHUNK_SIZE) -> List[Chunk]:
@@ -35,6 +36,7 @@ def chunk_lecture(word_segments: List[SingleWordSegment],
                     start=current_words[0]["start"],
                     end=current_words[-1]["end"],
                     index=len(chunks),
+                    language=language,
                     word_segments=current_words
                 )
             )
@@ -50,6 +52,7 @@ def chunk_lecture(word_segments: List[SingleWordSegment],
                 start=current_words[0]["start"],
                 end=current_words[-1]["end"],
                 index=len(chunks),
+                language=language,
                 word_segments=current_words
             )
         )

@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Tuple, str
 
 import whisperx
 import subprocess
@@ -14,7 +14,7 @@ from whisperx.schema import (
 
 logger: logging.Logger = logging.getLogger(__name__)
 
-def transcribe_lecture(video_url, audio_path, srt_path, model, device) -> List[SingleWordSegment]:
+def transcribe_lecture(video_url, audio_path, srt_path, model, device) -> Tuple[List[SingleWordSegment], str]:
     
     logger.info(f"Starting transcription for video: {video_url}")
     
@@ -102,4 +102,4 @@ def transcribe_lecture(video_url, audio_path, srt_path, model, device) -> List[S
             word["end"] = end_time
             all_words.append(word)
 
-    return all_words
+    return all_words, result["language"]

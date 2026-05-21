@@ -3,7 +3,7 @@ from __future__ import annotations
 import os
 import logging
 from pathlib import Path
-from typing import Dict, List, TYPE_CHECKING
+from typing import Dict, List, Tuple, TYPE_CHECKING
 
 from app.models.schemas import Chunk, ChunkWithEmbedding
 from app.services.whisper import transcribe_lecture
@@ -31,7 +31,7 @@ def ingest_lecture_pipeline(lecture_id: str,
     srt_path = f"/workspace/data/{lecture_id}.srt"
     
     try:
-        word_segments: List[SingleWordSegment] = transcribe_lecture(video_url, audio_path, srt_path, whisper_model, whisper_device)
+        word_segments, language = transcribe_lecture(video_url, audio_path, srt_path, whisper_model, whisper_device)
         
         chunks: List[Chunk] = chunk_lecture(word_segments)
         

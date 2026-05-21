@@ -26,6 +26,7 @@ class Chunk(BaseModel):
     start: float
     end: float
     index: int
+    language: str
     word_segments: List[SingleWordSegmentSchema] = None
     
 class ChunkWithEmbedding(Chunk):
