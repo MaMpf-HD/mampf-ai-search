@@ -3,13 +3,13 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from openai import AsyncOpenAI
+    from openai import OpenAI
     from fastapi import Request
     from sqlalchemy.engine.base import Engine
     from sqlalchemy.orm import sessionmaker
     from rq import Queue
 
-def get_openai_client(request: Request) -> AsyncOpenAI:
+def get_openai_client(request: Request) -> OpenAI:
     return request.app.state.openai_client
 
 def get_redis_connection(request: Request):

@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 
 from app.core.config import settings
-from app.models.schemas import SingleWordSegment, Chunk
+from app.models.schemas import Chunk
 from typing import TypedDict, List, TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -34,7 +34,8 @@ def chunk_lecture(word_segments: List[SingleWordSegment],
                     text=chunk_text.strip(),
                     start=current_words[0]["start"],
                     end=current_words[-1]["end"],
-                    index=len(chunks)
+                    index=len(chunks),
+                    word_segments=current_words
                 )
             )
             # keep some of the words at the end for the overlap:

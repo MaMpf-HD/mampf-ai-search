@@ -9,7 +9,7 @@ from app.models.schemas import Chunk, ChunkWithEmbedding
 from app.services.whisper import transcribe_lecture
 from app.services.chunking import chunk_lecture
 from app.services.embedding import embed_lecture
-from app.services.database import insert_db
+# from app.services.database import insert_db
 from app.core.exceptions import TranscriptionError, ChunkingError, EmbeddingError, DatabaseError
 
 # Only import for type checking, not imported on actual execution
@@ -37,7 +37,7 @@ def ingest_lecture_pipeline(lecture_id: str,
         
         vectors: List[ChunkWithEmbedding] = embed_lecture(chunks, embedding_client)
         
-        insert_db(lecture_id, metadata, chunks, vectors)
+        # insert_db(lecture_id, metadata, chunks, vectors)
         
         return {"status": "complete", "lecture_id": lecture_id}
     

@@ -2,7 +2,7 @@ import logging
 
 from fastapi import APIRouter, Depends
 from app.core.deps import get_openai_client
-from app.core.config import Settings
+from app.core.config import settings
 from app.models.schemas import SearchRequest
 
 from openai import AsyncOpenAI
@@ -18,9 +18,9 @@ async def search_endpoint(
     ):
 
     response = await openai_client.embeddings.create(
-        model=Settings.EMBEDDING_MODEL_NAME,
+        model=settings.EMBEDDING_MODEL_NAME,
         input=request.query,
-        timeout=Settings.EMBEDDING_SINGLE_TIMEOUT
+        timeout=settings.EMBEDDING_SINGLE_TIMEOUT
     )
     
     logger.info(f"Received search request: {request.query}")

@@ -1,10 +1,10 @@
 services:
   api:
     build: 
-      context: .
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: docker/Dockerfile
     volumes:
-      - .:/workspace
+      - ..:/workspace
     command: sleep infinity
     ports:
       - "8000:8000"
@@ -12,11 +12,14 @@ services:
       - db
       - embedder
       - reranker
+      - redis
   
   whisper:
     build:
-      context: .
-      dockerfile: Dockerfile.whisper
+      context: ..
+      dockerfile: docker/Dockerfile.whisper
+    volumes:
+      - ..:/workspace
     deploy:
       resources:
         reservations:
@@ -44,13 +47,14 @@ services:
       - postgres_data:/var/lib/postgresql/data
   
   embedder:
-    image: vllm/vllm-openai-cpu:latest-x86_64
+    image: nvcr.io/nvidia/vllm:25.09-py3 
     command: >
-      BAAI/bge-m3 
-      --host 0.0.0.0
-      --port 8001
-      --gpu-memory-utilization 0.1
-      --max-model-len 1024
+          python3 -m vllm.entrypoints.openai.api_server
+          --model BAAI/bge-m3 
+          --host 0.0.0.0
+          --port 8001
+          --gpu-memory-utilization 0.1
+          --max-model-len 1024
     ports:
       - "8001:8001"
     shm_size: '4gb'
@@ -58,15 +62,23 @@ services:
       - SYS_NICE
     volumes:
       - huggingface_cache:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
 
   reranker:
-    image: vllm/vllm-openai-cpu:latest-x86_64
+    image: nvcr.io/nvidia/vllm:25.09-py3
     command: >
-      BAAI/bge-reranker-v2-m3 
-      --host 0.0.0.0
-      --port 8002
-      --gpu-memory-utilization 0.1
-      --max-model-len 1024
+          python3 -m vllm.entrypoints.openai.api_server
+          --model BAAI/bge-reranker-v2-m3 
+          --host 0.0.0.0
+          --port 8002
+          --gpu-memory-utilization 0.1
+          --max-model-len 1024
     ports:
       - "8002:8002"
     shm_size: '4gb'
@@ -76,6 +88,13 @@ services:
       - huggingface_cache:/root/.cache/huggingface
     depends_on:
       - embedder
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
 
 volumes:
   postgres_data:

@@ -32,7 +32,7 @@ def transcribe_lecture(video_url, audio_path, srt_path, model, device) -> List[S
     subprocess.run(command, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
     
     logger.info(f"Audio downloaded and converted to WAV format at: {audio_path}")
-    logger.info(f"Transcribing with model: {model._get_model_name()} on device: {device}")
+    logger.info(f"Transcribing on device: {device}")
 
     audio = whisperx.load_audio(audio_path)
     result = model.transcribe(audio, batch_size=16)
@@ -47,7 +47,9 @@ def transcribe_lecture(video_url, audio_path, srt_path, model, device) -> List[S
         result["segments"], model_a, metadata, audio, device, 
         return_char_alignments=False
     )
-    
+
+    # for some reason alignment doesn't keep the language which is necessary for the writer.
+    aligned_result["language"] = result["language"]
     logger.info(f"Alignment successful, cleaning up resources...")
     
     # Free up VRAM 
@@ -58,8 +60,15 @@ def transcribe_lecture(video_url, audio_path, srt_path, model, device) -> List[S
 
     logger.info(f"Saving transcription to SRT file: {srt_path}")
     writer = get_writer("srt", "/workspace/data/")
+    
+    writer_options = {
+        "max_line_width": None,
+        "max_line_count": None,
+        "highlight_words": False
+    }
+    
     # Removes file extension from srt_path for the writer
-    writer(aligned_result, audio_path.split('/')[-1].replace('.wav', ''), {})
+    writer(aligned_result, audio_path.split('/')[-1].replace('.wav', ''), writer_options)
 
     all_words: List[SingleWordSegment] = []
     # Not all words have a timestamp for cases where alignment is uncertain.

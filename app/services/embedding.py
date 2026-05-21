@@ -4,7 +4,7 @@ import logging
 
 from typing import List, TYPE_CHECKING
 from app.models.schemas import Chunk, ChunkWithEmbedding
-from app.core.config import Settings
+from app.core.config import settings
 
 if TYPE_CHECKING:
     from openai import OpenAI
@@ -15,17 +15,17 @@ def embed_lecture(chunks: List[Chunk], embedding_client: OpenAI) -> List[ChunkWi
     
     logger.info(f"Embedding {len(chunks)} chunks")
     
-    chunk_texts = [chunk["text"] for chunk in chunks]
+    chunk_texts = [chunk.text for chunk in chunks]
     chunks_with_embedding: List[ChunkWithEmbedding] = []
 
-    for i in range(0, len(chunk_texts), Settings.EMBEDDING_BATCH_SIZE):
-        batch_texts = chunk_texts[i: i + Settings.EMBEDDING_BATCH_SIZE]
-        batch_chunks = chunks[i: i + Settings.EMBEDDING_BATCH_SIZE]
+    for i in range(0, len(chunk_texts), settings.EMBEDDING_BATCH_SIZE):
+        batch_texts = chunk_texts[i: i + settings.EMBEDDING_BATCH_SIZE]
+        batch_chunks = chunks[i: i + settings.EMBEDDING_BATCH_SIZE]
 
         response = embedding_client.embeddings.create(
-            model=Settings.EMBEDDING_MODEL_NAME,
+            model=settings.EMBEDDING_MODEL_NAME,
             input=batch_texts,
-            timeout=Settings.EMBEDDING_BATCH_TIMEOUT
+            timeout=settings.EMBEDDING_BATCH_TIMEOUT
         )
         
         # sort after index just in case batching confused order

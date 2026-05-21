@@ -1,0 +1,26 @@
+import json
+from pathlib import Path
+
+from app.services.chunking import chunk_lecture
+from app.core.config import settings
+from tests.conftest import CHUNKING_OUTPUT
+
+def test_chunk_lecture_logic(cached_transcript):
+    # test chunking based on cached transcript
+    chunks = chunk_lecture(cached_transcript)
+    
+    with open(CHUNKING_OUTPUT, "w", encoding="utf-8") as f:
+        json.dump([chunk.model_dump() for chunk in chunks], f, indent=4)
+    
+    assert isinstance(chunks, list)
+    assert len(chunks) > 0, "It should create at least one chunk"
+    
+    # Verify index sequence
+    for i, chunk in enumerate(chunks):
+        assert chunk.index == i
+        assert len(chunk.text) > 0
+        assert chunk.start <= chunk.end
+        
+    for chunk in chunks:
+        words_in_chunk = chunk.text.split(" ")
+        assert len(words_in_chunk) > 0
