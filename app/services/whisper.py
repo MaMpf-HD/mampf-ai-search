@@ -1,4 +1,5 @@
-from typing import List, Tuple, str
+import os
+from typing import List, Tuple
 
 import whisperx
 import subprocess
@@ -59,7 +60,7 @@ def transcribe_lecture(video_url, audio_path, srt_path, model, device) -> Tuple[
     torch.cuda.empty_cache()
 
     logger.info(f"Saving transcription to SRT file: {srt_path}")
-    writer = get_writer("srt", "/workspace/data/")
+    writer = get_writer("srt", os.path.dirname(srt_path))
     
     writer_options = {
         "max_line_width": None,

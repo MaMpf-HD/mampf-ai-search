@@ -8,3 +8,8 @@ whisperx
 rq
 redis
 pytest
+sqlmodel
+sqlalchemy
+pgvector
+alembic
+psycopg[binary]

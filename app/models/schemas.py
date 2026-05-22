@@ -1,8 +1,12 @@
 from __future__ import annotations
 
+from app.core.config import settings
 from typing import Optional, List
 from typing_extensions import TypedDict # for python < 3.12, otherwise can be imported from typing
 from pydantic import BaseModel
+from sqlmodel import Field, SQLModel, Relationship, Column, Computed
+from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
+from pgvector.sqlalchemy import Vector
     
 class SingleWordSegmentSchema(TypedDict):
     """
@@ -21,13 +25,36 @@ class SearchRequest(BaseModel):
     query: str
     filters: Optional[dict] = None
 
-class Chunk(BaseModel):
+class Chunk(SQLModel):
     text: str
     start: float
     end: float
     index: int
     language: str
-    word_segments: List[SingleWordSegmentSchema] = None
+    word_segments: List[SingleWordSegmentSchema] = Field(sa_column=Column(JSONB))
     
 class ChunkWithEmbedding(Chunk):
-    vector: list[float]
+    vector: list[float] = Field(sa_column=Column(Vector(settings.EMBEDDING_DIM)))
+    
+class ChunkDB(ChunkWithEmbedding, table=True):
+    __tablename__ = "chunks"
+    
+    id: Optional[int] = Field(default=None, primary_key=True)
+    lecture_id: int = Field(foreign_key="lectures.id")
+    
+    text_searchable: Optional[str] = Field(
+        default=None,
+        sa_column=Column(
+            TSVECTOR,
+             # make_tsvector is a custom function declared in the infrastructure_setup migration to pass variable to computed field which normally has to be immutable.
+            Computed("make_tsvector(language, text)", persisted=True)
+        )
+    )
+    
+    lecture: Lecture = Relationship(back_populates="chunks")
+    
+class Lecture(SQLModel, table=True):
+    __tablename__ = "lectures"
+    id: Optional[int] = Field(default=None, primary_key=True)
+    name: str
+    chunks: List[ChunkDB] = Relationship(back_populates="lecture")

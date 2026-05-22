@@ -9,6 +9,7 @@ from app.core.config import settings
 from app.services.whisper import transcribe_lecture
 from tests.conftest import TRANSCRIPT_CACHE
 
+# To run execute the following command in /docker
 # docker compose exec whisper bash -c 'RUN_WHISPER_REAL=1 MP4_TEST_URL="https://mampf.mathi.uni-heidelberg.de/mediaforward/medium/53310/video/3baeab738e9f5a69f6b5bd61c4bc04aa.mp4" pytest tests/test_whisper.py -s -v'
 
 @pytest.mark.skipif(not os.environ.get("RUN_WHISPER_REAL"), reason="Need RUN_WHISPER_REAL env var to run expensive whisper test.")
@@ -22,8 +23,8 @@ def test_transcribe_lecture():
         compute_type=settings.WHISPER_COMPUTE_TYPE
     )
     
-    audio_path = "/workspace/data/test_audio.wav"
-    srt_path = "/workspace/data/test_audio.srt"
+    audio_path = "/workspace/tests/data/test_audio.wav"
+    srt_path = "/workspace/tests/data/test_audio.srt"
     
     word_segments = transcribe_lecture(
         video_url=video_url,

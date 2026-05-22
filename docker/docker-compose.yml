@@ -5,7 +5,11 @@ services:
       dockerfile: docker/Dockerfile
     volumes:
       - ..:/workspace
-    command: sleep infinity
+    command: bash -c "alembic upgrade head && fastapi run main.py"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 5s
+      retries: 5
     ports:
       - "8000:8000"
     depends_on:
@@ -28,7 +32,11 @@ services:
               count: 1
               capabilities: [gpu]
     depends_on:
-      - redis 
+      api:
+        # Necessary to prevent worker to interact with database while API container is running database migrations
+        condition: "service_healthy"
+      redis:
+        condition: "service_started"
       
   redis:
     image: redis:alpine
