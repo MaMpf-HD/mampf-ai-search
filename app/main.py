@@ -1,6 +1,6 @@
 import logging
 
-from openai import AsyncOpenAI
+from openai import OpenAI
 from redis import Redis
 from rq import Queue
 from sqlmodel import create_engine
@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Initialize the AsyncOpenAI client
-    app.state.openai_client = AsyncOpenAI(
+    app.state.openai_client = OpenAI(
         base_url=settings.EMBEDDING_BASE_URL,
         api_key="local"  # Dummy key for local embedder
     )
