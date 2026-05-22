@@ -33,7 +33,7 @@ def ingest_lecture_pipeline(lecture_id: str,
     try:
         word_segments, language = transcribe_lecture(video_url, audio_path, srt_path, whisper_model, whisper_device)
         
-        chunks: List[Chunk] = chunk_lecture(word_segments)
+        chunks: List[Chunk] = chunk_lecture(word_segments, language)
         
         vectors: List[ChunkWithEmbedding] = embed_lecture(chunks, embedding_client)
         
