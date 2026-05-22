@@ -11,9 +11,26 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-def embed_lecture(chunks: List[Chunk], embedding_client: OpenAI) -> List[ChunkWithEmbedding]:
+_embedding_client: OpenAI = None
+
+def get_embedding_client() -> OpenAI:
+    
+    global _embedding_client
+    
+    if _embedding_client is None:
+        _embedding_client = OpenAI(
+            base_url=settings.EMBEDDING_BASE_URL,
+            api_key="local"  # Dummy key for local embedder
+        )
+    
+    return _embedding_client
+    
+
+def embed_lecture(chunks: List[Chunk]) -> List[ChunkWithEmbedding]:
     
     logger.info(f"Embedding {len(chunks)} chunks")
+    
+    embedding_client = get_embedding_client()
     
     chunk_texts = [chunk.text for chunk in chunks]
     chunks_with_embedding: List[ChunkWithEmbedding] = []

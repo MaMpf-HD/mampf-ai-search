@@ -9,21 +9,11 @@ from rq import Worker, Queue
 
 # Worker script running on the whisper docker container
 
-WHISPER_MODEL = whisperx.load_model(settings.WHISPER_MODEL_NAME, settings.WHISPER_DEVICE, compute_type=settings.WHISPER_COMPUTE_TYPE)
-
-EMBEDDING_CLIENT = OpenAI(
-    base_url=settings.EMBEDDING_BASE_URL,
-    api_key="42"
-)
-
 def ingest_lecture_job(lecture_id: int, video_url: str, metadata: dict):
     return ingest_lecture_pipeline(
             lecture_id=lecture_id, 
             video_url=video_url, 
             metadata=metadata, 
-            whisper_model=WHISPER_MODEL, 
-            whisper_device=settings.WHISPER_DEVICE,
-            embedding_client=EMBEDDING_CLIENT,
         )
 
 if __name__ == '__main__':

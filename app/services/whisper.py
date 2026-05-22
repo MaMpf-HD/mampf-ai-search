@@ -1,5 +1,6 @@
 import os
 from typing import List, Tuple
+from app.core.config import settings
 
 import whisperx
 import subprocess
@@ -7,15 +8,31 @@ import gc
 import torch
 import logging
 from whisperx.utils import get_writer
+from whisperx.asr import FasterWhisperPipeline
 from whisperx.schema import (
     AlignedTranscriptionResult,
-    SingleAlignedSegment,
     SingleWordSegment,
 )
 
 logger: logging.Logger = logging.getLogger(__name__)
 
-def transcribe_lecture(video_url, audio_path, srt_path, model, device) -> Tuple[List[SingleWordSegment], str]:
+_whisper_model: FasterWhisperPipeline = None
+
+def get_whisper_model() -> FasterWhisperPipeline:
+
+    global _whisper_model
+
+    if _whisper_model is None:
+        _whisper_model = whisperx.load_model(
+            settings.WHISPER_MODEL_NAME, 
+            device=settings.WHISPER_DEVICE, 
+            compute_type=settings.WHISPER_COMPUTE_TYPE
+        )
+    
+    return _whisper_model
+
+
+def transcribe_lecture(video_url, audio_path, srt_path) -> Tuple[List[SingleWordSegment], str]:
     
     logger.info(f"Starting transcription for video: {video_url}")
     
@@ -33,19 +50,20 @@ def transcribe_lecture(video_url, audio_path, srt_path, model, device) -> Tuple[
     subprocess.run(command, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
     
     logger.info(f"Audio downloaded and converted to WAV format at: {audio_path}")
-    logger.info(f"Transcribing on device: {device}")
+    logger.info(f"Transcribing on device: {settings.WHISPER_DEVICE} with model: {settings.WHISPER_MODEL_NAME}")
 
     audio = whisperx.load_audio(audio_path)
+    model = get_whisper_model()
     result = model.transcribe(audio, batch_size=16)
     
     logger.info(f"Transcription successful")
     logger.info(f"Starting alignment...")
 
     model_a, metadata = whisperx.load_align_model(
-        language_code=result["language"], device=device
+        language_code=result["language"], device=settings.WHISPER_DEVICE
     )
     aligned_result: AlignedTranscriptionResult = whisperx.align(
-        result["segments"], model_a, metadata, audio, device, 
+        result["segments"], model_a, metadata, audio, settings.WHISPER_DEVICE, 
         return_char_alignments=False
     )
 

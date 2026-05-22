@@ -2,7 +2,7 @@ import logging
 from rq import Queue
 
 from fastapi import APIRouter, Depends
-from app.core.deps import get_transcription_queue
+from app.core import deps
 from app.core.config import settings
 from app.services.ingest_worker import ingest_lecture_job
 
@@ -13,7 +13,8 @@ router = APIRouter()
 async def ingest_lecture(
     lecture_id: int, 
     video_url: str,
-    q: Queue = Depends(get_transcription_queue)
+    q: Queue = Depends(deps.get_transcription_queue),
+
 ):
     
     job = q.enqueue(

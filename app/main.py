@@ -3,8 +3,7 @@ import logging
 from openai import AsyncOpenAI
 from redis import Redis
 from rq import Queue
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
+from sqlmodel import create_engine
 
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
@@ -39,9 +38,6 @@ async def lifespan(app: FastAPI):
         url=settings.DATABASE_URL,
         echo=True
     )
-    
-    app.state.database_sessionmaker = sessionmaker(app.state.database_engine)
-    
     
     yield
     

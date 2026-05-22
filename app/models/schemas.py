@@ -53,8 +53,20 @@ class ChunkDB(ChunkWithEmbedding, table=True):
     
     lecture: Lecture = Relationship(back_populates="chunks")
     
+# ToDo: Maybe rename to LectureDB and CourseDB and have Lecture and Course as datamodels with name, rails_id and so on. 
+# Datamodels are then parsed from the request and given to the insert_db function which then creates the LectureDB and CourseDB models for the actual database insertion.
 class Lecture(SQLModel, table=True):
     __tablename__ = "lectures"
     id: Optional[int] = Field(default=None, primary_key=True)
+    rails_id: int = Field(unique=True, index=True)
     name: str
     chunks: List[ChunkDB] = Relationship(back_populates="lecture")
+    course_id: Optional[int] = Field(foreign_key="courses.id")
+
+class Course(SQLModel, table=True):
+    __tablename__ = "courses"
+    id: Optional[int] = Field(default=None, primary_key=True)
+    rails_id: int = Field(unique=True, index=True)
+    name: str
+    description: Optional[str] = None
+    lectures: List[Lecture] = Relationship(back_populates="course")
