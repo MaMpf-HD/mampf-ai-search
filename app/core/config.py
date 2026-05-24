@@ -19,7 +19,7 @@ class Settings(BaseSettings):
     WHISPER_COMPUTE_TYPE: str = "float16"
 
     TRANSCRIPTION_QUEUE_NAME: str = "transcription"
-    JOB_TIMEOUT_SECONDS: int = 5400 # 1.5 hours
+    JOB_TIMEOUT_SECONDS: int = 3500
     
     TARGET_CHUNK_SIZE: int = 400
     MAX_CHUNK_SIZE: int = 600

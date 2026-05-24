@@ -12,4 +12,4 @@ sqlmodel
 sqlalchemy
 pgvector
 alembic
-psycopg[binary]
+psycopg[binary]langdetect

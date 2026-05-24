@@ -31,16 +31,21 @@ def insert_db(lecture_rails_id: int, course_rails_id: int, vectors: List[ChunkWi
 
         lecture = get_lecture_or_create(lecture_rails_id, course.id, session)
         
-        db_chunks = []
-        for chunk in vectors:
-            chunk_db = ChunkDB(
-                **chunk.model_dump(),
-                lecture_id=lecture.id
-            )
-            db_chunks.append(chunk_db)
+        insert_chunks(vectors, lecture, session)
+        
 
-        session.add_all(db_chunks)
-        session.commit()
+def insert_chunks(chunks: List[ChunkWithEmbedding], lecture: Lecture, session: Session):
+    
+    db_chunks = []
+    for chunk in chunks:
+        chunk_db = ChunkDB(
+            **chunk.model_dump(),
+            lecture_id=lecture.id
+        )
+        db_chunks.append(chunk_db)
+
+    session.add_all(db_chunks)
+    session.commit()
 
 def get_lecture_or_create(lecture_rails_id: int, course_id: int, session: Session) -> Lecture:
 

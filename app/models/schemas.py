@@ -25,6 +25,10 @@ class SearchRequest(BaseModel):
     query: str
     filters: Optional[dict] = None
 
+class ChunkSearchResult(BaseModel):
+    chunk: Chunk
+    score: float
+
 class Chunk(SQLModel):
     text: str
     start: float

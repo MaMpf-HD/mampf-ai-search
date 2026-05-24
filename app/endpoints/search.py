@@ -1,29 +1,34 @@
 import logging
+from typing import List
 
 from fastapi import APIRouter, Depends
-from app.core.deps import get_openai_client
+from sqlmodel import Session
+from app.core.deps import get_openai_client, get_database_session
 from app.core.config import settings
-from app.models.schemas import SearchRequest
+from app.models.schemas import SearchRequest, ChunkSearchResult
+from app.services.search import hybrid_search, detect_pg_language
 
-from openai import AsyncOpenAI
+from openai import OpenAI
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter()
 
-@router.post("/search")
-async def search_endpoint(
+@router.post("/search", response_model=List[ChunkSearchResult])
+def search_endpoint(
     request: SearchRequest,
-    openai_client: AsyncOpenAI = Depends(get_openai_client)
+    openai_client: OpenAI = Depends(get_openai_client),
+    db_session: Session = Depends(get_database_session)
     ):
 
-    response = await openai_client.embeddings.create(
-        model=settings.EMBEDDING_MODEL_NAME,
-        input=request.query,
-        timeout=settings.EMBEDDING_SINGLE_TIMEOUT
+
+    logger.info(f"Received search request: {request.query}")
+    
+    results = hybrid_search(
+        session=db_session,
+        query_text=request.query,
+        embedding_client=openai_client,
+        top_k=10
     )
     
-    logger.info(f"Received search request: {request.query}")
-    logger.info(f"Embedding response: {response.data}")
-    
-    return {"status": "success"}
+    return results
