@@ -1,12 +1,13 @@
-import os
-from typing import List, Tuple
-from app.core.config import settings
-
-import whisperx
-import subprocess
 import gc
-import torch
 import logging
+import subprocess
+import torch
+import whisperx
+
+from pathlib import Path
+from contextlib import contextmanager
+from typing import List, Tuple, Dict, Any
+
 from whisperx.utils import get_writer
 from whisperx.asr import FasterWhisperPipeline
 from whisperx.schema import (
@@ -14,71 +15,118 @@ from whisperx.schema import (
     SingleWordSegment,
 )
 
-logger: logging.Logger = logging.getLogger(__name__)
+from app.core.config import settings
 
-_whisper_model: FasterWhisperPipeline = None
+logger = logging.getLogger(__name__)
+
+_whisper_model: FasterWhisperPipeline | None = None
 
 def get_whisper_model() -> FasterWhisperPipeline:
-
     global _whisper_model
-
     if _whisper_model is None:
         _whisper_model = whisperx.load_model(
             settings.WHISPER_MODEL_NAME, 
             device=settings.WHISPER_DEVICE, 
             compute_type=settings.WHISPER_COMPUTE_TYPE
         )
-    
     return _whisper_model
 
 
-def transcribe_lecture(video_url, audio_path, srt_path) -> Tuple[List[SingleWordSegment], str]:
+def transcribe_lecture(video_url: str, audio_path: Path, srt_path: Path) -> Tuple[List[SingleWordSegment], str]:
+    logger.info(f"Starting transcription pipeline for video: {video_url}")
+
+    _download_audio(video_url, audio_path)
     
-    logger.info(f"Starting transcription for video: {video_url}")
+    audio = whisperx.load_audio(str(audio_path))
+    result = _transcribe_audio(audio)
     
+    aligned_result = _align_transcription(result, audio)
+    
+    _save_srt_file(aligned_result, audio_path, srt_path)
+    
+    all_words = _ensure_all_files_have_timestamps(aligned_result)
+
+    return all_words, result["language"]
+
+
+def _download_audio(video_url: str, audio_path: Path) -> None:
     command = [
         "ffmpeg",
-        "-y",                 # Overwrite output files without asking
+        "-y",                 # Overwrite output files
         "-i", video_url,      # Input URL
-        "-vn",                # Disable video processing (strips video)
-        "-ar", "16000",       # Set audio sampling rate to 16kHz
-        "-ac", "1",           # Set audio channels to 1 (mono)
-        "-c:a", "pcm_s16le",  # Use uncompressed WAV codec
-        audio_path            # Output file path
+        "-vn",                # Strip video
+        "-ar", "16000",       # 16kHz sampling rate
+        "-ac", "1",           # Mono channel
+        "-c:a", "pcm_s16le",  # Uncompressed WAV codec
+        str(audio_path)       # Output file path
     ]
     
-    subprocess.run(command, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
-    
-    logger.info(f"Audio downloaded and converted to WAV format at: {audio_path}")
+    try:
+        subprocess.run(command, check=True, capture_output=True, text=True)
+        logger.info(f"Audio successfully downloaded and converted to WAV at: {audio_path}")
+
+    except subprocess.CalledProcessError as e:
+        logger.error(f"FFmpeg failed with exit code {e.returncode}.")
+        logger.error(f"FFmpeg Error Output: {e.stderr}")
+        raise RuntimeError(f"Failed to extract audio from video: {video_url}") from e
+
+
+def _transcribe_audio(audio: Any) -> Dict[str, Any]:
     logger.info(f"Transcribing on device: {settings.WHISPER_DEVICE} with model: {settings.WHISPER_MODEL_NAME}")
 
-    audio = whisperx.load_audio(audio_path)
     model = get_whisper_model()
     result = model.transcribe(audio, batch_size=16)
+
+    logger.info("Transcription successful")
+    return result
+
+
+def _align_transcription(result: Dict[str, Any], audio: Any) -> AlignedTranscriptionResult:
+    logger.info("Starting alignment...")
     
-    logger.info(f"Transcription successful")
-    logger.info(f"Starting alignment...")
+    language = result["language"]
 
-    model_a, metadata = whisperx.load_align_model(
-        language_code=result["language"], device=settings.WHISPER_DEVICE
-    )
-    aligned_result: AlignedTranscriptionResult = whisperx.align(
-        result["segments"], model_a, metadata, audio, settings.WHISPER_DEVICE, 
-        return_char_alignments=False
-    )
+    with _load_alignment_model(language) as (model_a, metadata):
+        aligned_result: AlignedTranscriptionResult = whisperx.align(
+            result["segments"],
+            model_a,
+            metadata,
+            audio,
+            settings.WHISPER_DEVICE, 
+            return_char_alignments=False
+        )
 
-    # for some reason alignment doesn't keep the language which is necessary for the writer.
-    aligned_result["language"] = result["language"]
-    logger.info(f"Alignment successful, cleaning up resources...")
+    # Writer needs language which is missing in AlignedTranscriptionResult
+    aligned_result["language"] = language
     
-    # Free up VRAM 
-    # Can be removed to speed up ingestion by about 30-40 seconds, but would block a lot of VRAM permanently.
-    del model_a
-    gc.collect()
-    torch.cuda.empty_cache()
+    logger.info("Alignment successful")
+        
+    return aligned_result
 
+# Use contextmanager so vram is automatically freed even in case of exceptions
+@contextmanager
+def _load_alignment_model(language: str):
+    model, metadata = whisperx.load_align_model(
+        language_code=language, 
+        device=settings.WHISPER_DEVICE
+    )
+    
+    try:
+        yield model, metadata
+    
+    finally:
+        logger.info("Cleaning up alignment model")
+        del model
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+
+
+
+def _save_srt_file(aligned_result: AlignedTranscriptionResult, audio_path: Path, srt_path: Path) -> None:
     logger.info(f"Saving transcription to SRT file: {srt_path}")
-    writer = get_writer("srt", os.path.dirname(srt_path))
+    
+    writer = get_writer("srt", str(srt_path.parent))
     
     writer_options = {
         "max_line_width": None,
@@ -86,31 +134,28 @@ def transcribe_lecture(video_url, audio_path, srt_path) -> Tuple[List[SingleWord
         "highlight_words": False
     }
     
-    # Removes file extension from srt_path for the writer
-    writer(aligned_result, audio_path.split('/')[-1].replace('.wav', ''), writer_options)
+    writer(aligned_result, audio_path.stem, writer_options)
+    
 
+
+def _ensure_all_files_have_timestamps(result: AlignedTranscriptionResult) -> List[SingleWordSegment]:
     all_words: List[SingleWordSegment] = []
-    # Not all words have a timestamp for cases where alignment is uncertain.
-    # To ensure that every word has one, we approximate missing timestamps based on the nearest words with timestamp.
-    for segment in aligned_result["segments"]:
+    
+    for segment in result["segments"]:
         s_start, s_end = segment["start"], segment["end"]
         seg_words: List[SingleWordSegment] = segment.get("words", [])
 
         for i, word in enumerate(seg_words):
-            # Best case: Timestamps exist
             if "start" in word and "end" in word:
                 all_words.append(word)
                 continue
 
-            # Fallback: Use timestamps of nearest words in segment (if not on boundary)
-            # Look back for the nearest 'end'
             start_time: float = s_start
             for j in range(i - 1, -1, -1):
                 if "end" in seg_words[j]:
                     start_time = seg_words[j]["end"]
                     break
             
-            # Look forward for the nearest 'start'
             end_time: float = s_end
             for j in range(i + 1, len(seg_words)):
                 if "start" in seg_words[j]:
@@ -120,5 +165,5 @@ def transcribe_lecture(video_url, audio_path, srt_path) -> Tuple[List[SingleWord
             word["start"] = start_time
             word["end"] = end_time
             all_words.append(word)
-
-    return all_words, result["language"]
+    
+    return all_words

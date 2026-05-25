@@ -1,7 +1,7 @@
 import logging
-from typing import List, Optional
+from typing import List
 import langdetect
-from sqlalchemy import select, func
+from sqlalchemy import select, func, CTE
 from sqlmodel import Session
 from openai import OpenAI
 
@@ -11,29 +11,81 @@ from app.core.config import settings
 logger = logging.getLogger(__name__)
 
 def detect_pg_language(query_text: str) -> str:
-
     try:
         lang_code = langdetect.detect(query_text)
     except langdetect.lang_detect_exception.LangDetectException:
         lang_code = "simple" 
         
     mapping = {
-        "en": "english",
-        "de": "german",
-        "fr": "french",
-        "es": "spanish",
-        "it": "italian",
-        "nl": "dutch",
-        "pt": "portuguese",
-        "sv": "swedish",
-        "da": "danish",
-        "no": "norwegian",
-        "fi": "finnish",
-        "ru": "russian",
+        "en": "english", "de": "german", "fr": "french",
+        "es": "spanish", "it": "italian", "nl": "dutch",
+        "pt": "portuguese", "sv": "swedish", "da": "danish",
+        "no": "norwegian", "fi": "finnish", "ru": "russian",
         "tr": "turkish",
     }
-
     return mapping.get(lang_code, "simple")
+
+
+def _get_embedding(client: OpenAI, text: str) -> List[float]:
+    response = client.embeddings.create(
+        model=settings.EMBEDDING_MODEL_NAME,
+        input=text,
+        timeout=settings.EMBEDDING_SINGLE_TIMEOUT
+    )
+    return response.data[0].embedding
+
+
+def _build_vector_search_cte(query_vector: List[float], limit: int) -> CTE:
+    vector_distance = ChunkDB.vector.cosine_distance(query_vector)
+    return (
+        select(
+            ChunkDB.id, 
+            func.rank().over(order_by=vector_distance).label("rank")
+        )
+        .order_by(vector_distance)
+        .limit(limit)
+        .cte("vector_search")
+    )
+
+
+def _build_fts_search_cte(query_text: str, language: str, limit: int) -> CTE:
+    query_text_ts = func.websearch_to_tsquery(language, query_text)
+    fts_rank = func.ts_rank_cd(ChunkDB.text_searchable, query_text_ts)
+    
+    return (
+        select(
+            ChunkDB.id,
+            func.rank().over(order_by=fts_rank.desc()).label("rank")
+        )
+        .where(ChunkDB.text_searchable.op('@@')(query_text_ts))
+        .order_by(fts_rank.desc())
+        .limit(limit)
+        .cte("fts_search")
+    )
+
+
+def _build_rrf_cte(vector_cte: CTE, fts_cte: CTE, rrf_k: int, limit: int) -> CTE:
+    v_rank_score = func.coalesce(1.0 / (rrf_k + vector_cte.c.rank), 0.0)
+    f_rank_score = func.coalesce(1.0 / (rrf_k + fts_cte.c.rank), 0.0)
+    score_col = (v_rank_score + f_rank_score).label("rrf_score")
+    
+    return (
+        select(
+            func.coalesce(vector_cte.c.id, fts_cte.c.id).label("id"),
+            score_col
+        )
+        .select_from(
+            vector_cte.join(
+                fts_cte,
+                vector_cte.c.id == fts_cte.c.id,
+                full=True 
+            )
+        )
+        .order_by(score_col.desc())
+        .limit(limit)
+        .cte("hybrid_search")
+    )
+
 
 def hybrid_search(
     session: Session,
@@ -45,74 +97,28 @@ def hybrid_search(
     
     language = detect_pg_language(query_text)
     logger.info(f"Detected language for search: {language}")
-
-    response = embedding_client.embeddings.create(
-        model=settings.EMBEDDING_MODEL_NAME,
-        input=query_text,
-        timeout=settings.EMBEDDING_SINGLE_TIMEOUT
-    )
+    query_vector = _get_embedding(embedding_client, query_text)
     
-    query_vector = response.data[0].embedding
-    
-    # Vector Search 
-    vector_distance = ChunkDB.vector.cosine_distance(query_vector)
-    vector_search = (
-        select(
-            ChunkDB.id, 
-            func.rank().over(order_by=vector_distance).label("rank")
-        )
-        .order_by(vector_distance)
-        .limit(top_k * 2)
-        .cte("vector_search")
-    )
+    # retrieve more matches from full text search and vector search for more precision in rrf.
+    # for example, say k = 5 and take chunk i which is place 6 in fts and place 1 in vector search. 
+    # If we would have only retrieved k chunks for each individual step this match would have been lost.
+    limit = top_k * 2 
 
-    # Full-Text Search 
-    query_text_ts = func.websearch_to_tsquery(language, query_text)
-    fts_rank = func.ts_rank_cd(ChunkDB.text_searchable, query_text_ts)
-    
-    fts_search = (
-        select(
-            ChunkDB.id,
-            func.rank().over(order_by=fts_rank.desc()).label("rank")
-        )
-        .where(ChunkDB.text_searchable.op('@@')(query_text_ts))
-        .order_by(fts_rank.desc())
-        .limit(top_k * 2)
-        .cte("fts_search")
-    )
+    vector_cte = _build_vector_search_cte(query_vector, limit)
+    fts_cte = _build_fts_search_cte(query_text, language, limit)
+    rrf_cte = _build_rrf_cte(vector_cte, fts_cte, rrf_k, top_k)
 
-    # RFF
-    v_rank_score = func.coalesce(1.0 / (rrf_k + vector_search.c.rank), 0.0)
-    f_rank_score = func.coalesce(1.0 / (rrf_k + fts_search.c.rank), 0.0)
-    score_col = (v_rank_score + f_rank_score).label("rrf_score")
-    
-    hybrid_search = (
-        select(
-            func.coalesce(vector_search.c.id, fts_search.c.id).label("id"),
-            score_col
-        )
-        .select_from(
-            vector_search.join(
-                fts_search,
-                vector_search.c.id == fts_search.c.id,
-                full=True 
-            )
-        )
-        .order_by(score_col.desc())
-        .limit(top_k)
-        .cte("hybrid_search")
-    )
-
+    # 3. Assemble and Execute Final Query
     final_query = (
-        select(hybrid_search.c.rrf_score, ChunkDB)
-        .join(ChunkDB, ChunkDB.id == hybrid_search.c.id)
-        .order_by(hybrid_search.c.rrf_score.desc())
+        select(rrf_cte.c.rrf_score, ChunkDB)
+        .join(ChunkDB, ChunkDB.id == rrf_cte.c.id)
+        .order_by(rrf_cte.c.rrf_score.desc())
     )
 
     results = session.exec(final_query).all()
 
-    search_results = []
-    for score, chunk in results:
-        search_results.append(ChunkSearchResult(chunk=chunk, score=score))
-
-    return search_results
+    # 4. Map Results
+    return [
+        ChunkSearchResult(chunk=chunk, score=score) 
+        for score, chunk in results
+    ]
