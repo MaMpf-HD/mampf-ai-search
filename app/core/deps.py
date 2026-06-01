@@ -1,13 +1,11 @@
 # inspired by: https://github.com/fastapi/full-stack-fastapi-template/blob/master/backend/app/api/deps.py
 from __future__ import annotations
-from typing import TYPE_CHECKING
 from fastapi import Depends
 
-if TYPE_CHECKING:
-    from openai import OpenAI
-    from fastapi import Request
-    from sqlalchemy.engine.base import Engine
-    from rq import Queue
+from sqlalchemy.engine.base import Engine
+from rq import Queue
+from openai import OpenAI
+from fastapi import Request
 
 from sqlmodel import Session
 

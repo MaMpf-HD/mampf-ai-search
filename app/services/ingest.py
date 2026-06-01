@@ -23,9 +23,10 @@ logger = logging.getLogger(__name__)
 
 def ingest_lecture_pipeline(lecture_id: str, # rails_id from the original lecture
                             course_id: str,  # rails_id from the original lecture
-                            video_url: Path):
+                            video_url: Path,
+                            metadata: Dict):
 
-    audio_path = f"/workspace/data/{lecture_id}.mp3"
+    audio_path = f"/workspace/data/{lecture_id}.wav"
     srt_path = f"/workspace/data/{lecture_id}.srt"
     
     try:
@@ -40,20 +41,30 @@ def ingest_lecture_pipeline(lecture_id: str, # rails_id from the original lectur
         return {"status": "complete", "lecture_id": lecture_id}
     
     except TranscriptionError as e:
-        logger.error(f"[{lecture_id}] Transcription failed: {e}")
-        return {"status": "error", "stage": "transcription", "message": str(e)}
+        logger.exception(f"[{lecture_id}] Transcription failed: {e}")
+        # raise so error propagates and rq worker actually failes
+        raise 
+        # return {"status": "error", "stage": "transcription", "message": str(e)}
         
     except ChunkingError as e:
-        logger.error(f"[{lecture_id}] Chunking failed: {e}")
-        return {"status": "error", "stage": "chunking", "message": str(e)}
-        
-    except (EmbeddingError, DatabaseError) as e:
-        logger.error(f"[{lecture_id}] Pipeline failed at {type(e).__name__}: {e}")
-        return {"status": "error", "stage": type(e).__name__, "message": str(e)}
+        logger.exception(f"[{lecture_id}] Chunking failed: {e}")
+        raise 
+        # return {"status": "error", "stage": "chunking", "message": str(e)}
+
+    except EmbeddingError as e:
+        logger.exception(f"[{lecture_id}] Embedding failed: {e}")
+        raise 
+        # return {"status": "error", "stage": "embedding", "message": str(e)}
+
+    except DatabaseError as e:
+        logger.exception(f"[{lecture_id}] Database insertion failed: {e}")
+        raise 
+        # return {"status": "error", "stage": "database", "message": str(e)}
         
     except Exception as e:
-        logger.critical(f"[{lecture_id}] Unexpected pipeline error: {e}")
-        return {"status": "error", "stage": "unknown", "message": "An unexpected error occurred."}
+        logger.exception(f"[{lecture_id}] Unexpected pipeline error: {e}")
+        raise 
+        # return {"status": "error", "stage": "unknown", "message": "An unexpected error occurred."}
         
     finally:
         # Clean up local audio file

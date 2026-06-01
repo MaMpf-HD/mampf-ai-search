@@ -2,7 +2,8 @@ from __future__ import annotations
 
 import logging
 
-from app.core.config import settings
+from app.core.config import get_settings
+from app.core.exceptions import ChunkingError
 from app.models.schemas import Chunk
 from typing import TypedDict, List, TYPE_CHECKING
 
@@ -12,6 +13,7 @@ if TYPE_CHECKING:
     
 logger = logging.getLogger(__name__)
 
+settings = get_settings()
 
 def chunk_lecture(word_segments: List[SingleWordSegment],
                   language: str,
@@ -19,6 +21,9 @@ def chunk_lecture(word_segments: List[SingleWordSegment],
                   max_chunk_size: int =settings.MAX_CHUNK_SIZE,
                   overlap_chunk_size: int =settings.OVERLAP_CHUNK_SIZE) -> List[Chunk]:
     
+    if not word_segments:
+        raise ChunkingError("No word segments provided for chunking.")
+        
     chunks = []
     current_words: List[SingleWordSegment] = [] 
     

@@ -2,8 +2,10 @@ import json
 from pathlib import Path
 
 from app.services.chunking import chunk_lecture
-from app.core.config import settings
+from app.core.config import get_settings
 from tests.conftest import CHUNKING_OUTPUT
+
+settings = get_settings()
 
 def test_chunk_lecture_logic(cached_transcript):
     # test chunking based on cached transcript

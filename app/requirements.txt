@@ -12,5 +12,6 @@ sqlmodel
 sqlalchemy
 pgvector
 alembic
+psycopg
 psycopg[binary]
 langdetect

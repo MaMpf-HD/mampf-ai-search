@@ -1,15 +1,15 @@
-from __future__ import annotations
-
 import logging
 
 from typing import List, TYPE_CHECKING
 from app.models.schemas import Chunk, ChunkWithEmbedding
-from app.core.config import settings
+from app.core.config import get_settings
+from app.core.exceptions import EmbeddingError
 
-if TYPE_CHECKING:
-    from openai import OpenAI
+from openai import OpenAI
 
 logger = logging.getLogger(__name__)
+
+settings = get_settings()
 
 _embedding_client: OpenAI = None
 
@@ -39,11 +39,14 @@ def embed_lecture(chunks: List[Chunk]) -> List[ChunkWithEmbedding]:
         batch_texts = chunk_texts[i: i + settings.EMBEDDING_BATCH_SIZE]
         batch_chunks = chunks[i: i + settings.EMBEDDING_BATCH_SIZE]
 
-        response = embedding_client.embeddings.create(
-            model=settings.EMBEDDING_MODEL_NAME,
-            input=batch_texts,
-            timeout=settings.EMBEDDING_BATCH_TIMEOUT
-        )
+        try:
+            response = embedding_client.embeddings.create(
+                model=settings.EMBEDDING_MODEL_NAME,
+                input=batch_texts,
+                timeout=settings.EMBEDDING_BATCH_TIMEOUT
+            )
+        except Exception as e:
+            raise EmbeddingError(f"Failed to generate embeddings: {e}") from e
         
         # sort after index just in case batching confused order
         sorted_embeddings = sorted(response.data, key=lambda x: x.index)

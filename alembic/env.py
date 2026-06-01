@@ -1,5 +1,5 @@
 from logging.config import fileConfig
-from app.core.config import settings
+from app.core.config import get_settings
 
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
@@ -20,6 +20,7 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
     
 # override ini database url
+settings = get_settings()
 database_url = settings.DATABASE_URL
 config.set_main_option("sqlalchemy.url", database_url)
 

@@ -3,10 +3,12 @@ import json
 import pytest
 from openai import OpenAI
 
-from app.core.config import settings
+from app.core.config import get_settings
 from app.services.chunking import chunk_lecture
 from app.services.embedding import embed_lecture
 from tests.conftest import EMBEDDING_CACHE
+
+settings = get_settings()
 
 # docker compose exec whisper bash -c 'RUN_EMBEDDING_REAL=1 pytest tests/test_embedding.py -s -v
 

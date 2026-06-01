@@ -4,14 +4,14 @@ from typing import List
 from fastapi import APIRouter, Depends
 from sqlmodel import Session
 from app.core.deps import get_openai_client, get_database_session
-from app.core.config import settings
+from app.core.config import get_settings
 from app.models.schemas import SearchRequest, ChunkSearchResult
 from app.services.search import hybrid_search, detect_pg_language
 
 from openai import OpenAI
 
 logger = logging.getLogger(__name__)
-
+settings = get_settings()
 router = APIRouter()
 
 @router.post("/search", response_model=List[ChunkSearchResult])

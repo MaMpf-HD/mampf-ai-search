@@ -6,9 +6,11 @@ from sqlmodel import Session
 from openai import OpenAI
 
 from app.models.schemas import ChunkDB, ChunkSearchResult
-from app.core.config import settings
+from app.core.config import get_settings
 
 logger = logging.getLogger(__name__)
+
+settings = get_settings()
 
 def detect_pg_language(query_text: str) -> str:
     try:

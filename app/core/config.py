@@ -1,10 +1,28 @@
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
+from functools import lru_cache
 
+@lru_cache
+def get_settings():
+    return Settings()
+
+# All settings are overridden by .env file
 class Settings(BaseSettings):
+    
+    DEVELOPMENT: bool = True
+    
     REDIS_HOST: str = "redis"
     REDIS_PORT: int = 6379
     
-    DATABASE_URL: str = "postgresql+psycopg://mampf:mampfpassword@db:5432/mampfsearch"
+    POSTGRES_USER: str  = "mampf"
+    POSTGRES_PASSWORD: str = "mampfpassword"
+    POSTGRES_DB: str = "mampfsearch"
+    POSTGRES_PORT: str = "5432"
+    POSTGRES_HOST: str = "localhost"
+
+    @property
+    def DATABASE_URL(self) -> str:
+        # only load string after env file is loaded
+        return f"postgresql+psycopg://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
     
     EMBEDDING_BASE_URL: str = "http://embedder:8001/v1"
     EMBEDDING_MODEL_NAME: str = "BAAI/bge-m3"
@@ -25,4 +43,4 @@ class Settings(BaseSettings):
     MAX_CHUNK_SIZE: int = 600
     OVERLAP_CHUNK_SIZE: int = 50
 
-settings = Settings()
+    model_config = SettingsConfigDict(env_file="../.env")

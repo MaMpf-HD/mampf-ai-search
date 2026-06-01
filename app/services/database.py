@@ -1,12 +1,13 @@
-from __future__ import annotations
-
-from typing import List, TYPE_CHECKING
+from typing import List
 from sqlmodel import create_engine, Session, select
-from sqlalchemy.base import Engine
+from sqlalchemy.engine import Engine
+from sqlalchemy.exc import SQLAlchemyError
 
-from app.core.config import settings
+from app.core.config import get_settings
+from app.core.exceptions import DatabaseError
 from app.models.schemas import Lecture, Course, ChunkDB, ChunkWithEmbedding
 
+settings = get_settings()
 
 _database_engine : Engine = None
 
@@ -25,13 +26,17 @@ def get_database_engine() -> Engine:
 def insert_db(lecture_rails_id: int, course_rails_id: int, vectors: List[ChunkWithEmbedding]):
     engine = get_database_engine()
 
-    with Session(engine) as session:
+    try:
+        with Session(engine) as session:
 
-        course = get_course_or_create(course_rails_id, session)
+            course = get_course_or_create(course_rails_id, session)
 
-        lecture = get_lecture_or_create(lecture_rails_id, course.id, session)
-        
-        insert_chunks(vectors, lecture, session)
+            lecture = get_lecture_or_create(lecture_rails_id, course.id, session)
+            
+            insert_chunks(vectors, lecture, session)
+            
+    except SQLAlchemyError as e:
+        raise DatabaseError(f"Database operation failed: {e}") from e
         
 
 def insert_chunks(chunks: List[ChunkWithEmbedding], lecture: Lecture, session: Session):

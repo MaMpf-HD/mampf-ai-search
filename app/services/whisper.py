@@ -15,9 +15,13 @@ from whisperx.schema import (
     SingleWordSegment,
 )
 
-from app.core.config import settings
+from app.utils.caching import cache_during_dev
+from app.core.config import get_settings
+from app.core.exceptions import TranscriptionError
 
 logger = logging.getLogger(__name__)
+
+settings = get_settings()
 
 _whisper_model: FasterWhisperPipeline | None = None
 
@@ -32,6 +36,7 @@ def get_whisper_model() -> FasterWhisperPipeline:
     return _whisper_model
 
 
+@cache_during_dev(cache_dir= "./data/cache/")
 def transcribe_lecture(video_url: str, audio_path: Path, srt_path: Path) -> Tuple[List[SingleWordSegment], str]:
     logger.info(f"Starting transcription pipeline for video: {video_url}")
 
@@ -68,14 +73,17 @@ def _download_audio(video_url: str, audio_path: Path) -> None:
     except subprocess.CalledProcessError as e:
         logger.error(f"FFmpeg failed with exit code {e.returncode}.")
         logger.error(f"FFmpeg Error Output: {e.stderr}")
-        raise RuntimeError(f"Failed to extract audio from video: {video_url}") from e
+        raise TranscriptionError(f"Failed to extract audio from video: {video_url}") from e
 
 
 def _transcribe_audio(audio: Any) -> Dict[str, Any]:
     logger.info(f"Transcribing on device: {settings.WHISPER_DEVICE} with model: {settings.WHISPER_MODEL_NAME}")
 
-    model = get_whisper_model()
-    result = model.transcribe(audio, batch_size=16)
+    try:
+        model = get_whisper_model()
+        result = model.transcribe(audio, batch_size=16)
+    except Exception as e:
+        raise TranscriptionError(f"Whisper transcription failed: {e}") from e
 
     logger.info("Transcription successful")
     return result
@@ -86,15 +94,18 @@ def _align_transcription(result: Dict[str, Any], audio: Any) -> AlignedTranscrip
     
     language = result["language"]
 
-    with _load_alignment_model(language) as (model_a, metadata):
-        aligned_result: AlignedTranscriptionResult = whisperx.align(
-            result["segments"],
-            model_a,
-            metadata,
-            audio,
-            settings.WHISPER_DEVICE, 
-            return_char_alignments=False
-        )
+    try:
+        with _load_alignment_model(language) as (model_a, metadata):
+            aligned_result: AlignedTranscriptionResult = whisperx.align(
+                result["segments"],
+                model_a,
+                metadata,
+                audio,
+                settings.WHISPER_DEVICE, 
+                return_char_alignments=False
+            )
+    except Exception as e:
+        raise TranscriptionError(f"Alignment failed: {e}") from e
 
     # Writer needs language which is missing in AlignedTranscriptionResult
     aligned_result["language"] = language
@@ -126,6 +137,9 @@ def _load_alignment_model(language: str):
 def _save_srt_file(aligned_result: AlignedTranscriptionResult, audio_path: Path, srt_path: Path) -> None:
     logger.info(f"Saving transcription to SRT file: {srt_path}")
     
+    audio_path = Path(audio_path)
+    srt_path = Path(srt_path)
+    
     writer = get_writer("srt", str(srt_path.parent))
     
     writer_options = {
@@ -134,7 +148,7 @@ def _save_srt_file(aligned_result: AlignedTranscriptionResult, audio_path: Path,
         "highlight_words": False
     }
     
-    writer(aligned_result, audio_path.stem, writer_options)
+    writer(aligned_result, str(audio_path.stem), writer_options)
     
 
 

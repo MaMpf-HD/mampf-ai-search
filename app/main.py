@@ -9,13 +9,15 @@ from fastapi import FastAPI
 from contextlib import asynccontextmanager
 
 from app.endpoints import ingest, search
-from app.core.config import settings
+from app.core.config import get_settings
 
 logging.basicConfig(
-    level=logging.INFO,
+    level=logging.DEBUG,
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
 )
 logger = logging.getLogger(__name__)
+
+settings = get_settings()
 
 
 @asynccontextmanager
@@ -42,8 +44,13 @@ async def lifespan(app: FastAPI):
     yield
     
     app.state.redis_conn.close()
-    await app.state.openai_client.close()
+    app.state.openai_client.close()
 
 app = FastAPI(title="MaMpfsearch API", lifespan=lifespan)
 
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}
+
 app.include_router(search.router, prefix="/search", tags=["search"])
+app.include_router(ingest.router, prefix="/ingest", tags=["ingest"])

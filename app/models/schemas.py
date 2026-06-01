@@ -1,12 +1,12 @@
-from __future__ import annotations
-
-from app.core.config import settings
+from app.core.config import get_settings
 from typing import Optional, List
 from typing_extensions import TypedDict # for python < 3.12, otherwise can be imported from typing
 from pydantic import BaseModel
 from sqlmodel import Field, SQLModel, Relationship, Column, Computed
 from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
 from pgvector.sqlalchemy import Vector
+
+settings = get_settings()
     
 class SingleWordSegmentSchema(TypedDict):
     """
@@ -25,10 +25,6 @@ class SearchRequest(BaseModel):
     query: str
     filters: Optional[dict] = None
 
-class ChunkSearchResult(BaseModel):
-    chunk: Chunk
-    score: float
-
 class Chunk(SQLModel):
     text: str
     start: float
@@ -36,6 +32,10 @@ class Chunk(SQLModel):
     index: int
     language: str
     word_segments: List[SingleWordSegmentSchema] = Field(sa_column=Column(JSONB))
+
+class ChunkSearchResult(BaseModel):
+    chunk: Chunk
+    score: float
     
 class ChunkWithEmbedding(Chunk):
     vector: list[float] = Field(sa_column=Column(Vector(settings.EMBEDDING_DIM)))
@@ -55,7 +55,7 @@ class ChunkDB(ChunkWithEmbedding, table=True):
         )
     )
     
-    lecture: Lecture = Relationship(back_populates="chunks")
+    lecture: Optional["Lecture"] = Relationship(back_populates="chunks")
     
 # ToDo: Maybe rename to LectureDB and CourseDB and have Lecture and Course as datamodels with name, rails_id and so on. 
 # Datamodels are then parsed from the request and given to the insert_db function which then creates the LectureDB and CourseDB models for the actual database insertion.
@@ -66,6 +66,7 @@ class Lecture(SQLModel, table=True):
     name: str
     chunks: List[ChunkDB] = Relationship(back_populates="lecture")
     course_id: Optional[int] = Field(foreign_key="courses.id")
+    course: Optional["Course"] = Relationship(back_populates="lectures")
 
 class Course(SQLModel, table=True):
     __tablename__ = "courses"
