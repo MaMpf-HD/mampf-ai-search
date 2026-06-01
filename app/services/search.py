@@ -108,7 +108,6 @@ def hybrid_search(
     fts_cte = _build_fts_search_cte(query_text, language, limit)
     rrf_cte = _build_rrf_cte(vector_cte, fts_cte, rrf_k, top_k)
 
-    # 3. Assemble and Execute Final Query
     final_query = (
         select(rrf_cte.c.rrf_score, ChunkDB)
         .join(ChunkDB, ChunkDB.id == rrf_cte.c.id)
@@ -117,7 +116,6 @@ def hybrid_search(
 
     results = session.exec(final_query).all()
 
-    # 4. Map Results
     return [
         ChunkSearchResult(chunk=chunk, score=score) 
         for score, chunk in results
