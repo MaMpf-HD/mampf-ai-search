@@ -8,7 +8,7 @@ from sqlmodel import create_engine
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 
-from app.endpoints import ingest, search
+from app.endpoints import ingest, search, exists
 from app.core.config import get_settings
 
 logging.basicConfig(
@@ -52,5 +52,6 @@ app = FastAPI(title="MaMpfsearch API", lifespan=lifespan)
 def health_check():
     return {"status": "ok"}
 
-app.include_router(search.router, prefix="/search", tags=["search"])
-app.include_router(ingest.router, prefix="/ingest", tags=["ingest"])
+app.include_router(search.router, prefix="/lecture", tags=["search"])
+app.include_router(ingest.router, prefix="/lecture", tags=["ingest"])
+app.include_router(exists.router, prefix="/lecture", tags=["exists"])

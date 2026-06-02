@@ -1,13 +1,18 @@
+import logging
 from typing import List
+from fastapi import Depends
 from sqlmodel import create_engine, Session, select
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
+from redis import Redis
+from redis.exceptions import RedisError
 
 from app.core.config import get_settings
 from app.core.exceptions import DatabaseError
 from app.models.schemas import Lecture, Course, ChunkDB, ChunkWithEmbedding
 
 settings = get_settings()
+logger = logging.getLogger(__name__)
 
 _database_engine : Engine = None
 
@@ -64,6 +69,38 @@ def get_lecture_or_create(lecture_rails_id: int, course_id: int, session: Sessio
     session.flush()
     session.refresh(lecture)
     return lecture
+
+def lecture_exists(lecture_rails_id: int, redis_connection: Redis) -> bool:
+    cache_key = f"lecture_exists:{lecture_rails_id}"
+
+    try:
+        cached_value = redis_connection.get(cache_key)
+        if cached_value is not None:
+            logger.debug(f"Cache hit for lecture_exists with lecture_rails_id={lecture_rails_id}")
+            return cached_value.decode("utf-8") == "True"
+
+    except RedisError as e:
+        logger.exception(f"Redis read error: {e}")
+
+    # Cache Miss
+    engine = get_database_engine()
+    logger.debug(f"Cache miss for lecture_exists with lecture_rails_id={lecture_rails_id}. Querying database.")
+    
+    try:
+        with Session(engine) as session:
+            statement = select(Lecture).where(Lecture.rails_id == lecture_rails_id)
+            lecture = session.exec(statement).first()
+            exists = bool(lecture)
+            
+            try:
+                redis_connection.setex(cache_key, settings.LECTURE_EXISTS_TTL, str(exists))
+            except RedisError as e:
+                logger.exception(f"Redis write error: {e}")
+                
+            return exists
+            
+    except SQLAlchemyError as e:
+        raise DatabaseError(f"Database operation failed: {e}") from e
 
 def get_course_or_create(course_rails_id: int, session: Session) -> Lecture:
     

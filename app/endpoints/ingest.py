@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 settings = get_settings()
 
-@router.post("/api/v1/ingest/{lecture_id}")
+@router.post("/ingest/{lecture_id}")
 async def ingest_lecture(
     lecture_id: int, 
     course_id: int,

@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     
     REDIS_HOST: str = "redis"
     REDIS_PORT: int = 6379
+    LECTURE_EXISTS_TTL: int = 3600
     
     POSTGRES_USER: str  = "mampf"
     POSTGRES_PASSWORD: str = "mampfpassword"
