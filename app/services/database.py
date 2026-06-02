@@ -1,7 +1,7 @@
 import logging
 from typing import List
 from fastapi import Depends
-from sqlmodel import create_engine, Session, select
+from sqlmodel import create_engine, Session, select, delete
 from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 from redis import Redis
@@ -43,6 +43,39 @@ def insert_db(lecture_rails_id: int, course_rails_id: int, vectors: List[ChunkWi
     except SQLAlchemyError as e:
         raise DatabaseError(f"Database operation failed: {e}") from e
         
+    
+def insert_db(
+    lecture_rails_id: int, 
+    course_rails_id: int, 
+    vectors: List[ChunkWithEmbedding], 
+):
+    engine = get_database_engine()
+
+    try:
+        with Session(engine) as session:
+            course = get_course_or_create(course_rails_id, session)
+            
+            statement = select(Lecture).where(Lecture.rails_id == lecture_rails_id)
+            existing_lecture = session.exec(statement).first()
+            
+            if existing_lecture:
+                logger.warning(
+                    f"Lecture with rails_id {lecture_rails_id} already exists. "
+                    f"Clearing existing chunks to perform an idempotent overwrite."
+                )
+                lecture = existing_lecture
+                
+                delete_statement = delete(ChunkDB).where(ChunkDB.lecture_id == lecture.id)
+                session.exec(delete_statement)
+                session.flush()
+            else:
+                logger.info(f"Creating fresh lecture record for rails_id {lecture_rails_id}.")
+                lecture = get_lecture_or_create(lecture_rails_id, course.id, session)
+            
+            insert_chunks(vectors, lecture, session)
+
+    except SQLAlchemyError as e:
+        raise DatabaseError(f"Database operation failed: {e}") from e
 
 def insert_chunks(chunks: List[ChunkWithEmbedding], lecture: Lecture, session: Session):
     
@@ -56,19 +89,6 @@ def insert_chunks(chunks: List[ChunkWithEmbedding], lecture: Lecture, session: S
 
     session.add_all(db_chunks)
     session.commit()
-
-def get_lecture_or_create(lecture_rails_id: int, course_id: int, session: Session) -> Lecture:
-
-    statement = select(Lecture).where(Lecture.rails_id == lecture_rails_id)
-    lecture = session.exec(statement).first()
-    if lecture:
-        return lecture
-    
-    lecture = Lecture(rails_id=lecture_rails_id, name="", course_id=course_id)
-    session.add(lecture)
-    session.flush()
-    session.refresh(lecture)
-    return lecture
 
 def lecture_exists(lecture_rails_id: int, redis_connection: Redis) -> bool:
     cache_key = f"lecture_exists:{lecture_rails_id}"
