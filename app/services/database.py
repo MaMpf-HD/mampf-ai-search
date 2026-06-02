@@ -109,7 +109,7 @@ def get_course_or_create(course_rails_id: int, session: Session) -> Lecture:
     if course:
         return course
     
-    course = Lecture(rails_id=course_rails_id, name="")
+    course = Course(rails_id=course_rails_id, name="")
     session.add(course)
     session.flush()
     session.refresh(course)
