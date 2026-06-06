@@ -53,13 +53,11 @@ class ChunkDB(ChunkWithEmbedding, table=True):
     
     lecture: Optional["Lecture"] = Relationship(back_populates="chunks")
 
-# Chunk result from the Database including information from the query like score and lecture_rails_id (important: not postgres lecture id but rails id)
-# TODO: Find a way to remove word_segments as this is a very heavy json blob and will cause some latency.
-class DBChunkSearchResult(BaseModel):
+class ChunkSearchResult(BaseModel):
+    chunk_id: int
     lecture_rails_id: int
     chunk_index: int
     text: str
-    word_segments: List[SingleWordSegmentSchema]
     rrf_score: float
 
 class SentenceMatch(BaseModel):
@@ -69,10 +67,10 @@ class SentenceMatch(BaseModel):
     # measures relevance to query
     rerank_score: Optional[float] = None
 
-class ChunkSearchResult(DBChunkSearchResult):
+class ChunkSentenceScores(BaseModel):
     sentences: List[SentenceMatch]
     
-# ToDo: Maybe rename to LectureDB and CourseDB and have Lecture and Course as datamodels with name, rails_id and so on. 
+# TODO: Maybe rename to LectureDB and CourseDB and have Lecture and Course as datamodels with name, rails_id and so on. 
 # Datamodels are then parsed from the request and given to the insert_db function which then creates the LectureDB and CourseDB models for the actual database insertion.
 class Lecture(SQLModel, table=True):
     __tablename__ = "lectures"

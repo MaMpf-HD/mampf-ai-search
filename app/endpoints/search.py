@@ -5,8 +5,10 @@ from fastapi import APIRouter, Depends
 from sqlmodel import Session
 from app.core.deps import get_openai_client, get_database_session
 from app.core.config import get_settings
-from app.models.schemas import SearchRequest, ChunkSearchResult
-from app.services.search import hybrid_search, detect_pg_language
+from app.models.schemas import SearchRequest, ChunkSearchResult, ChunkSentenceScores
+from app.services.search import hybrid_search
+from app.services.database import get_chunks
+from app.services.reranking import rerank_sentences
 
 from openai import OpenAI
 
@@ -34,3 +36,20 @@ def search_endpoint(
     logger.info(f"Search request finished for request: {request.query}")
     
     return results
+
+@router.post("/score-sentences", response_model=list[ChunkSentenceScores])
+def score_sentences(
+    query: str,
+    chunk_ids: list[int]
+):
+    
+    logger.info(f"Retrieved rerank request: {query}")
+    
+    chunks = get_chunks(chunk_ids)
+    sentence_scores: list[ChunkSentenceScores] = rerank_sentences(chunks, query)
+    
+    logger.info(f"Sentences ranked for query: {query}")
+    
+    return sentence_scores
+    
+    

@@ -1,5 +1,5 @@
 import logging
-from typing import List
+from typing import List, Optional
 from fastapi import Depends
 from sqlmodel import create_engine, Session, select, delete
 from sqlalchemy.engine import Engine
@@ -142,3 +142,31 @@ def get_course_or_create(course_rails_id: int, session: Session) -> Lecture:
     session.flush()
     session.refresh(course)
     return course
+
+def get_chunks(chunk_ids: int | List[int]) -> List[ChunkDB]:
+
+    if isinstance(chunk_ids, int):
+        chunk_ids = [chunk_ids]
+        
+    if not chunk_ids:
+        return []
+
+    engine = get_database_engine()
+
+    try:
+        with Session(engine) as session:
+            statement = select(ChunkDB).where(ChunkDB.id.in_(chunk_ids))
+            chunks = session.exec(statement).all()
+        
+    except SQLAlchemyError as e:
+        raise DatabaseError(f"Failed to get chunks: {e}") from e
+    
+    id_set = set(chunk_ids)
+    found_ids = {chunk.id for chunk in chunks}
+    
+    missing_ids = id_set - found_ids
+    
+    if missing_ids:
+        logger.warning(f"Could not find the following chunk IDs in the database: {missing_ids}")
+    
+    return list(chunks)
