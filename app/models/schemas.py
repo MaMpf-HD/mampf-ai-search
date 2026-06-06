@@ -33,10 +33,6 @@ class Chunk(SQLModel):
     language: str
     word_segments: List[SingleWordSegmentSchema] = Field(sa_column=Column(JSONB))
 
-class ChunkSearchResult(BaseModel):
-    chunk: Chunk
-    score: float
-    
 class ChunkWithEmbedding(Chunk):
     vector: list[float] = Field(sa_column=Column(Vector(settings.EMBEDDING_DIM)))
     
@@ -56,6 +52,25 @@ class ChunkDB(ChunkWithEmbedding, table=True):
     )
     
     lecture: Optional["Lecture"] = Relationship(back_populates="chunks")
+
+# Chunk result from the Database including information from the query like score and lecture_rails_id (important: not postgres lecture id but rails id)
+# TODO: Find a way to remove word_segments as this is a very heavy json blob and will cause some latency.
+class DBChunkSearchResult(BaseModel):
+    lecture_rails_id: int
+    chunk_index: int
+    text: str
+    word_segments: List[SingleWordSegmentSchema]
+    rrf_score: float
+
+class SentenceMatch(BaseModel):
+    sentence: str
+    start: float
+    end: float
+    # measures relevance to query
+    rerank_score: Optional[float] = None
+
+class ChunkSearchResult(DBChunkSearchResult):
+    sentences: List[SentenceMatch]
     
 # ToDo: Maybe rename to LectureDB and CourseDB and have Lecture and Course as datamodels with name, rails_id and so on. 
 # Datamodels are then parsed from the request and given to the insert_db function which then creates the LectureDB and CourseDB models for the actual database insertion.

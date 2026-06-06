@@ -28,21 +28,6 @@ def get_database_engine() -> Engine:
     
     return _database_engine
 
-def insert_db(lecture_rails_id: int, course_rails_id: int, vectors: List[ChunkWithEmbedding]):
-    engine = get_database_engine()
-
-    try:
-        with Session(engine) as session:
-
-            course = get_course_or_create(course_rails_id, session)
-
-            lecture = get_lecture_or_create(lecture_rails_id, course.id, session)
-            
-            insert_chunks(vectors, lecture, session)
-            
-    except SQLAlchemyError as e:
-        raise DatabaseError(f"Database operation failed: {e}") from e
-        
     
 def insert_db(
     lecture_rails_id: int, 
@@ -70,12 +55,21 @@ def insert_db(
                 session.flush()
             else:
                 logger.info(f"Creating fresh lecture record for rails_id {lecture_rails_id}.")
-                lecture = get_lecture_or_create(lecture_rails_id, course.id, session)
+                lecture = create_lecture(lecture_rails_id, course.id, session)
             
             insert_chunks(vectors, lecture, session)
 
     except SQLAlchemyError as e:
         raise DatabaseError(f"Database operation failed: {e}") from e
+
+def create_lecture(lecture_rails_id: int, course_id: int, session: Session) -> Lecture:
+    lecture = Lecture(rails_id=lecture_rails_id, name="", course_id=course_id)
+
+    session.add(lecture)
+    session.flush()
+    session.refresh(lecture)
+
+    return lecture
 
 def insert_chunks(chunks: List[ChunkWithEmbedding], lecture: Lecture, session: Session):
     
@@ -118,6 +112,20 @@ def lecture_exists(lecture_rails_id: int, redis_connection: Redis) -> bool:
                 logger.exception(f"Redis write error: {e}")
                 
             return exists
+            
+    except SQLAlchemyError as e:
+        raise DatabaseError(f"Database operation failed: {e}") from e
+
+def get_all_lecture_rails_ids() -> List[int]:
+    engine = get_database_engine()
+    logger.debug("Cache miss for all_lecture_rails_ids. Querying database.")
+    
+    try:
+        with Session(engine) as session:
+            statement = select(Lecture.rails_id)
+            rails_ids = list(session.exec(statement).all())
+                
+            return rails_ids
             
     except SQLAlchemyError as e:
         raise DatabaseError(f"Database operation failed: {e}") from e

@@ -7,8 +7,12 @@ class TranscriptionError(IngestionPipelineError):
 class ChunkingError(IngestionPipelineError):
     pass
 
-class EmbeddingError(IngestionPipelineError):
-    pass
-
 class DatabaseError(IngestionPipelineError):
     pass
+
+class EmbeddingError(Exception):
+    pass
+
+class RerankingError(Exception):
+    pass
+

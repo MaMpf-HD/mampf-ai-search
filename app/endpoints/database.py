@@ -2,7 +2,7 @@ import logging
 from fastapi import APIRouter, Depends
 from app.core.config import get_settings
 from app.core import deps
-from app.services.database import lecture_exists
+from app.services.database import lecture_exists, get_all_lecture_rails_ids
 
 from redis import Redis
 
@@ -21,3 +21,10 @@ def exists(
         "exists": lecture_exists_in_db
     }
     
+@router.post("/list/")
+def list_lectures():
+
+    lecture_rails_ids = get_all_lecture_rails_ids()
+    return {
+        "lecture_rails_ids": lecture_rails_ids
+    }

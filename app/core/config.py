@@ -32,6 +32,12 @@ class Settings(BaseSettings):
     EMBEDDING_SINGLE_TIMEOUT: float = 10
     EMBEDDING_BATCH_TIMEOUT: float = 25
     
+    RERANKING_BASE_URL: str = "http://reranker:8002/v1"
+    RERANKING_MODEL_NAME: str = "BAAI/bge-reranker-v2-m3"
+    RERANKING_BATCH_SIZE: int = 16
+    RERANKING_SINGLE_TIMEOUT: float = 10
+    RERANKING_BATCH_TIMEOUT: float = 25
+    
     WHISPER_MODEL_NAME: str = "large-v3"
     WHISPER_DEVICE: str = "cuda"
     WHISPER_BATCH_SIZE: int = 16 

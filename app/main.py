@@ -8,11 +8,11 @@ from sqlmodel import create_engine
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
 
-from app.endpoints import ingest, search, exists
+from app.endpoints import database, ingest, search
 from app.core.config import get_settings
 
 logging.basicConfig(
-    level=logging.DEBUG,
+    level=logging.INFO,
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
 )
 logger = logging.getLogger(__name__)
@@ -54,4 +54,4 @@ def health_check():
 
 app.include_router(search.router, prefix="/lecture", tags=["search"])
 app.include_router(ingest.router, prefix="/lecture", tags=["ingest"])
-app.include_router(exists.router, prefix="/lecture", tags=["exists"])
+app.include_router(database.router, prefix="/lecture", tags=["database"])

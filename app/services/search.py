@@ -1,11 +1,12 @@
 import logging
-from typing import List
+from typing import List, Tuple
 import langdetect
 from sqlalchemy import select, func, CTE
 from sqlmodel import Session
 from openai import OpenAI
 
-from app.models.schemas import ChunkDB, ChunkSearchResult
+from app.models.schemas import ChunkDB, DBChunkSearchResult, ChunkSearchResult, SentenceMatch, Lecture
+from app.services.reranking import score_relevance
 from app.core.config import get_settings
 
 logger = logging.getLogger(__name__)
@@ -111,14 +112,103 @@ def hybrid_search(
     rrf_cte = _build_rrf_cte(vector_cte, fts_cte, rrf_k, top_k)
 
     final_query = (
-        select(rrf_cte.c.rrf_score, ChunkDB)
+        select(
+            rrf_cte.c.rrf_score, 
+            ChunkDB.index.label("chunk_index"), 
+            ChunkDB.text, 
+            ChunkDB.word_segments,
+            ChunkDB.word_segments, 
+            Lecture.rails_id.label("lecture_rails_id")
+        )
         .join(ChunkDB, ChunkDB.id == rrf_cte.c.id)
+        .join(Lecture, Lecture.id == ChunkDB.lecture_id)
         .order_by(rrf_cte.c.rrf_score.desc())
     )
 
     results = session.exec(final_query).all()
-
-    return [
-        ChunkSearchResult(chunk=chunk, score=score) 
-        for score, chunk in results
+    
+    db_search_results = [
+        DBChunkSearchResult(
+            lecture_rails_id=r.lecture_rails_id,
+            chunk_index=r.chunk_index,
+            text=r.text,
+            word_segments=r.word_segments,
+            rrf_score=r.rrf_score
+        )
+        for r in results
     ]
+    
+    search_results: List[ChunkSearchResult] = format_results(db_search_results, query_text)
+    return search_results
+
+
+def format_results(
+    db_chunks: List[DBChunkSearchResult], 
+    query: str
+) -> List[ChunkSearchResult]:
+    
+    formatted_results: List[ChunkSearchResult] = []
+    
+    for chunk in db_chunks:
+        sentences = _segment_words_into_sentences(chunk.word_segments)
+        
+        windows = _create_sliding_windows(sentences)
+        relevance_scores = score_relevance(query=query, sentences=windows)
+        
+        for sentence, score in zip(sentences, relevance_scores):
+            sentence.rerank_score = score
+        
+        formatted_results.append(
+            ChunkSearchResult(
+                **chunk.model_dump(),
+                sentences=sentences
+            )
+        )
+
+    return formatted_results
+
+def _segment_words_into_sentences(word_segments: list) -> List[SentenceMatch]:
+
+    sentences: List[SentenceMatch] = []
+    current_sentence_words: List[str] = []
+    start_time = None
+    
+    total_words = len(word_segments)
+
+    for i, word_segment in enumerate(word_segments):
+        word = word_segment.get("word", "")
+        current_sentence_words.append(word)
+        
+        if start_time is None: 
+            start_time = word_segment.get("start", 0.0)
+
+        is_punctuation = word.endswith((".", "!", "?"))
+        is_last_word = (i == total_words - 1)
+
+        if not (is_punctuation or is_last_word):
+            continue
+
+        sentences.append(
+            SentenceMatch(
+                sentence=" ".join(current_sentence_words).strip(), 
+                start=start_time, 
+                end=word_segment.get("end", 0.0)
+            )
+        )
+        current_sentence_words = []
+        start_time = None
+
+    return sentences
+
+def _create_sliding_windows(sentences: List[SentenceMatch], window_size: int = 3) -> List[str]:
+    windows: List[str] = []
+    half = window_size // 2
+    
+    for i in range(len(sentences)):
+        start_idx = max(0, i - half)
+        end_idx = min(len(sentences), i + half + 1)
+        
+        window_slice = sentences[start_idx:end_idx]
+        windows.append(" ".join([s.sentence for s in window_slice]))
+        
+    return windows

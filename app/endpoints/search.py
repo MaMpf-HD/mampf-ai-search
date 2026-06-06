@@ -31,4 +31,6 @@ def search_endpoint(
         top_k=10
     )
     
+    logger.info(f"Search request finished for request: {request.query}")
+    
     return results
