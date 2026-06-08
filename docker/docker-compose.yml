@@ -9,6 +9,9 @@ services:
       - POSTGRES_HOST=db
     volumes:
       - ..:/workspace
+    user: "1000:1000"
+    security_opt:
+      - no-new-privileges:true
     #command: bash -c "alembic upgrade head && fastapi run app/main.py"
     command: bash -c "alembic upgrade head && fastapi dev app/main.py --host 0.0.0.0"
     healthcheck:
@@ -33,6 +36,9 @@ services:
       - POSTGRES_HOST=db
     volumes:
       - ..:/workspace
+    user: "1000:1000"
+    security_opt:
+      - no-new-privileges:true
     deploy:
       resources:
         reservations:
@@ -102,6 +108,9 @@ services:
       - SYS_NICE
     volumes:
       - huggingface_cache:/root/.cache/huggingface
+    user: "1000:1000"
+    security_opt:
+      - no-new-privileges:true
     depends_on:
       - embedder
     deploy:
