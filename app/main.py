@@ -52,6 +52,6 @@ app = FastAPI(title="MaMpfsearch API", lifespan=lifespan)
 def health_check():
     return {"status": "ok"}
 
-app.include_router(search.router, prefix="/lecture", tags=["search"])
-app.include_router(ingest.router, prefix="/lecture", tags=["ingest"])
-app.include_router(database.router, prefix="/lecture", tags=["database"])
+app.include_router(search.router, prefix="/lesson", tags=["search"])
+app.include_router(ingest.router, prefix="/lesson", tags=["ingest"])
+app.include_router(database.router, prefix="/lesson", tags=["database"])

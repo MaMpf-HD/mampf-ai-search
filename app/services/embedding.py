@@ -26,7 +26,7 @@ def get_embedding_client() -> OpenAI:
     return _embedding_client
     
 
-def embed_lecture(chunks: List[Chunk]) -> List[ChunkWithEmbedding]:
+def embed_lesson(chunks: List[Chunk]) -> List[ChunkWithEmbedding]:
     
     logger.info(f"Embedding {len(chunks)} chunks")
     

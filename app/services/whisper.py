@@ -37,7 +37,7 @@ def get_whisper_model() -> FasterWhisperPipeline:
 
 
 @cache_during_dev(cache_dir= "./data/cache/")
-def transcribe_lecture(video_url: str, audio_path: Path, srt_path: Path) -> Tuple[List[SingleWordSegment], str]:
+def transcribe_lesson(video_url: str, audio_path: Path, srt_path: Path) -> Tuple[List[SingleWordSegment], str]:
     logger.info(f"Starting transcription pipeline for video: {video_url}")
 
     _download_audio(video_url, audio_path)

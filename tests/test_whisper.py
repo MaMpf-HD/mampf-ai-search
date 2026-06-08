@@ -6,7 +6,7 @@ import pytest
 whisperx = pytest.importorskip("whisperx")
 
 from app.core.config import get_settings
-from app.services.whisper import transcribe_lecture
+from app.services.whisper import transcribe_lesson
 from tests.conftest import TRANSCRIPT_CACHE
 
 settings = get_settings()
@@ -15,7 +15,7 @@ settings = get_settings()
 # docker compose exec whisper bash -c 'RUN_WHISPER_REAL=1 MP4_TEST_URL="https://mampf.mathi.uni-heidelberg.de/mediaforward/medium/53310/video/3baeab738e9f5a69f6b5bd61c4bc04aa.mp4" pytest tests/test_whisper.py -s -v'
 
 @pytest.mark.skipif(not os.environ.get("RUN_WHISPER_REAL"), reason="Need RUN_WHISPER_REAL env var to run expensive whisper test.")
-def test_transcribe_lecture():
+def test_transcribe_lesson():
     video_url = os.environ.get("MP4_TEST_URL")
     assert video_url, "Must provide MP4_TEST_URL env var."
     
@@ -28,7 +28,7 @@ def test_transcribe_lecture():
     audio_path = "/workspace/tests/data/test_audio.wav"
     srt_path = "/workspace/tests/data/test_audio.srt"
     
-    word_segments = transcribe_lecture(
+    word_segments = transcribe_lesson(
         video_url=video_url,
         audio_path=audio_path,
         srt_path=srt_path,

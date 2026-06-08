@@ -19,7 +19,7 @@ class SingleWordSegmentSchema(TypedDict):
     score: float
 
 class IngestRequest(BaseModel):
-    lecture_id: str
+    lesson_id: str
 
 class SearchRequest(BaseModel):
     query: str
@@ -40,7 +40,7 @@ class ChunkDB(ChunkWithEmbedding, table=True):
     __tablename__ = "chunks"
     
     id: Optional[int] = Field(default=None, primary_key=True)
-    lecture_id: int = Field(foreign_key="lectures.id")
+    lesson_id: int = Field(foreign_key="lessons.id")
     
     text_searchable: Optional[str] = Field(
         default=None,
@@ -51,11 +51,11 @@ class ChunkDB(ChunkWithEmbedding, table=True):
         )
     )
     
-    lecture: Optional["Lecture"] = Relationship(back_populates="chunks")
+    lesson: Optional["Lesson"] = Relationship(back_populates="chunks")
 
 class ChunkSearchResult(BaseModel):
     chunk_id: int
-    lecture_rails_id: int
+    lesson_rails_id: int
     chunk_index: int
     text: str
     rrf_score: float
@@ -70,16 +70,25 @@ class SentenceMatch(BaseModel):
 class ChunkSentenceScores(BaseModel):
     sentences: List[SentenceMatch]
     
-# TODO: Maybe rename to LectureDB and CourseDB and have Lecture and Course as datamodels with name, rails_id and so on. 
-# Datamodels are then parsed from the request and given to the insert_db function which then creates the LectureDB and CourseDB models for the actual database insertion.
+# TODO: Maybe rename to LessonDB and LectureDB and have Lesson and Lecture as datamodels with name, rails_id and so on. 
+# Datamodels are then parsed from the request and given to the insert_db function which then creates the LessonDB and LectureDB models for the actual database insertion.
+class Lesson(SQLModel, table=True):
+    __tablename__ = "lessons"
+    id: Optional[int] = Field(default=None, primary_key=True)
+    rails_id: int = Field(unique=True, index=True)
+    name: str
+    chunks: List[ChunkDB] = Relationship(back_populates="lesson")
+    lecture_id: Optional[int] = Field(foreign_key="lectures.id")
+    lecture: Optional["Lecture"] = Relationship(back_populates="lessons")
+
 class Lecture(SQLModel, table=True):
     __tablename__ = "lectures"
     id: Optional[int] = Field(default=None, primary_key=True)
     rails_id: int = Field(unique=True, index=True)
     name: str
-    chunks: List[ChunkDB] = Relationship(back_populates="lecture")
+    description: Optional[str] = None
+    lessons: List[Lesson] = Relationship(back_populates="lecture")
     course_id: Optional[int] = Field(foreign_key="courses.id")
-    course: Optional["Course"] = Relationship(back_populates="lectures")
 
 class Course(SQLModel, table=True):
     __tablename__ = "courses"
@@ -87,4 +96,4 @@ class Course(SQLModel, table=True):
     rails_id: int = Field(unique=True, index=True)
     name: str
     description: Optional[str] = None
-    lectures: List[Lecture] = Relationship(back_populates="course")
+    lectures: List[Lecture] = Relationship(back_populates="lecture")

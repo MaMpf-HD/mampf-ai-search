@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 settings = get_settings()
 
-def chunk_lecture(word_segments: List[SingleWordSegment],
+def chunk_lesson(word_segments: List[SingleWordSegment],
                   language: str,
                   target_chunk_size: int =settings.TARGET_CHUNK_SIZE,
                   max_chunk_size: int =settings.MAX_CHUNK_SIZE,

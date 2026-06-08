@@ -1,15 +1,15 @@
 import json
 from pathlib import Path
 
-from app.services.chunking import chunk_lecture
+from app.services.chunking import chunk_lesson
 from app.core.config import get_settings
 from tests.conftest import CHUNKING_OUTPUT
 
 settings = get_settings()
 
-def test_chunk_lecture_logic(cached_transcript):
+def test_chunk_lesson_logic(cached_transcript):
     # test chunking based on cached transcript
-    chunks = chunk_lecture(cached_transcript)
+    chunks = chunk_lesson(cached_transcript)
     
     with open(CHUNKING_OUTPUT, "w", encoding="utf-8") as f:
         json.dump([chunk.model_dump() for chunk in chunks], f, indent=4)

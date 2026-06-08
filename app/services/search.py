@@ -5,7 +5,7 @@ from sqlalchemy import select, func, CTE
 from sqlmodel import Session
 from openai import OpenAI
 
-from app.models.schemas import ChunkDB, ChunkSearchResult, ChunkSearchResult, Lecture
+from app.models.schemas import ChunkDB, ChunkSearchResult, ChunkSearchResult, Lesson
 from app.services.reranking import score_relevance
 from app.core.config import get_settings
 
@@ -117,10 +117,10 @@ def hybrid_search(
             ChunkDB.id,
             ChunkDB.index.label("chunk_index"), 
             ChunkDB.text, 
-            Lecture.rails_id.label("lecture_rails_id")
+            Lesson.rails_id.label("lesson_rails_id")
         )
         .join(ChunkDB, ChunkDB.id == rrf_cte.c.id)
-        .join(Lecture, Lecture.id == ChunkDB.lecture_id)
+        .join(Lesson, Lesson.id == ChunkDB.lesson_id)
         .order_by(rrf_cte.c.rrf_score.desc())
     )
 
@@ -129,7 +129,7 @@ def hybrid_search(
     search_results = [
         ChunkSearchResult(
             chunk_id=r.id,
-            lecture_rails_id=r.lecture_rails_id,
+            lesson_rails_id=r.lesson_rails_id,
             chunk_index=r.chunk_index,
             text=r.text,
             rrf_score=r.rrf_score

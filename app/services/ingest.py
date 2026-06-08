@@ -6,9 +6,9 @@ from pathlib import Path
 from typing import Dict, List, Tuple, TYPE_CHECKING
 
 from app.models.schemas import Chunk, ChunkWithEmbedding
-from app.services.whisper import transcribe_lecture
-from app.services.chunking import chunk_lecture
-from app.services.embedding import embed_lecture
+from app.services.whisper import transcribe_lesson
+from app.services.chunking import chunk_lesson
+from app.services.embedding import embed_lesson
 from app.services.database import insert_db
 from app.core.exceptions import TranscriptionError, ChunkingError, EmbeddingError, DatabaseError
 
@@ -21,48 +21,48 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-def ingest_lecture_pipeline(lecture_id: str, # rails_id from the original lecture
-                            course_id: str,  # rails_id from the original lecture
+def ingest_lesson_pipeline(lesson_id: str, # rails_id from the original lesson
+                            lecture_id: str,  # rails_id from the original lesson
                             video_url: Path,
                             metadata: Dict):
 
-    audio_path = f"/workspace/data/{lecture_id}.wav"
-    srt_path = f"/workspace/data/{lecture_id}.srt"
+    audio_path = f"/workspace/data/{lesson_id}.wav"
+    srt_path = f"/workspace/data/{lesson_id}.srt"
     
     try:
-        word_segments, language = transcribe_lecture(video_url, audio_path, srt_path)
+        word_segments, language = transcribe_lesson(video_url, audio_path, srt_path)
         
-        chunks: List[Chunk] = chunk_lecture(word_segments, language)
+        chunks: List[Chunk] = chunk_lesson(word_segments, language)
         
-        vectors: List[ChunkWithEmbedding] = embed_lecture(chunks)
+        vectors: List[ChunkWithEmbedding] = embed_lesson(chunks)
         
-        insert_db(lecture_id, course_id, vectors)
+        insert_db(lesson_id, lecture_id, vectors)
         
-        return {"status": "complete", "lecture_id": lecture_id}
+        return {"status": "complete", "lesson_id": lesson_id}
     
     except TranscriptionError as e:
-        logger.exception(f"[{lecture_id}] Transcription failed: {e}")
+        logger.exception(f"[{lesson_id}] Transcription failed: {e}")
         # raise so error propagates and rq worker actually failes
         raise 
         # return {"status": "error", "stage": "transcription", "message": str(e)}
         
     except ChunkingError as e:
-        logger.exception(f"[{lecture_id}] Chunking failed: {e}")
+        logger.exception(f"[{lesson_id}] Chunking failed: {e}")
         raise 
         # return {"status": "error", "stage": "chunking", "message": str(e)}
 
     except EmbeddingError as e:
-        logger.exception(f"[{lecture_id}] Embedding failed: {e}")
+        logger.exception(f"[{lesson_id}] Embedding failed: {e}")
         raise 
         # return {"status": "error", "stage": "embedding", "message": str(e)}
 
     except DatabaseError as e:
-        logger.exception(f"[{lecture_id}] Database insertion failed: {e}")
+        logger.exception(f"[{lesson_id}] Database insertion failed: {e}")
         raise 
         # return {"status": "error", "stage": "database", "message": str(e)}
         
     except Exception as e:
-        logger.exception(f"[{lecture_id}] Unexpected pipeline error: {e}")
+        logger.exception(f"[{lesson_id}] Unexpected pipeline error: {e}")
         raise 
         # return {"status": "error", "stage": "unknown", "message": "An unexpected error occurred."}
         
