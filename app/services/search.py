@@ -117,6 +117,8 @@ def hybrid_search(
             ChunkDB.id,
             ChunkDB.index.label("chunk_index"), 
             ChunkDB.text, 
+            ChunkDB.start,
+            ChunkDB.end,
             Lesson.rails_id.label("lesson_rails_id")
         )
         .join(ChunkDB, ChunkDB.id == rrf_cte.c.id)
@@ -129,6 +131,8 @@ def hybrid_search(
     search_results = [
         ChunkSearchResult(
             chunk_id=r.id,
+            start_time=r.start,
+            end_time=r.end,
             lesson_rails_id=r.lesson_rails_id,
             chunk_index=r.chunk_index,
             text=r.text,
