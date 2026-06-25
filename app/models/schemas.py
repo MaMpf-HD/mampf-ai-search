@@ -89,6 +89,7 @@ class Lecture(SQLModel, table=True):
     description: Optional[str] = None
     lessons: List[Lesson] = Relationship(back_populates="lecture")
     course_id: Optional[int] = Field(foreign_key="courses.id")
+    course: Optional["Course"] = Relationship(back_populates="lectures")
 
 class Course(SQLModel, table=True):
     __tablename__ = "courses"
@@ -96,4 +97,4 @@ class Course(SQLModel, table=True):
     rails_id: int = Field(unique=True, index=True)
     name: str
     description: Optional[str] = None
-    lectures: List[Lecture] = Relationship(back_populates="lecture")
+    lectures: List[Lecture] = Relationship(back_populates="course")

@@ -10,19 +10,37 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 settings = get_settings()
 
-@router.post("/ingest/{lesson_id}")
-async def ingest_lesson(
-    lesson_id: int, 
-    lecture_id: int,
+@router.post("/ingest")
+def ingest_lesson(
+    lesson_rails_id: int, 
+    lecture_rails_id: int,
+    course_rails_id: int,
     video_url: str,
     q: Queue = Depends(deps.get_transcription_queue),
 
 ):
     
+    logger.info(
+        f"Received ingest request: lesson_id={lesson_rails_id}, "
+        f"lecture_rails_id={lecture_rails_id}, "
+        f"course_rails_id={course_rails_id}, "
+        f"video_url={video_url}"
+    )
+    
+    # TODO: Find a way to remove development code from production: Maybe just use host.docker.internal in MaMpf for local development?
+    if settings.DEVELOPMENT:
+        dev_host = "host.docker.internal" 
+        
+        video_url = video_url.replace("http://localhost", f"http://{dev_host}") \
+                             .replace("http://127.0.0.1", f"http://{dev_host}")
+        
+        logger.debug(f"Adjusted video_url in development mode: {video_url}")
+    
     job = q.enqueue(
         ingest_lesson_job, 
-        lesson_id, 
-        lecture_id,
+        lesson_rails_id, 
+        lecture_rails_id,
+        course_rails_id,
         video_url, 
         {}, # other metadata
         job_timeout=settings.JOB_TIMEOUT_SECONDS

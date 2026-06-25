@@ -10,7 +10,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter()
 settings = get_settings()
 
-@router.post("/exists/{lesson_id}")
+@router.post("/exists")
 def exists(
     lesson_id: int, 
     redis_connection: Redis = Depends(deps.get_redis_connection)
@@ -21,9 +21,9 @@ def exists(
         "exists": lesson_exists_in_db
     }
     
-@router.post("/list/")
+@router.post("/list")
 def list_lessons():
-
+    
     lesson_rails_ids = get_all_lesson_rails_ids()
     return {
         "lesson_rails_ids": lesson_rails_ids

@@ -3,6 +3,8 @@ services:
     build: 
       context: ..
       dockerfile: docker/Dockerfile
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     env_file:
       - ../.env
     environment:
@@ -66,7 +68,7 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
   
   embedder:
     image: nvcr.io/nvidia/vllm:25.09-py3 
@@ -124,3 +126,7 @@ services:
 volumes:
   postgres_data:
   huggingface_cache:
+
+networks:
+  default:
+    name: mampfsearch_network
