@@ -127,8 +127,8 @@ def hybrid_search(
     rrf_k: int = 60
 ) -> List[ChunkSearchResult]:
     
-    if not filters.whitelist_lecture_ids and not filters.whitelist_lesson_ids:
-        logger.warning("Search request blocked, because no filters were provided.")
+    if not (filters.whitelist_lecture_ids or filters.whitelist_lesson_ids):
+        logger.warning("Search request blocked, because no whitelist was provided.")
         return []
         
     language = detect_pg_language(query_text)
