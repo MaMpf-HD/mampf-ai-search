@@ -1,7 +1,7 @@
 import logging
 import sys
 
-from app.services.ingest import ingest_lesson_pipeline
+from app.services.ingest import ingest_media_pipeline
 from app.core.config import get_settings
 
 from openai import OpenAI
@@ -19,19 +19,21 @@ settings = get_settings()
 
 # Worker script running on the whisper docker container
 
-def ingest_lesson_job(
-        lesson_rails_id: int,
+def ingest_media_job(
+        media_rails_id: int,
         lecture_rails_id: int,
         course_rails_id: int,
         video_url: str,
+        lesson_rails_id: int | None,
         metadata: dict
 ):
     
-    return ingest_lesson_pipeline(
-        lesson_rails_id=lesson_rails_id,
+    return ingest_media_pipeline(
+        media_rails_id=media_rails_id,
         lecture_rails_id=lecture_rails_id,
         course_rails_id=course_rails_id,
         video_url=video_url,
+        lesson_rails_id=lesson_rails_id,
         metadata=metadata
     )
 

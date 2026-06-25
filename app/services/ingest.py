@@ -21,14 +21,15 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
-def ingest_lesson_pipeline(lesson_rails_id: int,
+def ingest_media_pipeline(media_rails_id: int,
                            lecture_rails_id: int,
                            course_rails_id: int,
                            video_url: Path,
-                           metadata: Dict):
+                           metadata: Dict,
+                           lesson_rails_id: int | None = None):
 
-    audio_path = f"/workspace/data/{lesson_rails_id}.wav"
-    srt_path = f"/workspace/data/{lesson_rails_id}.srt"
+    audio_path = f"/workspace/data/{media_rails_id}.wav"
+    srt_path = f"/workspace/data/{media_rails_id}.srt"
     
     try:
         word_segments, language = transcribe_lesson(video_url, audio_path, srt_path)
@@ -37,33 +38,33 @@ def ingest_lesson_pipeline(lesson_rails_id: int,
         
         vectors: List[ChunkWithEmbedding] = embed_lesson(chunks)
         
-        insert_db(lesson_rails_id, lecture_rails_id, course_rails_id, vectors)
+        insert_db(media_rails_id, lecture_rails_id, course_rails_id, vectors, lesson_rails_id)
         
-        return {"status": "complete", "lesson_id": lesson_rails_id}
+        return {"status": "complete", "media_id": media_rails_id}
     
     except TranscriptionError as e:
-        logger.exception(f"[{lesson_rails_id}] Transcription failed: {e}")
+        logger.exception(f"[{media_rails_id}] Transcription failed: {e}")
         # raise so error propagates and rq worker actually failes
         raise 
         # return {"status": "error", "stage": "transcription", "message": str(e)}
         
     except ChunkingError as e:
-        logger.exception(f"[{lesson_rails_id}] Chunking failed: {e}")
+        logger.exception(f"[{media_rails_id}] Chunking failed: {e}")
         raise 
         # return {"status": "error", "stage": "chunking", "message": str(e)}
 
     except EmbeddingError as e:
-        logger.exception(f"[{lesson_rails_id}] Embedding failed: {e}")
+        logger.exception(f"[{media_rails_id}] Embedding failed: {e}")
         raise 
         # return {"status": "error", "stage": "embedding", "message": str(e)}
 
     except DatabaseError as e:
-        logger.exception(f"[{lesson_rails_id}] Database insertion failed: {e}")
+        logger.exception(f"[{media_rails_id}] Database insertion failed: {e}")
         raise 
         # return {"status": "error", "stage": "database", "message": str(e)}
         
     except Exception as e:
-        logger.exception(f"[{lesson_rails_id}] Unexpected pipeline error: {e}")
+        logger.exception(f"[{media_rails_id}] Unexpected pipeline error: {e}")
         raise 
         # return {"status": "error", "stage": "unknown", "message": "An unexpected error occurred."}
         

@@ -4,24 +4,26 @@ from rq import Queue
 from fastapi import APIRouter, Depends
 from app.core import deps
 from app.core.config import get_settings
-from app.services.ingest_worker import ingest_lesson_job
+from app.services.ingest_worker import ingest_media_job
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
 settings = get_settings()
 
 @router.post("/ingest")
-def ingest_lesson(
-    lesson_rails_id: int, 
+def ingest_media(
+    media_rails_id: int, 
     lecture_rails_id: int,
     course_rails_id: int,
     video_url: str,
+    lesson_rails_id: int | None = None,
     q: Queue = Depends(deps.get_transcription_queue),
 
 ):
     
     logger.info(
-        f"Received ingest request: lesson_id={lesson_rails_id}, "
+        f"Received ingest request: media_id={media_rails_id}, "
+        f"lesson_id={lesson_rails_id}, "
         f"lecture_rails_id={lecture_rails_id}, "
         f"course_rails_id={course_rails_id}, "
         f"video_url={video_url}"
@@ -37,11 +39,12 @@ def ingest_lesson(
         logger.debug(f"Adjusted video_url in development mode: {video_url}")
     
     job = q.enqueue(
-        ingest_lesson_job, 
-        lesson_rails_id, 
+        ingest_media_job, 
+        media_rails_id, 
         lecture_rails_id,
         course_rails_id,
-        video_url, 
+        video_url,
+        lesson_rails_id,
         {}, # other metadata
         job_timeout=settings.JOB_TIMEOUT_SECONDS
     )

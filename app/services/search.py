@@ -5,7 +5,7 @@ from sqlalchemy import select, func, CTE, or_
 from sqlmodel import Session
 from openai import OpenAI
 
-from app.models.schemas import ChunkDB, ChunkSearchResult, Lesson, Lecture, SearchFilters
+from app.models.schemas import ChunkDB, ChunkSearchResult, Lesson, Lecture, Media, SearchFilters
 from app.services.reranking import score_relevance
 from app.core.config import get_settings
 
@@ -39,22 +39,27 @@ def _get_embedding(client: OpenAI, text: str) -> List[float]:
 
 
 def _apply_db_filters(query, filters: SearchFilters):
-    query = query.join(Lesson, Lesson.id == ChunkDB.lesson_id)
+    query = query.join(Media, Media.id == ChunkDB.media_id)
     
     if filters.whitelist_lecture_ids:
-        query = query.join(Lecture, Lecture.id == Lesson.lecture_id)
+        query = query.join(Lecture, Lecture.id == Media.lecture_id)
+        
+    if filters.whitelist_lesson_ids:
+        query = query.join(Lesson, Lesson.id == Media.lesson_id, isouter=True)
         
     inclusions = []
     if filters.whitelist_lecture_ids:
         inclusions.append(Lecture.rails_id.in_(filters.whitelist_lecture_ids))
     if filters.whitelist_lesson_ids:
         inclusions.append(Lesson.rails_id.in_(filters.whitelist_lesson_ids))
+    if filters.whitelist_media_ids:
+        inclusions.append(Media.rails_id.in_(filters.whitelist_media_ids))
         
     if inclusions:
         query = query.where(or_(*inclusions))
         
-    if filters.exclude_lesson_ids:
-        query = query.where(Lesson.rails_id.not_in(filters.exclude_lesson_ids))
+    if filters.exclude_media_ids:
+        query = query.where(Media.rails_id.not_in(filters.exclude_media_ids))
         
     return query
 
@@ -127,7 +132,7 @@ def hybrid_search(
     rrf_k: int = 60
 ) -> List[ChunkSearchResult]:
     
-    if not filters.whitelist_lecture_ids and not filters.whitelist_lesson_ids:
+    if not filters.whitelist_lecture_ids and not filters.whitelist_lesson_ids and not filters.whitelist_media_ids:
         logger.warning("Search request blocked, because no filters were provided.")
         return []
         
@@ -150,10 +155,10 @@ def hybrid_search(
             ChunkDB.id,
             ChunkDB.index.label("chunk_index"), 
             ChunkDB.text, 
-            Lesson.rails_id.label("lesson_rails_id")
+            Media.rails_id.label("media_rails_id")
         )
         .join(ChunkDB, ChunkDB.id == rrf_cte.c.id)
-        .join(Lesson, Lesson.id == ChunkDB.lesson_id)
+        .join(Media, Media.id == ChunkDB.media_id)
         .order_by(rrf_cte.c.rrf_score.desc())
     )
 
@@ -162,7 +167,7 @@ def hybrid_search(
     search_results = [
         ChunkSearchResult(
             chunk_id=r.id,
-            lesson_rails_id=r.lesson_rails_id,
+            media_rails_id=r.media_rails_id,
             chunk_index=r.chunk_index,
             text=r.text,
             rrf_score=r.rrf_score

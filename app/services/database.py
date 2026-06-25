@@ -9,7 +9,7 @@ from redis.exceptions import RedisError
 
 from app.core.config import get_settings
 from app.core.exceptions import DatabaseError
-from app.models.schemas import Lesson, Lecture, Course, ChunkDB, ChunkWithEmbedding
+from app.models.schemas import Lesson, Lecture, Course, ChunkDB, ChunkWithEmbedding, Media
 
 settings = get_settings()
 logger = logging.getLogger(__name__)
@@ -30,10 +30,11 @@ def get_database_engine() -> Engine:
 
     
 def insert_db(
-    lesson_rails_id: int, 
+    media_rails_id: int, 
     lecture_rails_id: int, 
     course_rails_id: int,
     vectors: List[ChunkWithEmbedding], 
+    lesson_rails_id: Optional[int] = None
 ):
     engine = get_database_engine()
 
@@ -42,57 +43,73 @@ def insert_db(
             course = get_course_or_create(course_rails_id, session)
             lecture = get_lecture_or_create(lecture_rails_id, course.id, session)
             
-            statement = select(Lesson).where(Lesson.rails_id == lesson_rails_id)
-            existing_lesson = session.exec(statement).first()
+            lesson = None
+            if lesson_rails_id is not None:
+                lesson = get_lesson_or_create(lesson_rails_id, lecture.id, session)
             
-            if existing_lesson:
+            statement = select(Media).where(Media.rails_id == media_rails_id)
+            existing_media = session.exec(statement).first()
+            
+            if existing_media:
                 logger.warning(
-                    f"Lesson with rails_id {lesson_rails_id} already exists. "
+                    f"Media with rails_id {media_rails_id} already exists. "
                     f"Clearing existing chunks to perform an idempotent overwrite."
                 )
-                lesson = existing_lesson
+                media = existing_media
                 
-                delete_statement = delete(ChunkDB).where(ChunkDB.lesson_id == lesson.id)
+                delete_statement = delete(ChunkDB).where(ChunkDB.media_id == media.id)
                 session.exec(delete_statement)
                 session.flush()
             else:
-                logger.info(f"Creating fresh lesson record for rails_id {lesson_rails_id}.")
-                lesson = create_lesson(lesson_rails_id, lecture.id, session)
+                logger.info(f"Creating fresh media record for rails_id {media_rails_id}.")
+                media = create_media(media_rails_id, lecture.id, lesson.id if lesson else None, session)
             
-            insert_chunks(vectors, lesson, session)
+            insert_chunks(vectors, media, session)
 
     except SQLAlchemyError as e:
         raise DatabaseError(f"Database operation failed: {e}") from e
 
-def create_lesson(lesson_rails_id: int, lecture_id: int, session: Session) -> Lesson:
-    lesson = Lesson(rails_id=lesson_rails_id, name="", lecture_id=lecture_id)
+def create_media(media_rails_id: int, lecture_id: int, lesson_id: Optional[int], session: Session) -> Media:
+    media = Media(rails_id=media_rails_id, name="", lecture_id=lecture_id, lesson_id=lesson_id)
 
+    session.add(media)
+    session.flush()
+    session.refresh(media)
+
+    return media
+
+def get_lesson_or_create(lesson_rails_id: int, lecture_id: int, session: Session) -> Lesson:
+    statement = select(Lesson).where(Lesson.rails_id == lesson_rails_id)
+    lesson = session.exec(statement).first()
+    if lesson:
+        return lesson
+    
+    lesson = Lesson(rails_id=lesson_rails_id, name="", lecture_id=lecture_id)
     session.add(lesson)
     session.flush()
     session.refresh(lesson)
-
     return lesson
 
-def insert_chunks(chunks: List[ChunkWithEmbedding], lesson: Lesson, session: Session):
+def insert_chunks(chunks: List[ChunkWithEmbedding], media: Media, session: Session):
     
     db_chunks = []
     for chunk in chunks:
         chunk_db = ChunkDB(
             **chunk.model_dump(),
-            lesson_id=lesson.id
+            media_id=media.id
         )
         db_chunks.append(chunk_db)
 
     session.add_all(db_chunks)
     session.commit()
 
-def lesson_exists(lesson_rails_id: int, redis_connection: Redis) -> bool:
-    cache_key = f"lesson_exists:{lesson_rails_id}"
+def media_exists(media_rails_id: int, redis_connection: Redis) -> bool:
+    cache_key = f"media_exists:{media_rails_id}"
 
     try:
         cached_value = redis_connection.get(cache_key)
         if cached_value is not None:
-            logger.debug(f"Cache hit for lesson_exists with lesson_rails_id={lesson_rails_id}")
+            logger.debug(f"Cache hit for media_exists with media_rails_id={media_rails_id}")
             return cached_value.decode("utf-8") == "True"
 
     except RedisError as e:
@@ -100,13 +117,13 @@ def lesson_exists(lesson_rails_id: int, redis_connection: Redis) -> bool:
 
     # Cache Miss
     engine = get_database_engine()
-    logger.debug(f"Cache miss for lesson_exists with lesson_rails_id={lesson_rails_id}. Querying database.")
+    logger.debug(f"Cache miss for media_exists with media_rails_id={media_rails_id}. Querying database.")
     
     try:
         with Session(engine) as session:
-            statement = select(Lesson).where(Lesson.rails_id == lesson_rails_id)
-            lesson = session.exec(statement).first()
-            exists = bool(lesson)
+            statement = select(Media).where(Media.rails_id == media_rails_id)
+            media = session.exec(statement).first()
+            exists = bool(media)
             
             try:
                 redis_connection.setex(cache_key, settings.LECTURE_EXISTS_TTL, str(exists))
@@ -118,13 +135,13 @@ def lesson_exists(lesson_rails_id: int, redis_connection: Redis) -> bool:
     except SQLAlchemyError as e:
         raise DatabaseError(f"Database operation failed: {e}") from e
 
-def get_all_lesson_rails_ids() -> List[int]:
+def get_all_media_rails_ids() -> List[int]:
     engine = get_database_engine()
-    logger.debug("Cache miss for all_lesson_rails_ids. Querying database.")
+    logger.debug("Cache miss for all_media_rails_ids. Querying database.")
     
     try:
         with Session(engine) as session:
-            statement = select(Lesson.rails_id)
+            statement = select(Media.rails_id)
             rails_ids = list(session.exec(statement).all())
                 
             return rails_ids
@@ -132,7 +149,7 @@ def get_all_lesson_rails_ids() -> List[int]:
     except SQLAlchemyError as e:
         raise DatabaseError(f"Database operation failed: {e}") from e
 
-def get_lecture_or_create(lecture_rails_id: int, course_id: int, session: Session) -> Lesson:
+def get_lecture_or_create(lecture_rails_id: int, course_id: int, session: Session) -> Lecture:
     
     statement = select(Lecture).where(Lecture.rails_id == lecture_rails_id)
     lecture = session.exec(statement).first()
@@ -145,7 +162,7 @@ def get_lecture_or_create(lecture_rails_id: int, course_id: int, session: Sessio
     session.refresh(lecture)
     return lecture
 
-def get_course_or_create(course_rails_id: int, session: Session) -> Lesson:
+def get_course_or_create(course_rails_id: int, session: Session) -> Course:
     
     statement = select(Course).where(Course.rails_id == course_rails_id)
     course = session.exec(statement).first()
