@@ -122,14 +122,32 @@ def _build_rrf_cte(vector_cte: CTE, fts_cte: CTE, rrf_k: int, limit: int) -> CTE
         .cte("hybrid_search")
     )
 
+def _rerank_search_results(
+    results: List[ChunkSearchResult], 
+    query_text: str, 
+    top_k: int
+) -> List[ChunkSearchResult]:
+    if not results:
+        return []
+        
+    texts = [r.text for r in results]
+    scores = score_relevance(query=query_text, sentences=texts)
+    
+    for r, score in zip(results, scores):
+        r.rerank_score = score
+        
+    results.sort(key=lambda x: x.rerank_score, reverse=True)
+    return results[:top_k]
+
 
 def hybrid_search(
     session: Session,
     query_text: str,
     embedding_client: OpenAI,
     filters: SearchFilters,
-    top_k: int = 10,
-    rrf_k: int = 60
+    top_k: int,
+    rrf_k: int,
+    reranking: bool
 ) -> List[ChunkSearchResult]:
     
     if not (filters.whitelist_lecture_ids or filters.whitelist_lesson_ids):
@@ -143,11 +161,13 @@ def hybrid_search(
     # retrieve more matches from full text search and vector search for more precision in rrf.
     # for example, say k = 5 and take chunk i which is place 6 in fts and place 1 in vector search. 
     # If we would have only retrieved k chunks for each individual step this match would have been lost.
-    limit = top_k * 2 
+
+    retrieval_k = settings.SEARCH_RERANKING_K if reranking else top_k
+    limit = retrieval_k * 2 
 
     vector_cte = _build_vector_search_cte(query_vector, limit, filters)
     fts_cte = _build_fts_search_cte(query_text, language, limit, filters)
-    rrf_cte = _build_rrf_cte(vector_cte, fts_cte, rrf_k, top_k)
+    rrf_cte = _build_rrf_cte(vector_cte, fts_cte, rrf_k, retrieval_k)
 
     final_query = (
         select(
@@ -178,5 +198,8 @@ def hybrid_search(
         )
         for r in results
     ]
+    
+    if reranking:
+        search_results = _rerank_search_results(search_results, query_text, top_k)
     
     return search_results

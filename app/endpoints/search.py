@@ -31,7 +31,9 @@ def search_endpoint(
         query_text=request.query,
         embedding_client=openai_client,
         filters=request.filters,
-        top_k=10
+        top_k=10,
+        rrf_k=settings.SEARCH_RRF_K,
+        reranking=settings.SEARCH_RERANKING
     )
     
     logger.info(f"Search request finished for request: {request.query}")

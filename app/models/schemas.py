@@ -67,6 +67,7 @@ class ChunkSearchResult(BaseModel):
     chunk_index: int
     text: str
     rrf_score: float
+    rerank_score: Optional[float] = None
 
 class SentenceMatch(BaseModel):
     sentence: str

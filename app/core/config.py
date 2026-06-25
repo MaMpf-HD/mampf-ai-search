@@ -37,6 +37,13 @@ class Settings(BaseSettings):
     RERANKING_BATCH_SIZE: int = 16
     RERANKING_SINGLE_TIMEOUT: float = 10
     RERANKING_BATCH_TIMEOUT: float = 25
+    SEARCH_RERANKING: bool = False
+    SEARCH_RERANKING_K: int = 50
+    
+    # Smoothing factor for Reciprocal Rank Fusion (RRF) to balance vector and full-text search ranks.
+    # Higher K = Rewards items that appear in BOTH searches (consensus).
+    # Lower K = Rewards items that are ranked very highly in AT LEAST ONE search (peak rank).
+    SEARCH_RRF_K: int = 60
     
     WHISPER_MODEL_NAME: str = "large-v3"
     WHISPER_DEVICE: str = "cuda"
