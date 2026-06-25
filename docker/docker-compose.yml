@@ -32,6 +32,8 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile.whisper
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     env_file:
       - ../.env
     environment:
