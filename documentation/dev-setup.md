@@ -101,3 +101,11 @@ if settings.DEVELOPMENT:
 ```
 
 This is not very pretty and should not be there in production. To fix the root cause maybe change the MaMpf Rails config to serve files on host.docker.internal instead of localhost during development.
+
+Because of this, host.docker.internal also has to be added as an allowed host in the rails config so rails allows requests from the external api:
+
+```
+  # File: config/environments/development.rb
+  # In development, the remote api communicates with local MaMpf using its host.docker.internal gateway which is routed to the local app using an ssh-tunnel. Therfore wel need to allow that host to make requests.
+  config.hosts << "host.docker.internal"
+```
