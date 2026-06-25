@@ -30,6 +30,7 @@ def search_endpoint(
         session=db_session,
         query_text=request.query,
         embedding_client=openai_client,
+        filters=request.filters,
         top_k=10
     )
     

@@ -1,0 +1,12189 @@
+1
+00:00:00,000 --> 00:00:02,450
+mein name ist georg spiel darf heute in
+
+2
+00:00:02,450 --> 00:00:02,460
+
+
+
+3
+00:00:02,460 --> 00:00:04,640
+vertretung von alexander ostermann bzw
+
+4
+00:00:04,640 --> 00:00:04,650
+
+
+
+5
+00:00:04,650 --> 00:00:08,750
+von tobias heldin 11 vorlesung halten
+
+6
+00:00:08,890 --> NaN:NaN:NaN,NaN
+
+
+
+7
+00:00:08,900 --> 00:00:11,749
+letztes mal ist der begriff der funktion
+
+8
+00:00:11,749 --> 00:00:11,759
+
+
+
+9
+00:00:11,759 --> 00:00:13,910
+eingeführt wurden bzw abbildung sagt man
+
+10
+00:00:13,910 --> 00:00:13,920
+
+
+
+11
+00:00:13,920 --> 00:00:17,599
+oft gewisse weise formalisierung von dem
+
+12
+00:00:17,599 --> 00:00:17,609
+
+
+
+13
+00:00:17,609 --> 00:00:19,370
+begriff funktion dem aus der schule
+
+14
+00:00:19,370 --> 00:00:19,380
+
+
+
+15
+00:00:19,380 --> 00:00:21,890
+kennt wir werden an der stelle weiter
+
+16
+00:00:21,890 --> 00:00:21,900
+
+
+
+17
+00:00:21,900 --> 00:00:25,279
+machen und zwar gleich mit einer
+
+18
+00:00:25,279 --> 00:00:25,289
+
+
+
+19
+00:00:25,289 --> 00:00:26,810
+definition zweiter hintereinander
+
+20
+00:00:26,810 --> 00:00:26,820
+
+
+
+21
+00:00:26,820 --> 00:00:31,279
+ausführung am kranz wiederholung vom
+
+22
+00:00:31,279 --> 00:00:31,289
+
+
+
+23
+00:00:31,289 --> 00:00:37,219
+letzten mal was gehört zu einer funktion
+
+24
+00:00:46,670 --> NaN:NaN:NaN,NaN
+
+
+
+25
+00:00:46,680 --> 00:00:49,020
+sozusagen immer beide funktionen was ist
+
+26
+00:00:49,020 --> 00:00:49,030
+
+
+
+27
+00:00:49,030 --> 00:00:51,240
+es eigentlich eine zuordnung vorschrift
+
+28
+00:00:51,240 --> 00:00:51,250
+
+
+
+29
+00:00:51,250 --> 00:00:53,340
+also ich habe immer einen urbild bereit
+
+30
+00:00:53,340 --> 00:00:53,350
+
+
+
+31
+00:00:53,350 --> 00:00:56,880
+ist einfach eine menge und einen
+
+32
+00:00:56,880 --> 00:00:56,890
+
+
+
+33
+00:00:56,890 --> 00:00:58,889
+bildbereich y und es ist einfach eine
+
+34
+00:00:58,889 --> 00:00:58,899
+
+
+
+35
+00:00:58,899 --> 00:01:01,110
+zuordnung vorschrift bei einer
+
+36
+00:01:01,110 --> 00:01:01,120
+
+
+
+37
+00:01:01,120 --> 00:01:02,549
+hintereinander ausführung machen jetzt
+
+38
+00:01:02,549 --> 00:01:02,559
+
+
+
+39
+00:01:02,559 --> 00:01:05,820
+folgendes da haben jetzt zwei funktionen
+
+40
+00:01:05,820 --> 00:01:05,830
+
+
+
+41
+00:01:05,830 --> 00:01:11,340
+also ist sein einmal fh funktion von f
+
+42
+00:01:11,340 --> 00:01:11,350
+
+
+
+43
+00:01:11,350 --> 00:01:12,749
+von xy
+
+44
+00:01:12,749 --> 00:01:12,759
+
+
+
+45
+00:01:12,759 --> 00:01:16,010
+und weiters einmal zweiter funktionen
+
+46
+00:01:16,010 --> 00:01:16,020
+
+
+
+47
+00:01:16,020 --> 00:01:22,169
+dienen jetzt gehe funktion von y nach z
+
+48
+00:01:22,169 --> 00:01:22,179
+
+
+
+49
+00:01:22,179 --> 00:01:24,570
+also xy entsetzen in dem fall einfach
+
+50
+00:01:24,570 --> 00:01:24,580
+
+
+
+51
+00:01:24,580 --> 00:01:27,479
+wiederum drei mengen
+
+52
+00:01:27,590 --> NaN:NaN:NaN,NaN
+
+
+
+53
+00:01:27,600 --> 00:01:29,760
+naja was kann jetzt machen kann
+
+54
+00:01:29,760 --> 00:01:29,770
+
+
+
+55
+00:01:29,770 --> 00:01:32,639
+sozusagen einmal auf ein element aus übt
+
+56
+00:01:32,639 --> 00:01:32,649
+
+
+
+57
+00:01:32,649 --> 00:01:34,230
+diese funktion 11 anwenden
+
+58
+00:01:34,230 --> 00:01:34,240
+
+
+
+59
+00:01:34,240 --> 00:01:36,419
+kommt dazu noch oops i lon und auf das
+
+60
+00:01:36,419 --> 00:01:36,429
+
+
+
+61
+00:01:36,429 --> 00:01:38,660
+element dann wiederum die funktion
+
+62
+00:01:38,660 --> 00:01:38,670
+
+
+
+63
+00:01:38,670 --> 00:01:44,340
+anwenden also das ganze sind wie schon
+
+64
+00:01:44,340 --> 00:01:44,350
+
+
+
+65
+00:01:44,350 --> 00:01:53,490
+gesagt fmg sind zwei funktionen und wir
+
+66
+00:01:53,490 --> 00:01:53,500
+
+
+
+67
+00:01:53,500 --> 00:01:57,270
+wollen jetzt die hintereinander
+
+68
+00:01:57,270 --> 00:01:57,280
+
+
+
+69
+00:01:57,280 --> 00:02:01,350
+ausführung von die zweite verlieren und
+
+70
+00:02:01,350 --> 00:02:01,360
+
+
+
+71
+00:02:01,360 --> 00:02:02,789
+die diese funktion die hintereinander
+
+72
+00:02:02,789 --> 00:02:02,799
+
+
+
+73
+00:02:02,799 --> 00:02:05,850
+ausführung nennt man es nach g also man
+
+74
+00:02:05,850 --> 00:02:05,860
+
+
+
+75
+00:02:05,860 --> 00:02:07,560
+schreibt ist immer mit seinem kindle
+
+76
+00:02:07,560 --> 00:02:07,570
+
+
+
+77
+00:02:07,570 --> 00:02:11,370
+oder einen größeren kreis also das wäre
+
+78
+00:02:11,370 --> 00:02:11,380
+
+
+
+79
+00:02:11,380 --> 00:02:18,570
+sozusagen die aussprache bfg und
+
+80
+00:02:18,590 --> NaN:NaN:NaN,NaN
+
+
+
+81
+00:02:18,600 --> 00:02:24,440
+deswegen eine funktion von giggs nach z
+
+82
+00:02:24,440 --> 00:02:24,450
+
+
+
+83
+00:02:24,450 --> 00:02:29,310
+wobei ein kleiner menge grosics wird
+
+84
+00:02:29,310 --> 00:02:29,320
+
+
+
+85
+00:02:29,320 --> 00:02:34,860
+abgebildet auf nachgeht von ixia und das
+
+86
+00:02:34,860 --> 00:02:34,870
+
+
+
+87
+00:02:34,870 --> 00:02:41,340
+ist es falls die phonix dass wenn man es
+
+88
+00:02:41,340 --> 00:02:41,350
+
+
+
+89
+00:02:41,350 --> 00:02:45,090
+im sondern bild sich zeichnen wird
+
+90
+00:02:47,210 --> NaN:NaN:NaN,NaN
+
+
+
+91
+00:02:47,220 --> 00:02:50,520
+jetzt sozusagen da irgend so eine menge
+
+92
+00:02:50,520 --> 00:02:50,530
+
+
+
+93
+00:02:50,530 --> 00:02:56,490
+x-lite menge y&r üben so eine gute menge
+
+94
+00:02:56,490 --> 00:02:56,500
+
+
+
+95
+00:02:56,500 --> 00:02:58,100
+z
+
+96
+00:02:58,100 --> 00:02:58,110
+
+
+
+97
+00:02:58,110 --> 00:03:00,350
+da habe ich einmal die funktion die von
+
+98
+00:03:00,350 --> 00:03:00,360
+
+
+
+99
+00:03:00,360 --> 00:03:03,240
+giggs nach ups i lon abbildet also die
+
+100
+00:03:03,240 --> 00:03:03,250
+
+
+
+101
+00:03:03,250 --> 00:03:05,280
+funktion app von xy und weiters habe die
+
+102
+00:03:05,280 --> 00:03:05,290
+
+
+
+103
+00:03:05,290 --> 00:03:08,690
+funktion gehen die von y z anwende
+
+104
+00:03:08,690 --> 00:03:08,700
+
+
+
+105
+00:03:08,700 --> 00:03:11,280
+abbildet die fahrer erwähnt sozusagen
+
+106
+00:03:11,280 --> 00:03:11,290
+
+
+
+107
+00:03:11,290 --> 00:03:13,229
+als erstes die funktion fa und dann die
+
+108
+00:03:13,229 --> 00:03:13,239
+
+
+
+109
+00:03:13,239 --> 00:03:15,479
+idee in funktion geht da kommt diese
+
+110
+00:03:15,479 --> 00:03:15,489
+
+
+
+111
+00:03:15,489 --> 00:03:19,470
+sprechweise f nachgehe und das ganze
+
+112
+00:03:19,470 --> 00:03:19,480
+
+
+
+113
+00:03:19,480 --> 00:03:22,410
+nennt man wie gesagt untereinander
+
+114
+00:03:22,410 --> 00:03:22,420
+
+
+
+115
+00:03:22,420 --> 00:03:25,049
+ausführung
+
+116
+00:03:33,740 --> NaN:NaN:NaN,NaN
+
+
+
+117
+00:03:33,750 --> 00:03:36,180
+genauer gesagt in einander ausführung
+
+118
+00:03:36,180 --> 00:03:36,190
+
+
+
+119
+00:03:36,190 --> 00:03:42,209
+von f und g
+
+120
+00:03:44,720 --> NaN:NaN:NaN,NaN
+
+
+
+121
+00:03:44,730 --> 00:03:46,559
+theoretisch kann das ganze spiel
+
+122
+00:03:46,559 --> 00:03:46,569
+
+
+
+123
+00:03:46,569 --> 00:03:53,330
+mehrfach machen also das ist natürlich
+
+124
+00:03:53,330 --> 00:03:53,340
+
+
+
+125
+00:03:53,340 --> 00:03:58,229
+vielen dank für die für den einwand und
+
+126
+00:03:58,229 --> 00:03:58,239
+
+
+
+127
+00:03:58,239 --> 00:04:03,209
+ich darf gleich 2x zu löschen
+
+128
+00:04:19,229 --> NaN:NaN:NaN,NaN
+
+
+
+129
+00:04:19,239 --> 00:04:32,950
+natürlich muss es die nach heißen weil
+
+130
+00:04:32,950 --> 00:04:32,960
+
+
+
+131
+00:04:32,960 --> 00:04:38,500
+er zuerst die funktion band und eben
+
+132
+00:04:38,500 --> 00:04:38,510
+
+
+
+133
+00:04:38,510 --> 00:04:40,120
+dann die funktion gehen
+
+134
+00:04:40,120 --> 00:04:40,130
+
+
+
+135
+00:04:40,130 --> 00:04:47,110
+danke schön wenn ich sowas mehrfach aus
+
+136
+00:04:47,110 --> 00:04:47,120
+
+
+
+137
+00:04:47,120 --> 00:04:50,920
+für das ist so bemerkten die dem skript
+
+138
+00:04:50,920 --> 00:04:50,930
+
+
+
+139
+00:04:50,930 --> 00:04:58,300
+und zugefügt ist muss man kann es
+
+140
+00:04:58,300 --> 00:04:58,310
+
+
+
+141
+00:04:58,310 --> 00:05:02,110
+einfach machen also ich kann sagen wenn
+
+142
+00:05:02,110 --> 00:05:02,120
+
+
+
+143
+00:05:02,120 --> 00:05:04,090
+jetzt von weitere funktion habe so dass
+
+144
+00:05:04,090 --> 00:05:04,100
+
+
+
+145
+00:05:04,100 --> 00:05:05,620
+die hintereinander ausführung definiert
+
+146
+00:05:05,620 --> 00:05:05,630
+
+
+
+147
+00:05:05,630 --> 00:05:08,920
+ist also so was wie f nach jena kam er
+
+148
+00:05:08,920 --> 00:05:08,930
+
+
+
+149
+00:05:08,930 --> 00:05:11,320
+dann das ganze assoziativ beweis dass
+
+150
+00:05:11,320 --> 00:05:11,330
+
+
+
+151
+00:05:11,330 --> 00:05:16,060
+assoziativ heißt kennt es vielleicht aus
+
+152
+00:05:16,060 --> 00:05:16,070
+
+
+
+153
+00:05:16,070 --> 00:05:17,890
+der schule assoziativ heißt nicht kann
+
+154
+00:05:17,890 --> 00:05:17,900
+
+
+
+155
+00:05:17,900 --> 00:05:19,390
+beliebig klammern setzen also per
+
+156
+00:05:19,390 --> 00:05:19,400
+
+
+
+157
+00:05:19,400 --> 00:05:22,180
+definition folgt direkt das wenn ich
+
+158
+00:05:22,180 --> 00:05:22,190
+
+
+
+159
+00:05:22,190 --> 00:05:24,130
+sage ich betrachte zuerst die
+
+160
+00:05:24,130 --> 00:05:24,140
+
+
+
+161
+00:05:24,140 --> 00:05:26,470
+hintereinander ausführung von cti und
+
+162
+00:05:26,470 --> 00:05:26,480
+
+
+
+163
+00:05:26,480 --> 00:05:32,260
+h&m sozusagen darauf den fa wenn ich das
+
+164
+00:05:32,260 --> 00:05:32,270
+
+
+
+165
+00:05:32,270 --> 00:05:37,330
+gleiche wie wenn es in der weise kam
+
+166
+00:05:37,330 --> 00:05:37,340
+
+
+
+167
+00:05:37,340 --> 00:05:39,070
+also wenn ihr zeit überlegt was ist die
+
+168
+00:05:39,070 --> 00:05:39,080
+
+
+
+169
+00:05:39,080 --> 00:05:40,740
+hintereinander ausführung von fmg und
+
+170
+00:05:40,740 --> 00:05:40,750
+
+
+
+171
+00:05:40,750 --> 00:05:45,910
+wenn darauf dann sozusagen haaren und
+
+172
+00:05:45,910 --> 00:05:45,920
+
+
+
+173
+00:05:45,920 --> 00:05:49,300
+weil es mir gerade einmal auffällt also
+
+174
+00:05:49,300 --> 00:05:49,310
+
+
+
+175
+00:05:49,310 --> 00:05:53,040
+ich hab da auch falsch herum cream
+
+176
+00:05:53,040 --> 00:05:53,050
+
+
+
+177
+00:05:53,050 --> 00:05:57,969
+ja bitte vielmals um entschuldigung
+
+178
+00:06:00,810 --> NaN:NaN:NaN,NaN
+
+
+
+179
+00:06:00,820 --> 00:06:04,950
+also das heißt natürlich die nach f das
+
+180
+00:06:04,950 --> 00:06:04,960
+
+
+
+181
+00:06:04,960 --> 00:06:08,420
+ganze wird abgebildet also das ist dann
+
+182
+00:06:08,420 --> 00:06:08,430
+
+
+
+183
+00:06:08,430 --> 00:06:14,130
+die nach phoenix und das ist die von f
+
+184
+00:06:14,130 --> 00:06:14,140
+
+
+
+185
+00:06:14,140 --> 00:06:18,630
+phonix also so dass das natürlich wohl
+
+186
+00:06:18,630 --> 00:06:18,640
+
+
+
+187
+00:06:18,640 --> 00:06:20,970
+definiert ist es liefert ein element in
+
+188
+00:06:20,970 --> 00:06:20,980
+
+
+
+189
+00:06:20,980 --> 00:06:25,200
+y und auch elemente y kann ich wiederum
+
+190
+00:06:25,200 --> 00:06:25,210
+
+
+
+191
+00:06:25,210 --> 00:06:39,780
+die funktion sie anwenden kurz es
+
+192
+00:06:39,780 --> 00:06:39,790
+
+
+
+193
+00:06:39,790 --> 00:06:40,860
+natürlich auch bei den mengen
+
+194
+00:06:40,860 --> 00:06:40,870
+
+
+
+195
+00:06:40,870 --> 00:06:45,540
+vertauschen können aber wir um nochmal
+
+196
+00:06:45,540 --> 00:06:45,550
+
+
+
+197
+00:06:45,550 --> 00:06:49,590
+zur wiederholung swf abbildet von xy ab
+
+198
+00:06:49,590 --> 00:06:49,600
+
+
+
+199
+00:06:49,600 --> 00:06:52,610
+wenn ihr argument in f einsatz also das
+
+200
+00:06:52,610 --> 00:06:52,620
+
+
+
+201
+00:06:52,620 --> 00:06:57,050
+bild dann ist das ganze element von y y
+
+202
+00:06:57,050 --> 00:06:57,060
+
+
+
+203
+00:06:57,060 --> 00:07:00,690
+y und zee psion z ab das heißt sie kann
+
+204
+00:07:00,690 --> 00:07:00,700
+
+
+
+205
+00:07:00,700 --> 00:07:12,390
+die von fx wieder bieten wir
+
+206
+00:07:12,390 --> 00:07:12,400
+
+
+
+207
+00:07:12,400 --> 00:07:13,680
+weitermachen mit einer weiteren
+
+208
+00:07:13,680 --> 00:07:13,690
+
+
+
+209
+00:07:13,690 --> 00:07:17,910
+definition und zwar geht es darum die
+
+210
+00:07:17,910 --> 00:07:17,920
+
+
+
+211
+00:07:17,920 --> 00:07:26,720
+definition der sogenannten familie und
+
+212
+00:07:26,720 --> 00:07:26,730
+
+
+
+213
+00:07:26,730 --> 00:07:29,190
+ein gewisser weise vielleicht weniger
+
+214
+00:07:29,190 --> 00:07:29,200
+
+
+
+215
+00:07:29,200 --> 00:07:35,160
+definition als sogar schreibweise mir
+
+216
+00:07:35,160 --> 00:07:35,170
+
+
+
+217
+00:07:35,170 --> 00:07:36,810
+von mal ran die voraussetzungen
+
+218
+00:07:36,810 --> 00:07:36,820
+
+
+
+219
+00:07:36,820 --> 00:07:38,970
+wir haben wiederum bei mengen in dem
+
+220
+00:07:38,970 --> 00:07:38,980
+
+
+
+221
+00:07:38,980 --> 00:07:41,070
+fall nennen wir jetzt die und iks also
+
+222
+00:07:41,070 --> 00:07:41,080
+
+
+
+223
+00:07:41,080 --> 00:07:46,020
+das sind zwei beliebige mengen und
+
+224
+00:07:46,020 --> 00:07:46,030
+
+
+
+225
+00:07:46,030 --> 00:07:51,180
+weiters habe ihr funktion und damit der
+
+226
+00:07:51,180 --> 00:07:51,190
+
+
+
+227
+00:07:51,190 --> 00:07:53,340
+versklavten was ich schreibe jetzt ein
+
+228
+00:07:53,340 --> 00:07:53,350
+
+
+
+229
+00:07:53,350 --> 00:07:56,790
+bisschen verwirrend sein kann funktion
+
+230
+00:07:56,790 --> 00:07:56,800
+
+
+
+231
+00:07:56,800 --> 00:07:59,550
+kley nix
+
+232
+00:08:00,450 --> NaN:NaN:NaN,NaN
+
+
+
+233
+00:08:00,460 --> 00:08:05,499
+die egssoft die frage ob so bekannt ist
+
+234
+00:08:05,499 --> 00:08:05,509
+
+
+
+235
+00:08:05,509 --> 00:08:07,689
+aus dem letzten mal sorry das sind
+
+236
+00:08:07,689 --> 00:08:07,699
+
+
+
+237
+00:08:07,699 --> 00:08:12,100
+funktionen die von wo nach wo gehen
+
+238
+00:08:12,510 --> NaN:NaN:NaN,NaN
+
+
+
+239
+00:08:12,520 --> 00:08:15,100
+genau das sind funktionen von nachwuchs
+
+240
+00:08:15,100 --> 00:08:15,110
+
+
+
+241
+00:08:15,110 --> 00:08:21,400
+gehen also wir sind zusammen nehmen wenn
+
+242
+00:08:21,400 --> 00:08:21,410
+
+
+
+243
+00:08:21,410 --> 00:08:24,670
+du in große xun üblicherweise mies diese
+
+244
+00:08:24,670 --> 00:08:24,680
+
+
+
+245
+00:08:24,680 --> 00:08:27,310
+kleinen xi mal als argument verwendet in
+
+246
+00:08:27,310 --> 00:08:27,320
+
+
+
+247
+00:08:27,320 --> 00:08:28,659
+dem fall schreiben sie ein bisschen
+
+248
+00:08:28,659 --> 00:08:28,669
+
+
+
+249
+00:08:28,669 --> 00:08:31,029
+anders hin weil diese schreibweise der
+
+250
+00:08:31,029 --> 00:08:31,039
+
+
+
+251
+00:08:31,039 --> 00:08:32,469
+familie üblicherweise bisschen einem
+
+252
+00:08:32,469 --> 00:08:32,479
+
+
+
+253
+00:08:32,479 --> 00:08:39,370
+anderen kontext verwendet wird im
+
+254
+00:08:39,370 --> 00:08:39,380
+
+
+
+255
+00:08:39,380 --> 00:08:46,959
+prinzip ja und zwar in folgender weise
+
+256
+00:08:48,960 --> NaN:NaN:NaN,NaN
+
+
+
+257
+00:08:48,970 --> 00:08:51,120
+beschreibt dann oft xii
+
+258
+00:08:51,120 --> 00:08:51,130
+
+
+
+259
+00:08:51,130 --> 00:08:54,639
+und dann soll s index pmi element groß
+
+260
+00:08:54,639 --> 00:08:54,649
+
+
+
+261
+00:08:54,649 --> 00:08:57,400
+ist das große spiel so auf die rolle in
+
+262
+00:08:57,400 --> 00:08:57,410
+
+
+
+263
+00:08:57,410 --> 00:09:00,810
+nicks menge andere schreibweise ist auch
+
+264
+00:09:00,810 --> 00:09:00,820
+
+
+
+265
+00:09:00,820 --> 00:09:03,340
+dass oder kleine sieg sein dass sie das
+
+266
+00:09:03,340 --> 00:09:03,350
+
+
+
+267
+00:09:03,350 --> 00:09:05,370
+so als argument schreibt natürlich
+
+268
+00:09:05,370 --> 00:09:05,380
+
+
+
+269
+00:09:05,380 --> 00:09:07,510
+bekannten schreiben sie die funktionen
+
+270
+00:09:07,510 --> 00:09:07,520
+
+
+
+271
+00:09:07,520 --> 00:09:10,900
+ja und das einfach definiert als die
+
+272
+00:09:10,900 --> 00:09:10,910
+
+
+
+273
+00:09:10,910 --> 00:09:12,970
+funktion ist also familie ist eigentlich
+
+274
+00:09:12,970 --> 00:09:12,980
+
+
+
+275
+00:09:12,980 --> 00:09:15,940
+andere funktion
+
+276
+00:09:17,160 --> NaN:NaN:NaN,NaN
+
+
+
+277
+00:09:17,170 --> 00:09:19,660
+und vielleicht so die bezeichnung
+
+278
+00:09:19,660 --> 00:09:19,670
+
+
+
+279
+00:09:19,670 --> 00:09:21,670
+hinzufügen also schreibe das vielleicht
+
+280
+00:09:21,670 --> 00:09:21,680
+
+
+
+281
+00:09:21,680 --> 00:09:25,150
+gerade fertig auf bevor was dazu sagen
+
+282
+00:09:28,590 --> NaN:NaN:NaN,NaN
+
+
+
+283
+00:09:28,600 --> 00:09:36,210
+also ich schreibe es für die durch die
+
+284
+00:09:36,210 --> 00:09:36,220
+
+
+
+285
+00:09:36,220 --> 00:09:41,620
+index menge also das hat in dem fall
+
+286
+00:09:41,620 --> 00:09:41,630
+
+
+
+287
+00:09:41,630 --> 00:09:51,340
+gewisse rolle also durch die induzierte
+
+288
+00:09:54,390 --> NaN:NaN:NaN,NaN
+
+
+
+289
+00:09:54,400 --> 00:10:00,040
+familie also dieses diese schreiber sie
+
+290
+00:10:00,040 --> 00:10:00,050
+
+
+
+291
+00:10:00,050 --> 00:10:01,690
+das leben von linux das möglicherweise
+
+292
+00:10:01,690 --> 00:10:01,700
+
+
+
+293
+00:10:01,700 --> 00:10:03,910
+als argument wende in dem fall als
+
+294
+00:10:03,910 --> 00:10:03,920
+
+
+
+295
+00:10:03,920 --> 00:10:06,100
+funktion bezeichnet liegt daher dass man
+
+296
+00:10:06,100 --> 00:10:06,110
+
+
+
+297
+00:10:06,110 --> 00:10:09,100
+eigentlich familie bislang bisschen
+
+298
+00:10:09,100 --> 00:10:09,110
+
+
+
+299
+00:10:09,110 --> 00:10:11,680
+anders also diese schreibweise an
+
+300
+00:10:11,680 --> 00:10:11,690
+
+
+
+301
+00:10:11,690 --> 00:10:13,180
+anderen stellen auftreten
+
+302
+00:10:13,180 --> 00:10:13,190
+
+
+
+303
+00:10:13,190 --> 00:10:14,920
+diese formale definition schaut
+
+304
+00:10:14,920 --> 00:10:14,930
+
+
+
+305
+00:10:14,930 --> 00:10:17,500
+vielleicht künstlich aus im laufe der
+
+306
+00:10:17,500 --> 00:10:17,510
+
+
+
+307
+00:10:17,510 --> 00:10:18,910
+zeit wird man feststellen oder wird man
+
+308
+00:10:18,910 --> 00:10:18,920
+
+
+
+309
+00:10:18,920 --> 00:10:20,530
+sozusagen die ganze in fleisch und blut
+
+310
+00:10:20,530 --> 00:10:20,540
+
+
+
+311
+00:10:20,540 --> 00:10:23,440
+übergehen und wird dann mehr intuitives
+
+312
+00:10:23,440 --> 00:10:23,450
+
+
+
+313
+00:10:23,450 --> 00:10:26,830
+verständnis dafür vermied dafür
+
+314
+00:10:26,830 --> 00:10:26,840
+
+
+
+315
+00:10:26,840 --> 00:10:29,350
+entwickeln
+
+316
+00:10:29,730 --> NaN:NaN:NaN,NaN
+
+
+
+317
+00:10:29,740 --> 00:10:34,690
+dazu greifen zwei spezialfälle oder ein
+
+318
+00:10:34,690 --> 00:10:34,700
+
+
+
+319
+00:10:34,700 --> 00:10:37,120
+spezialfall angeben der eigentlich ein
+
+320
+00:10:37,120 --> 00:10:37,130
+
+
+
+321
+00:10:37,130 --> 00:10:41,170
+bisschen mehr erklärt was diese
+
+322
+00:10:41,170 --> 00:10:41,180
+
+
+
+323
+00:10:41,180 --> 00:10:46,480
+definition soll und folgen den
+
+324
+00:10:46,480 --> 00:10:46,490
+
+
+
+325
+00:10:46,490 --> 00:10:47,410
+spezialfall
+
+326
+00:10:47,410 --> 00:10:47,420
+
+
+
+327
+00:10:47,420 --> 00:10:51,520
+wir haben eine natürliche zahl also 123
+
+328
+00:10:51,520 --> 00:10:51,530
+
+
+
+329
+00:10:51,530 --> 00:10:57,430
+irgend sowas und diese index emi ist in
+
+330
+00:10:57,430 --> 00:10:57,440
+
+
+
+331
+00:10:57,440 --> 00:10:59,440
+unserem fall einfach die menge der
+
+332
+00:10:59,440 --> 00:10:59,450
+
+
+
+333
+00:10:59,450 --> 00:11:03,900
+zahlen 1 23 bis 1
+
+334
+00:11:03,900 --> 00:11:03,910
+
+
+
+335
+00:11:03,910 --> 00:11:05,590
+manuels anschaue was sie da eigentlich
+
+336
+00:11:05,590 --> 00:11:05,600
+
+
+
+337
+00:11:05,600 --> 00:11:07,480
+habe ich aber abbildungen die den zahlen
+
+338
+00:11:07,480 --> 00:11:07,490
+
+
+
+339
+00:11:07,490 --> 00:11:10,060
+1 bis 1 elementen glück zuordnet das
+
+340
+00:11:10,060 --> 00:11:10,070
+
+
+
+341
+00:11:10,070 --> 00:11:14,890
+heißt jetzt so orten jeweils das element
+
+342
+00:11:14,890 --> 00:11:14,900
+
+
+
+343
+00:11:14,900 --> 00:11:16,660
+sein zweites element ist und so weiter
+
+344
+00:11:16,660 --> 00:11:16,670
+
+
+
+345
+00:11:16,670 --> 00:11:19,180
+wie ein alter wie ein ende das element
+
+346
+00:11:19,180 --> 00:11:19,190
+
+
+
+347
+00:11:19,190 --> 00:11:23,050
+von iks und mal schreibt es dann oft in
+
+348
+00:11:23,050 --> 00:11:23,060
+
+
+
+349
+00:11:23,060 --> 00:11:30,850
+der sogenannten immerhin dass diese
+
+350
+00:11:30,850 --> 00:11:30,860
+
+
+
+351
+00:11:30,860 --> 00:11:33,250
+schreibweise
+
+352
+00:11:38,470 --> NaN:NaN:NaN,NaN
+
+
+
+353
+00:11:38,480 --> 00:11:42,100
+also schreibt ist einfach so als
+
+354
+00:11:42,100 --> 00:11:42,110
+
+
+
+355
+00:11:42,110 --> 00:11:45,490
+zusammenfassung ist einzig zwei bis xl
+
+356
+00:11:45,490 --> 00:11:45,500
+
+
+
+357
+00:11:45,500 --> 00:11:49,760
+wiederum ist das nichts anderes als die
+
+358
+00:11:49,760 --> 00:11:49,770
+
+
+
+359
+00:11:49,770 --> 00:11:51,560
+definition einer familie also das wäre
+
+360
+00:11:51,560 --> 00:11:51,570
+
+
+
+361
+00:11:51,570 --> 00:12:00,710
+so was wie die element von 1 bis 1
+
+362
+00:12:14,019 --> NaN:NaN:NaN,NaN
+
+
+
+363
+00:12:14,029 --> 00:12:16,519
+und das ganze nennt man ein so genanntes
+
+364
+00:12:16,519 --> 00:12:16,529
+
+
+
+365
+00:12:16,529 --> 00:12:25,510
+and opel und zwar in and type von
+
+366
+00:12:25,510 --> 00:12:25,520
+
+
+
+367
+00:12:25,520 --> 00:12:37,930
+elementen ickx und wiederum zwei
+
+368
+00:12:37,930 --> 00:12:37,940
+
+
+
+369
+00:12:37,940 --> 00:12:40,280
+wahrscheinlich das was am öftesten
+
+370
+00:12:40,280 --> 00:12:40,290
+
+
+
+371
+00:12:40,290 --> 00:12:46,490
+vorkommen wird für 12 bzw für 13 also
+
+372
+00:12:46,490 --> 00:12:46,500
+
+
+
+373
+00:12:46,500 --> 00:12:48,980
+das heißt für 12 wenn ihr das so was wie
+
+374
+00:12:48,980 --> 00:12:48,990
+
+
+
+375
+00:12:48,990 --> 00:12:53,470
+1 2 oder im fall von n ist gleich drei
+
+376
+00:12:53,470 --> 00:12:53,480
+
+
+
+377
+00:12:53,480 --> 00:12:56,980
+x16 2x 3
+
+378
+00:12:56,980 --> 00:12:56,990
+
+
+
+379
+00:12:56,990 --> 00:13:00,230
+dann werde es oftmals fügt man den
+
+380
+00:13:00,230 --> 00:13:00,240
+
+
+
+381
+00:13:00,240 --> 00:13:06,320
+zusatz dazu ein geordnetes in dem
+
+382
+00:13:06,320 --> 00:13:06,330
+
+
+
+383
+00:13:06,330 --> 00:13:08,079
+folgenden fall wird es ein geordnetes
+
+384
+00:13:08,079 --> 00:13:08,089
+
+
+
+385
+00:13:08,089 --> 00:13:10,760
+planen und im zweiten fall ein
+
+386
+00:13:10,760 --> 00:13:10,770
+
+
+
+387
+00:13:10,770 --> 00:13:15,170
+geordnetes triple wiederum formen
+
+388
+00:13:15,170 --> 00:13:15,180
+
+
+
+389
+00:13:15,180 --> 00:13:18,230
+elemente nix
+
+390
+00:13:36,860 --> NaN:NaN:NaN,NaN
+
+
+
+391
+00:13:36,870 --> 00:13:40,920
+ja derweil mal geht es weiter mit einer
+
+392
+00:13:40,920 --> 00:13:40,930
+
+
+
+393
+00:13:40,930 --> 00:13:42,450
+definition hinten stehen sozusagen am
+
+394
+00:13:42,450 --> 00:13:42,460
+
+
+
+395
+00:13:42,460 --> 00:13:47,430
+anfang und zwar voll mit definition es
+
+396
+00:13:47,430 --> 00:13:47,440
+
+
+
+397
+00:13:47,440 --> 00:13:51,720
+geht eine sogenannte klassische produkt
+
+398
+00:13:59,870 --> NaN:NaN:NaN,NaN
+
+
+
+399
+00:13:59,880 --> 00:14:02,150
+das katholische produkt die saison
+
+400
+00:14:02,150 --> 00:14:02,160
+
+
+
+401
+00:14:02,160 --> 00:14:04,830
+vorbereiten dann formal das einzuführen
+
+402
+00:14:04,830 --> 00:14:04,840
+
+
+
+403
+00:14:04,840 --> 00:14:07,200
+was mit schul im schulalltag als graf
+
+404
+00:14:07,200 --> 00:14:07,210
+
+
+
+405
+00:14:07,210 --> 00:14:10,200
+einer funktion kennt wir wollen es
+
+406
+00:14:10,200 --> 00:14:10,210
+
+
+
+407
+00:14:10,210 --> 00:14:11,940
+mathematisch definieren und dazu braucht
+
+408
+00:14:11,940 --> 00:14:11,950
+
+
+
+409
+00:14:11,950 --> 00:14:13,740
+man eben zuerst einmal die definition
+
+410
+00:14:13,740 --> 00:14:13,750
+
+
+
+411
+00:14:13,750 --> 00:14:19,770
+eines katholischen produkt wiederum
+
+412
+00:14:19,770 --> 00:14:19,780
+
+
+
+413
+00:14:19,780 --> 00:14:35,100
+haben jetzt einfach 52 mengen und das
+
+414
+00:14:35,100 --> 00:14:35,110
+
+
+
+415
+00:14:35,110 --> 00:14:38,070
+machen wir folgendes
+
+416
+00:14:40,000 --> NaN:NaN:NaN,NaN
+
+
+
+417
+00:14:40,010 --> 00:14:42,350
+gefühlt ist sozusagen das pathetische
+
+418
+00:14:42,350 --> 00:14:42,360
+
+
+
+419
+00:14:42,360 --> 00:14:44,960
+punkt ein moment des üblicherweise nennt
+
+420
+00:14:44,960 --> 00:14:44,970
+
+
+
+421
+00:14:44,970 --> 00:14:47,449
+das kreuz y also besonders für kleine
+
+422
+00:14:47,449 --> 00:14:47,459
+
+
+
+423
+00:14:47,459 --> 00:14:52,280
+sieg seines kreuz heim und vieh ist es
+
+424
+00:14:52,280 --> 00:14:52,290
+
+
+
+425
+00:14:52,290 --> 00:14:58,240
+definiert sind alle paare xy
+
+426
+00:14:58,240 --> 00:14:58,250
+
+
+
+427
+00:14:58,250 --> 00:15:03,470
+für die des xl aus der menge seien und
+
+428
+00:15:03,470 --> 00:15:03,480
+
+
+
+429
+00:15:03,480 --> 00:15:10,880
+des ypsilon so las der menge y sein dass
+
+430
+00:15:10,880 --> 00:15:10,890
+
+
+
+431
+00:15:10,890 --> 00:15:12,500
+ich sage zumal ungefähr das was man
+
+432
+00:15:12,500 --> 00:15:12,510
+
+
+
+433
+00:15:12,510 --> 00:15:14,750
+vielleicht in der schule gefahren also
+
+434
+00:15:14,750 --> 00:15:14,760
+
+
+
+435
+00:15:14,760 --> 00:15:16,490
+diese schreibweise kennt man sich ja zum
+
+436
+00:15:16,490 --> 00:15:16,500
+
+
+
+437
+00:15:16,500 --> 00:15:22,759
+beispiel für punkte in der ebene und wir
+
+438
+00:15:22,759 --> 00:15:22,769
+
+
+
+439
+00:15:22,769 --> 00:15:24,860
+nennen eben deshalb ruft wenn man
+
+440
+00:15:24,860 --> 00:15:24,870
+
+
+
+441
+00:15:24,870 --> 00:15:27,519
+sozusagen zwei verschiedene mengen hat
+
+442
+00:15:27,519 --> 00:15:27,529
+
+
+
+443
+00:15:27,529 --> 00:15:41,090
+das war es kt sich produkt und
+
+444
+00:15:41,090 --> 00:15:41,100
+
+
+
+445
+00:15:41,100 --> 00:15:45,230
+könnte natürlich der neuen schreiben von
+
+446
+00:15:45,580 --> NaN:NaN:NaN,NaN
+
+
+
+447
+00:15:45,590 --> 00:15:52,130
+xy das heißt im prinzip bild alle paare
+
+448
+00:15:52,130 --> 00:15:52,140
+
+
+
+449
+00:15:52,140 --> 00:15:54,050
+oder alle kombinationen wo das erste
+
+450
+00:15:54,050 --> 00:15:54,060
+
+
+
+451
+00:15:54,060 --> 00:15:56,780
+element der jeweils in xs und die zweite
+
+452
+00:15:56,780 --> 00:15:56,790
+
+
+
+453
+00:15:56,790 --> 00:16:05,630
+element davon in y ist das war wiederum
+
+454
+00:16:05,630 --> 00:16:05,640
+
+
+
+455
+00:16:05,640 --> 00:16:07,190
+zur vorbereitung für die nächste
+
+456
+00:16:07,190 --> 00:16:07,200
+
+
+
+457
+00:16:07,200 --> 00:16:09,320
+definition und zwar geht da die
+
+458
+00:16:09,320 --> 00:16:09,330
+
+
+
+459
+00:16:09,330 --> 00:16:11,300
+definition von den sogenannten graf in
+
+460
+00:16:11,300 --> 00:16:11,310
+
+
+
+461
+00:16:11,310 --> 00:16:15,620
+einer funktion graf ist eigentlich das
+
+462
+00:16:15,620 --> 00:16:15,630
+
+
+
+463
+00:16:15,630 --> 00:16:18,830
+was man formal oder was man aus der
+
+464
+00:16:18,830 --> 00:16:18,840
+
+
+
+465
+00:16:18,840 --> 00:16:20,540
+schule sozusagen als diese schau bilder
+
+466
+00:16:20,540 --> 00:16:20,550
+
+
+
+467
+00:16:20,550 --> 00:16:22,340
+kennt die bezeichnet wenn man die
+
+468
+00:16:22,340 --> 00:16:22,350
+
+
+
+469
+00:16:22,350 --> 00:16:27,290
+funktion geben hat ja das erste mal was
+
+470
+00:16:27,290 --> 00:16:27,300
+
+
+
+471
+00:16:27,300 --> 00:16:28,550
+man üblicherweise macht dass man sie
+
+472
+00:16:28,550 --> 00:16:28,560
+
+
+
+473
+00:16:28,560 --> 00:16:31,010
+zeichnet und formal zeichnet manama
+
+474
+00:16:31,010 --> 00:16:31,020
+
+
+
+475
+00:16:31,020 --> 00:16:32,750
+thematik wird sagen bezeichneten den
+
+476
+00:16:32,750 --> 00:16:32,760
+
+
+
+477
+00:16:32,760 --> 00:16:35,120
+graf demir wieder warum als menge
+
+478
+00:16:35,120 --> 00:16:35,130
+
+
+
+479
+00:16:35,130 --> 00:16:41,540
+definieren voraussetzung grafen simon
+
+480
+00:16:41,540 --> 00:16:41,550
+
+
+
+481
+00:16:41,550 --> 00:16:46,760
+graf eine funktion das heißt hooksiel on
+
+482
+00:16:46,760 --> 00:16:46,770
+
+
+
+483
+00:16:46,770 --> 00:16:49,430
+eine funktion
+
+484
+00:16:55,320 --> NaN:NaN:NaN,NaN
+
+
+
+485
+00:16:55,330 --> 00:17:09,520
+und jetzt diese menge die bezeichnung
+
+486
+00:17:09,520 --> 00:17:09,530
+
+
+
+487
+00:17:09,530 --> 00:17:11,170
+üblicherweise eben mit seinem grossen
+
+488
+00:17:11,170 --> 00:17:11,180
+
+
+
+489
+00:17:11,180 --> 00:17:14,740
+kammer ist der graf oder verspricht der
+
+490
+00:17:14,740 --> 00:17:14,750
+
+
+
+491
+00:17:14,750 --> 00:17:19,390
+graf von f und das ist gerade jede menge
+
+492
+00:17:19,500 --> NaN:NaN:NaN,NaN
+
+
+
+493
+00:17:19,510 --> 00:17:23,260
+von paaren wo das erste element ein exit
+
+494
+00:17:23,260 --> 00:17:23,270
+
+
+
+495
+00:17:23,270 --> 00:17:26,380
+zweite element ist gerade des fmx wobei
+
+496
+00:17:26,380 --> 00:17:26,390
+
+
+
+497
+00:17:26,390 --> 00:17:30,490
+eben der sozusagen alle möglichen
+
+498
+00:17:30,490 --> 00:17:30,500
+
+
+
+499
+00:17:30,500 --> 00:17:33,130
+argumente im bildbereich in definitions
+
+500
+00:17:33,130 --> 00:17:33,140
+
+
+
+501
+00:17:33,140 --> 00:17:37,540
+bereich von der funktion f einsetzt und
+
+502
+00:17:37,540 --> 00:17:37,550
+
+
+
+503
+00:17:37,550 --> 00:17:39,010
+warum haben wir vor eine scart ethische
+
+504
+00:17:39,010 --> 00:17:39,020
+
+
+
+505
+00:17:39,020 --> 00:17:41,800
+produkte definiert wer das ganze bewegt
+
+506
+00:17:41,800 --> 00:17:41,810
+
+
+
+507
+00:17:41,810 --> 00:17:43,540
+sich den des also wenn man überlegt was
+
+508
+00:17:43,540 --> 00:17:43,550
+
+
+
+509
+00:17:43,550 --> 00:17:46,180
+ist das was ich dieser graf erste
+
+510
+00:17:46,180 --> 00:17:46,190
+
+
+
+511
+00:17:46,190 --> 00:17:47,950
+elemente wie man diese argumente wie es
+
+512
+00:17:47,950 --> 00:17:47,960
+
+
+
+513
+00:17:47,960 --> 00:17:51,480
+sind gerade elemente der menge ickx und
+
+514
+00:17:51,480 --> 00:17:51,490
+
+
+
+515
+00:17:51,490 --> 00:17:54,910
+zweitens zweiten komponente sind gerade
+
+516
+00:17:54,910 --> 00:17:54,920
+
+
+
+517
+00:17:54,920 --> 00:17:58,090
+die funktionsweise die funktionsweise
+
+518
+00:17:58,090 --> 00:17:58,100
+
+
+
+519
+00:17:58,100 --> 00:18:00,430
+bei unserer funktion psion das heißt das
+
+520
+00:18:00,430 --> 00:18:00,440
+
+
+
+521
+00:18:00,440 --> 00:18:02,740
+ganze ist die teilnahme von dem
+
+522
+00:18:02,740 --> 00:18:02,750
+
+
+
+523
+00:18:02,750 --> 00:18:13,960
+klassischen produkt von xy gesetzt wir
+
+524
+00:18:13,960 --> 00:18:13,970
+
+
+
+525
+00:18:13,970 --> 00:18:21,370
+nennen das den oftmals eine funktions
+
+526
+00:18:21,370 --> 00:18:21,380
+
+
+
+527
+00:18:21,380 --> 00:18:25,810
+graphen oder einfach nur grafen
+
+528
+00:18:28,470 --> NaN:NaN:NaN,NaN
+
+
+
+529
+00:18:28,480 --> 00:18:32,230
+funktionsleiste oft weg den funktions
+
+530
+00:18:32,230 --> 00:18:32,240
+
+
+
+531
+00:18:32,240 --> 00:18:38,560
+grafen von f ja vielleicht auch mal
+
+532
+00:18:38,560 --> 00:18:38,570
+
+
+
+533
+00:18:38,570 --> 00:18:45,760
+gerade beispiele zu also meine bekannte
+
+534
+00:18:45,760 --> 00:18:45,770
+
+
+
+535
+00:18:45,770 --> 00:18:48,550
+funktion glaubt sich sogar schon mal
+
+536
+00:18:48,550 --> 00:18:48,560
+
+
+
+537
+00:18:48,560 --> 00:18:52,120
+vorkommen als funktion von einer nach
+
+538
+00:18:52,120 --> 00:18:52,130
+
+
+
+539
+00:18:52,130 --> 00:18:53,320
+elba dachten jetzt einfach mal die
+
+540
+00:18:53,320 --> 00:18:53,330
+
+
+
+541
+00:18:53,330 --> 00:18:56,380
+quadrat funktion also das ixs wird
+
+542
+00:18:56,380 --> 00:18:56,390
+
+
+
+543
+00:18:56,390 --> 00:18:57,870
+abgebildet auf ins quadrat
+
+544
+00:18:57,870 --> 00:18:57,880
+
+
+
+545
+00:18:57,880 --> 00:19:04,690
+wie schaut dann aber graf von f aus das
+
+546
+00:19:04,690 --> 00:19:04,700
+
+
+
+547
+00:19:04,700 --> 00:19:08,410
+sind sozusagen alle zahlen paare xx
+
+548
+00:19:08,410 --> 00:19:08,420
+
+
+
+549
+00:19:08,420 --> 00:19:15,520
+quadrat wobei eben das x-beliebige reale
+
+550
+00:19:15,520 --> 00:19:15,530
+
+
+
+551
+00:19:15,530 --> 00:19:20,050
+zahl ist gut und das ganze dann zu
+
+552
+00:19:20,050 --> 00:19:20,060
+
+
+
+553
+00:19:20,060 --> 00:19:23,590
+zeichnen ist jetzt nicht mehr so
+
+554
+00:19:23,590 --> 00:19:23,600
+
+
+
+555
+00:19:23,600 --> 00:19:26,650
+schwierig sie denkt dass ungefähr
+
+556
+00:19:26,650 --> 00:19:26,660
+
+
+
+557
+00:19:26,660 --> 00:19:28,300
+bekannt wie die quadrat funktion aus
+
+558
+00:19:28,300 --> 00:19:28,310
+
+
+
+559
+00:19:28,310 --> 00:19:34,660
+schaut also mit 1 sodass eins abgebildet
+
+560
+00:19:34,660 --> 00:19:34,670
+
+
+
+561
+00:19:34,670 --> 00:19:38,710
+werden 2 wird auch vier abgebildet ist
+
+562
+00:19:38,710 --> 00:19:38,720
+
+
+
+563
+00:19:38,720 --> 00:19:40,300
+vielleicht ganz maßstabgetreu meine
+
+564
+00:19:40,300 --> 00:19:40,310
+
+
+
+565
+00:19:40,310 --> 00:19:41,950
+zeiten aber ich denke sie wissen wie die
+
+566
+00:19:41,950 --> 00:19:41,960
+
+
+
+567
+00:19:41,960 --> 00:19:46,900
+quadrat funktionen aus schaut man merkt
+
+568
+00:19:46,900 --> 00:19:46,910
+
+
+
+569
+00:19:46,910 --> 00:19:49,450
+das ganze ist eine teilmenge von alcon
+
+570
+00:19:49,450 --> 00:19:49,460
+
+
+
+571
+00:19:49,460 --> 00:19:50,800
+in dem fall
+
+572
+00:19:50,800 --> 00:19:50,810
+
+
+
+573
+00:19:50,810 --> 00:19:52,270
+wir können es sogar noch weiter
+
+574
+00:19:52,270 --> 00:19:52,280
+
+
+
+575
+00:19:52,280 --> 00:19:54,310
+einschränken können sagen ja quadrat
+
+576
+00:19:54,310 --> 00:19:54,320
+
+
+
+577
+00:19:54,320 --> 00:19:56,140
+funktion kommen nur positive weiter
+
+578
+00:19:56,140 --> 00:19:56,150
+
+
+
+579
+00:19:56,150 --> 00:19:59,140
+heraus das heißt es ist ein teil von el
+
+580
+00:19:59,140 --> 00:19:59,150
+
+
+
+581
+00:19:59,150 --> 00:20:04,920
+kreuz nun endlich was ich denke dass
+
+582
+00:20:04,920 --> 00:20:04,930
+
+
+
+583
+00:20:04,930 --> 00:20:06,940
+sklave letzte mal vorkommen
+
+584
+00:20:06,940 --> 00:20:06,950
+
+
+
+585
+00:20:06,950 --> 00:20:08,770
+einfach alle positiven geilen zahl
+
+586
+00:20:08,770 --> 00:20:08,780
+
+
+
+587
+00:20:08,780 --> 00:20:11,680
+inklusive der 0
+
+588
+00:20:14,350 --> NaN:NaN:NaN,NaN
+
+
+
+589
+00:20:14,360 --> 00:20:20,840
+gut so viel zum grafen und zum
+
+590
+00:20:20,840 --> 00:20:20,850
+
+
+
+591
+00:20:20,850 --> 00:20:22,670
+kritischen produkten also noch mal zu
+
+592
+00:20:22,670 --> 00:20:22,680
+
+
+
+593
+00:20:22,680 --> 00:20:23,420
+wiederholen
+
+594
+00:20:23,420 --> 00:20:23,430
+
+
+
+595
+00:20:23,430 --> 00:20:25,550
+das was man eigentlich zeichnet ist wie
+
+596
+00:20:25,550 --> 00:20:25,560
+
+
+
+597
+00:20:25,560 --> 00:20:28,940
+gesagt der graf wir kommen jetzt zu drei
+
+598
+00:20:28,940 --> 00:20:28,950
+
+
+
+599
+00:20:28,950 --> 00:20:32,990
+wichtigen eigenschaften von funktionen
+
+600
+00:20:33,400 --> NaN:NaN:NaN,NaN
+
+
+
+601
+00:20:33,410 --> 00:20:36,770
+die auch für das studium nur lang
+
+602
+00:20:36,770 --> 00:20:36,780
+
+
+
+603
+00:20:36,780 --> 00:20:42,470
+begleiten werden und zwar ist es
+
+604
+00:20:42,470 --> 00:20:42,480
+
+
+
+605
+00:20:42,480 --> 00:20:49,910
+wiederum die nächste definition und wenn
+
+606
+00:20:49,910 --> 00:20:49,920
+
+
+
+607
+00:20:49,920 --> 00:20:51,440
+es um eigenschaften produktionen geht
+
+608
+00:20:51,440 --> 00:20:51,450
+
+
+
+609
+00:20:51,450 --> 00:20:53,900
+aber wiederum die voraussetzung dieser
+
+610
+00:20:53,900 --> 00:20:53,910
+
+
+
+611
+00:20:53,910 --> 00:21:07,970
+funktion von xy gut und besteht
+
+612
+00:21:07,970 --> 00:21:07,980
+
+
+
+613
+00:21:07,980 --> 00:21:11,270
+sozusagen aus drei teilen
+
+614
+00:21:11,590 --> NaN:NaN:NaN,NaN
+
+
+
+615
+00:21:11,600 --> 00:21:15,680
+wir nennen es heißt ich fange sowie dem
+
+616
+00:21:15,680 --> 00:21:15,690
+
+
+
+617
+00:21:15,690 --> 00:21:20,380
+aufzählung punkt an der erste teil als
+
+618
+00:21:20,380 --> 00:21:20,390
+
+
+
+619
+00:21:20,390 --> 00:21:23,380
+effektiv wollen wir mal als erstes
+
+620
+00:21:23,380 --> 00:21:23,390
+
+
+
+621
+00:21:23,390 --> 00:21:32,350
+definieren und was ist die definition
+
+622
+00:21:32,350 --> 00:21:32,360
+
+
+
+623
+00:21:32,360 --> 00:21:39,500
+falls für alle x1 x2 element ist also
+
+624
+00:21:39,500 --> 00:21:39,510
+
+
+
+625
+00:21:39,510 --> 00:21:42,650
+für das die größe macht für alle zwei
+
+626
+00:21:42,650 --> 00:21:42,660
+
+
+
+627
+00:21:42,660 --> 00:21:44,240
+elemente für alle beliebigen zwei
+
+628
+00:21:44,240 --> 00:21:44,250
+
+
+
+629
+00:21:44,250 --> 00:21:46,940
+elementen definitions bereich soll
+
+630
+00:21:46,940 --> 00:21:46,950
+
+
+
+631
+00:21:46,950 --> 00:21:54,890
+folgendes gelten wenn x1 sein wenn x1 x2
+
+632
+00:21:54,890 --> 00:21:54,900
+
+
+
+633
+00:21:54,900 --> 00:21:58,300
+verschieben sind dann sollte es folgen
+
+634
+00:21:58,300 --> 00:21:58,310
+
+
+
+635
+00:21:58,310 --> 00:22:02,210
+das auch die funktionsweise verschieden
+
+636
+00:22:02,210 --> 00:22:02,220
+
+
+
+637
+00:22:02,220 --> 00:22:04,340
+sind
+
+638
+00:22:07,430 --> NaN:NaN:NaN,NaN
+
+
+
+639
+00:22:07,440 --> 00:22:09,030
+zwei heißen
+
+640
+00:22:09,030 --> 00:22:09,040
+
+
+
+641
+00:22:09,040 --> 00:22:10,680
+üblicherweise ist man kann sich so
+
+642
+00:22:10,680 --> 00:22:10,690
+
+
+
+643
+00:22:10,690 --> 00:22:12,540
+ungefähr vorstellen aktiv soll in dem
+
+644
+00:22:12,540 --> 00:22:12,550
+
+
+
+645
+00:22:12,550 --> 00:22:14,520
+fall eindeutig heißen wenn die zwei
+
+646
+00:22:14,520 --> 00:22:14,530
+
+
+
+647
+00:22:14,530 --> 00:22:16,440
+verschiedene welten definitions bereich
+
+648
+00:22:16,440 --> 00:22:16,450
+
+
+
+649
+00:22:16,450 --> 00:22:18,360
+sollen die auch auf verschiedene welten
+
+650
+00:22:18,360 --> 00:22:18,370
+
+
+
+651
+00:22:18,370 --> 00:22:21,440
+im bildbereich abgebildet werden
+
+652
+00:22:21,440 --> 00:22:21,450
+
+
+
+653
+00:22:21,450 --> 00:22:25,110
+vielleicht vergleich relativ kurz soll
+
+654
+00:22:25,110 --> 00:22:25,120
+
+
+
+655
+00:22:25,120 --> 00:22:27,720
+es kurzen eindruck machen relativ
+
+656
+00:22:27,720 --> 00:22:27,730
+
+
+
+657
+00:22:27,730 --> 00:22:31,880
+praktische äquivalente definition dazu
+
+658
+00:22:31,880 --> 00:22:31,890
+
+
+
+659
+00:22:31,890 --> 00:22:35,970
+und da kann man gleich sagen aber ein
+
+660
+00:22:35,970 --> 00:22:35,980
+
+
+
+661
+00:22:35,980 --> 00:22:39,290
+ergebnis aus der aussagen logik
+
+662
+00:22:39,290 --> 00:22:39,300
+
+
+
+663
+00:22:39,300 --> 00:22:40,970
+wiederholen
+
+664
+00:22:40,970 --> 00:22:40,980
+
+
+
+665
+00:22:40,980 --> 00:22:46,440
+gleich kann es gut so da kurz noch mal
+
+666
+00:22:46,440 --> 00:22:46,450
+
+
+
+667
+00:22:46,450 --> 00:22:47,600
+wiederholen
+
+668
+00:22:47,600 --> 00:22:47,610
+
+
+
+669
+00:22:47,610 --> 00:22:52,170
+die aussage aus erfolgt b zu was ist
+
+670
+00:22:52,170 --> 00:22:52,180
+
+
+
+671
+00:22:52,180 --> 00:22:59,930
+äquivalent genau dies äquivalent zu
+
+672
+00:22:59,930 --> 00:22:59,940
+
+
+
+673
+00:22:59,940 --> 00:23:06,510
+nicht b folgt nicht wollen wir uns dafür
+
+674
+00:23:06,510 --> 00:23:06,520
+
+
+
+675
+00:23:06,520 --> 00:23:10,920
+unsere definition überlegen was ist
+
+676
+00:23:10,920 --> 00:23:10,930
+
+
+
+677
+00:23:10,930 --> 00:23:12,900
+nicht von einem davon so dass wir
+
+678
+00:23:12,900 --> 00:23:12,910
+
+
+
+679
+00:23:12,910 --> 00:23:14,580
+sozusagen als erfolgt wie was weil die
+
+680
+00:23:14,580 --> 00:23:14,590
+
+
+
+681
+00:23:14,590 --> 00:23:17,490
+verneinung davon von x1 ungleich polit 2
+
+682
+00:23:17,490 --> 00:23:17,500
+
+
+
+683
+00:23:17,500 --> 00:23:23,390
+da die verfahren davon ist das von x1
+
+684
+00:23:23,390 --> 00:23:23,400
+
+
+
+685
+00:23:23,400 --> 00:23:27,330
+gleich f von x2 und die verneinung
+
+686
+00:23:27,330 --> 00:23:27,340
+
+
+
+687
+00:23:27,340 --> 00:23:30,840
+daraus folgt dass der aussage werden des
+
+688
+00:23:30,840 --> 00:23:30,850
+
+
+
+689
+00:23:30,850 --> 00:23:34,760
+x1 gleich x2 dafür dass gar nicht
+
+690
+00:23:34,760 --> 00:23:34,770
+
+
+
+691
+00:23:34,770 --> 00:23:38,760
+ausschreiben für alle x1 x2 elemente
+
+692
+00:23:38,760 --> 00:23:38,770
+
+
+
+693
+00:23:38,770 --> 00:23:41,090
+gilt die aussage
+
+694
+00:23:41,090 --> 00:23:41,100
+
+
+
+695
+00:23:41,100 --> 00:23:43,620
+also man kann sich das noch ganz gut
+
+696
+00:23:43,620 --> 00:23:43,630
+
+
+
+697
+00:23:43,630 --> 00:23:45,690
+durch überlegen die eine definition also
+
+698
+00:23:45,690 --> 00:23:45,700
+
+
+
+699
+00:23:45,700 --> 00:23:47,490
+die beiden dokumenten formulierungen
+
+700
+00:23:47,490 --> 00:23:47,500
+
+
+
+701
+00:23:47,500 --> 00:23:48,750
+eigentlich die eine formulierung sagt
+
+702
+00:23:48,750 --> 00:23:48,760
+
+
+
+703
+00:23:48,760 --> 00:23:51,140
+wenn die zwei unterschiedliche argumente
+
+704
+00:23:51,140 --> 00:23:51,150
+
+
+
+705
+00:23:51,150 --> 00:23:53,610
+argumente habt dann solltet ihr auch auf
+
+706
+00:23:53,610 --> 00:23:53,620
+
+
+
+707
+00:23:53,620 --> 00:23:55,110
+unterschiedliche sachen abgebildet
+
+708
+00:23:55,110 --> 00:23:55,120
+
+
+
+709
+00:23:55,120 --> 00:23:55,700
+werden
+
+710
+00:23:55,700 --> 00:23:55,710
+
+
+
+711
+00:23:55,710 --> 00:23:58,380
+die andere äquivalente formulierung ist
+
+712
+00:23:58,380 --> 00:23:58,390
+
+
+
+713
+00:23:58,390 --> 00:24:01,110
+wenn ich 2 funkt wenn die zwei argumente
+
+714
+00:24:01,110 --> 00:24:01,120
+
+
+
+715
+00:24:01,120 --> 00:24:03,210
+haupt den gleichen funktion zu haben
+
+716
+00:24:03,210 --> 00:24:03,220
+
+
+
+717
+00:24:03,220 --> 00:24:04,860
+dann sollen das aber wirklich die
+
+718
+00:24:04,860 --> 00:24:04,870
+
+
+
+719
+00:24:04,870 --> 00:24:07,920
+gleichen argumente seien
+
+720
+00:24:08,380 --> NaN:NaN:NaN,NaN
+
+
+
+721
+00:24:08,390 --> 00:24:10,950
+also gewisse weise heißt eigentlich
+
+722
+00:24:10,950 --> 00:24:10,960
+
+
+
+723
+00:24:10,960 --> 00:24:15,820
+initiativ bedeutet eigentlich eindeutig
+
+724
+00:24:17,910 --> NaN:NaN:NaN,NaN
+
+
+
+725
+00:24:17,920 --> 00:24:21,580
+den zweiten punkt immer da definitiv
+
+726
+00:24:21,580 --> 00:24:21,590
+
+
+
+727
+00:24:21,590 --> 00:24:25,510
+definieren wollen ist subjektiv
+
+728
+00:24:29,190 --> NaN:NaN:NaN,NaN
+
+
+
+729
+00:24:29,200 --> 00:24:31,780
+und was bedeutet eigentlich so effektiv
+
+730
+00:24:31,780 --> 00:24:31,790
+
+
+
+731
+00:24:31,790 --> 00:24:33,670
+war eigentlich relativ kurze
+
+732
+00:24:33,670 --> 00:24:33,680
+
+
+
+733
+00:24:33,680 --> 00:24:35,980
+definitionen vergleich zu vorigen das
+
+734
+00:24:35,980 --> 00:24:35,990
+
+
+
+735
+00:24:35,990 --> 00:24:39,580
+bedeutet das team von f gleiche pcie
+
+736
+00:24:39,580 --> 00:24:39,590
+
+
+
+737
+00:24:39,590 --> 00:24:43,870
+lollis bild von f sind sozusagen alle
+
+738
+00:24:43,870 --> 00:24:43,880
+
+
+
+739
+00:24:43,880 --> 00:24:45,940
+werte die von der funktion f getroffen
+
+740
+00:24:45,940 --> 00:24:45,950
+
+
+
+741
+00:24:45,950 --> 00:24:47,610
+werden
+
+742
+00:24:47,610 --> 00:24:47,620
+
+
+
+743
+00:24:47,620 --> 00:24:50,680
+und das soll gleich epsilon sein
+
+744
+00:24:50,680 --> 00:24:50,690
+
+
+
+745
+00:24:50,690 --> 00:24:53,530
+das heißt alle elemente in meinem
+
+746
+00:24:53,530 --> 00:24:53,540
+
+
+
+747
+00:24:53,540 --> 00:24:55,930
+bildbereich werden getroffen als wenn
+
+748
+00:24:55,930 --> 00:24:55,940
+
+
+
+749
+00:24:55,940 --> 00:24:57,340
+man zum beispiel auf diese quadrat
+
+750
+00:24:57,340 --> 00:24:57,350
+
+
+
+751
+00:24:57,350 --> 00:24:58,660
+funktion zurückkommen
+
+752
+00:24:58,660 --> 00:24:58,670
+
+
+
+753
+00:24:58,670 --> 00:25:00,610
+wir sehen wir haben das als funktion von
+
+754
+00:25:00,610 --> 00:25:00,620
+
+
+
+755
+00:25:00,620 --> 00:25:02,950
+einer nach er definiert aber wenn jeder
+
+756
+00:25:02,950 --> 00:25:02,960
+
+
+
+757
+00:25:02,960 --> 00:25:04,420
+egal was sie da ein sieht sie kriegen
+
+758
+00:25:04,420 --> 00:25:04,430
+
+
+
+759
+00:25:04,430 --> 00:25:06,340
+nur positive zahl oder gar nicht
+
+760
+00:25:06,340 --> 00:25:06,350
+
+
+
+761
+00:25:06,350 --> 00:25:09,280
+negative zahl herauskommen julia
+
+762
+00:25:09,280 --> 00:25:09,290
+
+
+
+763
+00:25:09,290 --> 00:25:11,470
+herauskriegen das heißt es ist keine
+
+764
+00:25:11,470 --> 00:25:11,480
+
+
+
+765
+00:25:11,480 --> 00:25:13,870
+keine subjektiven funktion weiß der
+
+766
+00:25:13,870 --> 00:25:13,880
+
+
+
+767
+00:25:13,880 --> 00:25:15,940
+elemente in meinem film bereichen die
+
+768
+00:25:15,940 --> 00:25:15,950
+
+
+
+769
+00:25:15,950 --> 00:25:18,700
+nicht getroffen werden
+
+770
+00:25:20,490 --> NaN:NaN:NaN,NaN
+
+
+
+771
+00:25:20,500 --> 00:25:23,710
+und jetzt noch dritte formulierung oder
+
+772
+00:25:23,710 --> 00:25:23,720
+
+
+
+773
+00:25:23,720 --> 00:25:31,270
+dritte definition aktiv als und das
+
+774
+00:25:31,270 --> 00:25:31,280
+
+
+
+775
+00:25:31,280 --> 00:25:32,950
+dritte ist jetzt eben auch funktion
+
+776
+00:25:32,950 --> 00:25:32,960
+
+
+
+777
+00:25:32,960 --> 00:25:36,850
+heißt die aktiv
+
+778
+00:25:40,830 --> NaN:NaN:NaN,NaN
+
+
+
+779
+00:25:40,840 --> 00:25:46,420
+und das einfach folgendes falls effektiv
+
+780
+00:25:46,420 --> 00:25:46,430
+
+
+
+781
+00:25:46,430 --> 00:26:02,560
+und subjektiv ist also es sind drei
+
+782
+00:26:02,560 --> 00:26:02,570
+
+
+
+783
+00:26:02,570 --> 00:26:08,170
+wichtige begriffe die man jetzt da die
+
+784
+00:26:08,170 --> 00:26:08,180
+
+
+
+785
+00:26:08,180 --> 00:26:09,940
+bei funktionen immer wieder vorkommen
+
+786
+00:26:09,940 --> 00:26:09,950
+
+
+
+787
+00:26:09,950 --> 00:26:15,040
+vielleicht zeigen wir bilder dazu dass
+
+788
+00:26:15,040 --> 00:26:15,050
+
+
+
+789
+00:26:15,050 --> 00:26:18,430
+ganze bisserl weniger abstrakt klingen
+
+790
+00:26:18,430 --> 00:26:18,440
+
+
+
+791
+00:26:18,440 --> 00:26:26,110
+zu lassen also angenommen hier wird es
+
+792
+00:26:26,110 --> 00:26:26,120
+
+
+
+793
+00:26:26,120 --> 00:26:32,320
+da zwei mengen lied von mir aus drei
+
+794
+00:26:32,320 --> 00:26:32,330
+
+
+
+795
+00:26:32,330 --> 00:26:36,670
+elementen die zeichnung als punkte und
+
+796
+00:26:36,670 --> 00:26:36,680
+
+
+
+797
+00:26:36,680 --> 00:26:39,030
+da wir funktion mit zwei elementen und
+
+798
+00:26:39,030 --> 00:26:39,040
+
+
+
+799
+00:26:39,040 --> 00:26:42,010
+das wird darüber abgebildet das element
+
+800
+00:26:42,010 --> 00:26:42,020
+
+
+
+801
+00:26:42,020 --> 00:26:44,770
+wird auch darüber abgebildet und das
+
+802
+00:26:44,770 --> 00:26:44,780
+
+
+
+803
+00:26:44,780 --> 00:26:48,070
+element wird daher abgebildet wer jetzt
+
+804
+00:26:48,070 --> 00:26:48,080
+
+
+
+805
+00:26:48,080 --> 00:26:52,600
+die funktion inaktiv dies nicht inaktiv
+
+806
+00:26:52,600 --> 00:26:52,610
+
+
+
+807
+00:26:52,610 --> 00:26:55,300
+zwei elemente zwei unterschiedliche
+
+808
+00:26:55,300 --> 00:26:55,310
+
+
+
+809
+00:26:55,310 --> 00:26:56,980
+elemente waren aufs gleiche abgebildet
+
+810
+00:26:56,980 --> 00:26:56,990
+
+
+
+811
+00:26:56,990 --> 00:26:58,990
+wenn jetzt sage ich meinem bild gibt es
+
+812
+00:26:58,990 --> 00:26:59,000
+
+
+
+813
+00:26:59,000 --> 00:27:00,520
+nur diese zwei elemente dann wäre es
+
+814
+00:27:00,520 --> 00:27:00,530
+
+
+
+815
+00:27:00,530 --> 00:27:08,350
+allerdings so fiktiv wichtige bemerkung
+
+816
+00:27:08,350 --> 00:27:08,360
+
+
+
+817
+00:27:08,360 --> 00:27:15,160
+die mono zur definition von subjektiv da
+
+818
+00:27:15,160 --> 00:27:15,170
+
+
+
+819
+00:27:15,170 --> 00:27:17,980
+vielleicht oder alte er die bemerkung
+
+820
+00:27:17,980 --> 00:27:17,990
+
+
+
+821
+00:27:17,990 --> 00:27:23,800
+alternative definition wie man dazu
+
+822
+00:27:24,750 --> NaN:NaN:NaN,NaN
+
+
+
+823
+00:27:24,760 --> 00:27:27,180
+fügen wollen
+
+824
+00:27:27,180 --> 00:27:27,190
+
+
+
+825
+00:27:27,190 --> 00:27:29,170
+also wiederum
+
+826
+00:27:29,170 --> 00:27:29,180
+
+
+
+827
+00:27:29,180 --> 00:27:33,850
+wir haben da diese funktion app von xy
+
+828
+00:27:33,850 --> 00:27:33,860
+
+
+
+829
+00:27:33,860 --> 00:27:42,890
+die ist somit die aktiv wir wollen
+
+830
+00:27:42,890 --> 00:27:42,900
+
+
+
+831
+00:27:42,900 --> 00:27:44,710
+einfach dass nochmals genauer
+
+832
+00:27:44,710 --> 00:27:44,720
+
+
+
+833
+00:27:44,720 --> 00:27:45,890
+charakterisieren
+
+834
+00:27:45,890 --> 00:27:45,900
+
+
+
+835
+00:27:45,900 --> 00:27:49,940
+und zwar dann wenn für alle y in meinem
+
+836
+00:27:49,940 --> 00:27:49,950
+
+
+
+837
+00:27:49,950 --> 00:27:53,540
+bereich und ist kommt da dieses
+
+838
+00:27:53,540 --> 00:27:53,550
+
+
+
+839
+00:27:53,550 --> 00:27:55,390
+schreiben existiert mit einem rufzeichen
+
+840
+00:27:55,390 --> 00:27:55,400
+
+
+
+841
+00:27:55,400 --> 00:28:01,300
+und dass das heißt üblicherweise
+
+842
+00:28:01,300 --> 00:28:01,310
+
+
+
+843
+00:28:01,310 --> 00:28:12,410
+existiert genau 1 wird auch
+
+844
+00:28:12,410 --> 00:28:12,420
+
+
+
+845
+00:28:12,420 --> 00:28:15,050
+üblicherweise so mit einem einser
+
+846
+00:28:15,050 --> 00:28:15,060
+
+
+
+847
+00:28:15,060 --> 00:28:18,080
+oftmals geschrieben also für alle y im
+
+848
+00:28:18,080 --> 00:28:18,090
+
+
+
+849
+00:28:18,090 --> 00:28:21,110
+foodbereich finde ein iks in einem
+
+850
+00:28:21,110 --> 00:28:21,120
+
+
+
+851
+00:28:21,120 --> 00:28:22,790
+definitions bereich und finde mich nur
+
+852
+00:28:22,790 --> 00:28:22,800
+
+
+
+853
+00:28:22,800 --> 00:28:28,700
+genau nix so dass phoenix gleich y ist
+
+854
+00:28:28,700 --> 00:28:28,710
+
+
+
+855
+00:28:28,710 --> 00:28:32,150
+noch mal kurz wie kann man sich das
+
+856
+00:28:32,150 --> 00:28:32,160
+
+
+
+857
+00:28:32,160 --> 00:28:34,370
+überlegen so aktiv heißt alles wird
+
+858
+00:28:34,370 --> 00:28:34,380
+
+
+
+859
+00:28:34,380 --> 00:28:35,030
+getroffen
+
+860
+00:28:35,030 --> 00:28:35,040
+
+
+
+861
+00:28:35,040 --> 00:28:38,210
+das heißt also für alle y in meinem bild
+
+862
+00:28:38,210 --> 00:28:38,220
+
+
+
+863
+00:28:38,220 --> 00:28:40,670
+bereich muss ich was finden so dass y
+
+864
+00:28:40,670 --> 00:28:40,680
+
+
+
+865
+00:28:40,680 --> 00:28:45,230
+ist das bild von von mx es andererseits
+
+866
+00:28:45,230 --> 00:28:45,240
+
+
+
+867
+00:28:45,240 --> 00:28:47,030
+derartiger zweites finden weil sonst
+
+868
+00:28:47,030 --> 00:28:47,040
+
+
+
+869
+00:28:47,040 --> 00:28:50,150
+weisen immer in die aktiv also mir sehen
+
+870
+00:28:50,150 --> 00:28:50,160
+
+
+
+871
+00:28:50,160 --> 00:28:55,190
+ist daher üben ist nicht aktiv ist wird
+
+872
+00:28:55,190 --> 00:28:55,200
+
+
+
+873
+00:28:55,200 --> 00:28:56,660
+zwar alles getroffen und für das gibt's
+
+874
+00:28:56,660 --> 00:28:56,670
+
+
+
+875
+00:28:56,670 --> 00:28:59,000
+nicht nur einen guten sondern es gibt es
+
+876
+00:28:59,000 --> 00:28:59,010
+
+
+
+877
+00:28:59,010 --> 00:29:03,530
+im 2 zwei argumente die darauf
+
+878
+00:29:03,530 --> 00:29:03,540
+
+
+
+879
+00:29:03,540 --> 00:29:08,810
+abgebildet werden jetzt die
+
+880
+00:29:08,810 --> 00:29:08,820
+
+
+
+881
+00:29:08,820 --> 00:29:10,670
+subjektivität die man was man darum bei
+
+882
+00:29:10,670 --> 00:29:10,680
+
+
+
+883
+00:29:10,680 --> 00:29:12,020
+der quadrat funktion eigentlich schon
+
+884
+00:29:12,020 --> 00:29:12,030
+
+
+
+885
+00:29:12,030 --> 00:29:17,150
+gesehen haben aktivität kann eigentlich
+
+886
+00:29:17,150 --> 00:29:17,160
+
+
+
+887
+00:29:17,160 --> 00:29:18,890
+gewisse weise immer ganz leicht
+
+888
+00:29:18,890 --> 00:29:18,900
+
+
+
+889
+00:29:18,900 --> 00:29:22,310
+erreichen indem ihr den bildbereich
+
+890
+00:29:22,310 --> 00:29:22,320
+
+
+
+891
+00:29:22,320 --> 00:29:26,600
+einschränkt also
+
+892
+00:29:26,830 --> NaN:NaN:NaN,NaN
+
+
+
+893
+00:29:26,840 --> 00:29:28,900
+ich kann einfach folgendes machen kann
+
+894
+00:29:28,900 --> 00:29:28,910
+
+
+
+895
+00:29:28,910 --> 00:29:31,090
+so gut da bei dem quadrat funktion ist
+
+896
+00:29:31,090 --> 00:29:31,100
+
+
+
+897
+00:29:31,100 --> 00:29:33,310
+die funktion von generell sondern ich
+
+898
+00:29:33,310 --> 00:29:33,320
+
+
+
+899
+00:29:33,320 --> 00:29:36,340
+sage einfach auf funktion von elf wieder
+
+900
+00:29:36,340 --> 00:29:36,350
+
+
+
+901
+00:29:36,350 --> 00:29:41,590
+die zahlen von null diesen endlich also
+
+902
+00:29:41,590 --> 00:29:41,600
+
+
+
+903
+00:29:41,600 --> 00:29:43,000
+das war also der erste teil der
+
+904
+00:29:43,000 --> 00:29:43,010
+
+
+
+905
+00:29:43,010 --> 00:29:46,320
+bemerkung zweiter teil der bemerkung es
+
+906
+00:29:46,320 --> 00:29:46,330
+
+
+
+907
+00:29:46,330 --> 00:29:48,220
+war dass das sagen
+
+908
+00:29:48,220 --> 00:29:48,230
+
+
+
+909
+00:29:48,230 --> 00:30:04,510
+durch einschränkendes bild bereichs im
+
+910
+00:30:04,510 --> 00:30:04,520
+
+
+
+911
+00:30:04,520 --> 00:30:08,970
+folgenden form dass ich sage die
+
+912
+00:30:08,970 --> 00:30:08,980
+
+
+
+913
+00:30:08,980 --> 00:30:11,110
+definition f wenn sie jetzt einfach
+
+914
+00:30:11,110 --> 00:30:11,120
+
+
+
+915
+00:30:11,120 --> 00:30:12,790
+welle weil sozusagen leichte abwandlung
+
+916
+00:30:12,790 --> 00:30:12,800
+
+
+
+917
+00:30:12,800 --> 00:30:16,000
+von office und das ist die abbildung von
+
+918
+00:30:16,000 --> 00:30:16,010
+
+
+
+919
+00:30:16,010 --> 00:30:24,220
+iks in den bildbereich von f erhalten
+
+920
+00:30:24,220 --> 00:30:24,230
+
+
+
+921
+00:30:24,230 --> 00:30:28,180
+sozusagen immer eine subjektive funktion
+
+922
+00:30:39,220 --> NaN:NaN:NaN,NaN
+
+
+
+923
+00:30:39,230 --> 00:30:54,730
+und dazu aktive abbildung gut dass es
+
+924
+00:30:54,730 --> 00:30:54,740
+
+
+
+925
+00:30:54,740 --> 00:30:57,190
+vielleicht nochmal gerade ein beispiel
+
+926
+00:30:57,190 --> 00:30:57,200
+
+
+
+927
+00:30:57,200 --> 00:31:00,730
+ist man vor so kaputt
+
+928
+00:31:03,619 --> NaN:NaN:NaN,NaN
+
+
+
+929
+00:31:03,629 --> 00:31:07,529
+wenn man es fortsetzen
+
+930
+00:31:07,610 --> NaN:NaN:NaN,NaN
+
+
+
+931
+00:31:07,620 --> 00:31:11,600
+die funktionen sind ab schlange war
+
+932
+00:31:11,600 --> 00:31:11,610
+
+
+
+933
+00:31:11,610 --> 00:31:16,379
+nehmen sie jetzt die funktion die
+
+934
+00:31:16,379 --> 00:31:16,389
+
+
+
+935
+00:31:16,389 --> 00:31:18,210
+quadrat funktion eben auf die positiven
+
+936
+00:31:18,210 --> 00:31:18,220
+
+
+
+937
+00:31:18,220 --> 00:31:21,119
+zahlen einschränkt also im bildbereich
+
+938
+00:31:21,119 --> 00:31:21,129
+
+
+
+939
+00:31:21,129 --> 00:31:23,279
+der quadrat funktion auf null unendlich
+
+940
+00:31:23,279 --> 00:31:23,289
+
+
+
+941
+00:31:23,289 --> 00:31:26,279
+einschränken wobei iks abgebildet wird
+
+942
+00:31:26,279 --> 00:31:26,289
+
+
+
+943
+00:31:26,289 --> 00:31:36,720
+auf ixquick diese aktiv ist diese
+
+944
+00:31:36,720 --> 00:31:36,730
+
+
+
+945
+00:31:36,730 --> 00:31:44,700
+funktion aktiv tschuldigung sollte
+
+946
+00:31:44,700 --> 00:31:44,710
+
+
+
+947
+00:31:44,710 --> 00:31:46,460
+eigentlich nicht schreiben sondern
+
+948
+00:31:46,460 --> 00:31:46,470
+
+
+
+949
+00:31:46,470 --> 00:31:48,450
+natürlich allen funktionen bei der
+
+950
+00:31:48,450 --> 00:31:48,460
+
+
+
+951
+00:31:48,460 --> 00:31:52,409
+quadrat funktion nicht die quadrat
+
+952
+00:31:52,409 --> 00:31:52,419
+
+
+
+953
+00:31:52,419 --> 00:31:54,029
+funktion von vorgenommen die von allen
+
+954
+00:31:54,029 --> 00:31:54,039
+
+
+
+955
+00:31:54,039 --> 00:31:55,889
+nach lg haben jetzt den bildbereich
+
+956
+00:31:55,889 --> 00:31:55,899
+
+
+
+957
+00:31:55,899 --> 00:31:58,110
+eingeschränkt also auf nun endlich also
+
+958
+00:31:58,110 --> 00:31:58,120
+
+
+
+959
+00:31:58,120 --> 00:31:59,340
+nur die welt die die wirkliche
+
+960
+00:31:59,340 --> 00:31:59,350
+
+
+
+961
+00:31:59,350 --> 00:32:01,230
+angenommen werden und es ist die frage
+
+962
+00:32:01,230 --> 00:32:01,240
+
+
+
+963
+00:32:01,240 --> 00:32:06,330
+ist es aktive funktion keine aktive
+
+964
+00:32:06,330 --> 00:32:06,340
+
+
+
+965
+00:32:06,340 --> 00:32:10,340
+funktion aktiv wiederum heißt ja
+
+966
+00:32:10,340 --> 00:32:10,350
+
+
+
+967
+00:32:10,350 --> 00:32:13,080
+verschiedene sachen wenn auf
+
+968
+00:32:13,080 --> 00:32:13,090
+
+
+
+969
+00:32:13,090 --> 00:32:17,659
+verschiedene werte abgebildet aber in zb
+
+970
+00:32:17,659 --> 00:32:17,669
+
+
+
+971
+00:32:17,669 --> 00:32:22,080
+was würde ihn aufs gleiche abgebildet
+
+972
+00:32:23,070 --> NaN:NaN:NaN,NaN
+
+
+
+973
+00:32:23,080 --> 00:32:25,950
+genau - 2 und 2 zum beispiel also die sg
+
+974
+00:32:25,950 --> 00:32:25,960
+
+
+
+975
+00:32:25,960 --> 00:32:28,529
+von minus 2 bis 4
+
+976
+00:32:28,529 --> 00:32:28,539
+
+
+
+977
+00:32:28,539 --> 00:32:32,419
+und genauso gilt aber die von 24
+
+978
+00:32:32,419 --> 00:32:32,429
+
+
+
+979
+00:32:32,429 --> 00:32:37,049
+folglich ist es keine induktive funktion
+
+980
+00:32:49,159 --> NaN:NaN:NaN,NaN
+
+
+
+981
+00:32:49,169 --> 00:32:51,600
+was wäre jetzt möglichkeit und das ganze
+
+982
+00:32:51,600 --> 00:32:51,610
+
+
+
+983
+00:32:51,610 --> 00:32:53,100
+zu einer interaktiven funktionen machen
+
+984
+00:32:53,100 --> 00:32:53,110
+
+
+
+985
+00:32:53,110 --> 00:32:57,870
+zu machen können natürlich auch sagen
+
+986
+00:32:57,870 --> 00:32:57,880
+
+
+
+987
+00:32:57,880 --> 00:33:01,190
+gut wie selbst weniger weilte ein
+
+988
+00:33:01,190 --> 00:33:01,200
+
+
+
+989
+00:33:01,200 --> 00:33:03,620
+und das kann in folgender weise machen
+
+990
+00:33:03,620 --> 00:33:03,630
+
+
+
+991
+00:33:03,630 --> 00:33:05,850
+kann ich sagen entweder gut ist jetzt
+
+992
+00:33:05,850 --> 00:33:05,860
+
+
+
+993
+00:33:05,860 --> 00:33:09,210
+nur positive oder nur negative werte
+
+994
+00:33:09,210 --> 00:33:09,220
+
+
+
+995
+00:33:09,220 --> 00:33:10,649
+jeweils inklusive der 0 1
+
+996
+00:33:10,649 --> 00:33:10,659
+
+
+
+997
+00:33:10,659 --> 00:33:12,299
+nehmen wir mal von mir aus nur die
+
+998
+00:33:12,299 --> 00:33:12,309
+
+
+
+999
+00:33:12,309 --> 00:33:15,929
+positiven werte kann folgendes sagen
+
+1000
+00:33:16,580 --> NaN:NaN:NaN,NaN
+
+
+
+1001
+00:33:16,590 --> 00:33:19,409
+nimmt wiederum die werte von 0 0 endlich
+
+1002
+00:33:19,409 --> 00:33:19,419
+
+
+
+1003
+00:33:19,419 --> 00:33:23,669
+und g wiederum nach nun endlich bleibt
+
+1004
+00:33:23,669 --> 00:33:23,679
+
+
+
+1005
+00:33:23,679 --> 00:33:25,529
+sozusagen bei der gleichen ab bildungs
+
+1006
+00:33:25,529 --> 00:33:25,539
+
+
+
+1007
+00:33:25,539 --> 00:33:27,899
+vorschrift als ex wird abgebildet fx
+
+1008
+00:33:27,899 --> 00:33:27,909
+
+
+
+1009
+00:33:27,909 --> 00:33:30,299
+quadrat oder ist aber folgendes zu sagen
+
+1010
+00:33:30,299 --> 00:33:30,309
+
+
+
+1011
+00:33:30,309 --> 00:33:33,659
+dem fall von vorher gerade
+
+1012
+00:33:33,659 --> 00:33:33,669
+
+
+
+1013
+00:33:33,669 --> 00:33:35,220
+ausgeschlossen also jetzt kann man nur
+
+1014
+00:33:35,220 --> 00:33:35,230
+
+
+
+1015
+00:33:35,230 --> 00:33:37,860
+positive nur positive werte einsetzen
+
+1016
+00:33:37,860 --> 00:33:37,870
+
+
+
+1017
+00:33:37,870 --> 00:33:42,240
+und das ganze ist jetzt eine induktive
+
+1018
+00:33:42,240 --> 00:33:42,250
+
+
+
+1019
+00:33:42,250 --> 00:33:49,289
+funktion also nicht nur inaktiv sondern
+
+1020
+00:33:49,289 --> 00:33:49,299
+
+
+
+1021
+00:33:49,299 --> 00:33:52,470
+auch subjektiv wie man es schon vorher
+
+1022
+00:33:52,470 --> 00:33:52,480
+
+
+
+1023
+00:33:52,480 --> 00:33:57,480
+kaputt also in klammer das heißt dann
+
+1024
+00:33:57,480 --> 00:33:57,490
+
+
+
+1025
+00:33:57,490 --> 00:34:02,159
+gleich grad lädt die ev definiert haben
+
+1026
+00:34:07,750 --> NaN:NaN:NaN,NaN
+
+
+
+1027
+00:34:07,760 --> 00:34:15,440
+gut diese diese eigenschaft objektivität
+
+1028
+00:34:15,440 --> 00:34:15,450
+
+
+
+1029
+00:34:15,450 --> 00:34:20,990
+ist sehr wichtig insbesondere ermöglicht
+
+1030
+00:34:20,990 --> 00:34:21,000
+
+
+
+1031
+00:34:21,000 --> 00:34:22,879
+uns dass eine umkehr funktions
+
+1032
+00:34:22,879 --> 00:34:22,889
+
+
+
+1033
+00:34:22,889 --> 00:34:24,500
+definieren und das ist nächste was man
+
+1034
+00:34:24,500 --> 00:34:24,510
+
+
+
+1035
+00:34:24,510 --> 00:34:25,629
+machen wollen
+
+1036
+00:34:25,629 --> 00:34:25,639
+
+
+
+1037
+00:34:25,639 --> 00:34:29,720
+also das wäre die definition von einer
+
+1038
+00:34:29,720 --> 00:34:29,730
+
+
+
+1039
+00:34:29,730 --> 00:34:39,879
+umkehr funktion wie bereits gesagt also
+
+1040
+00:34:39,879 --> 00:34:39,889
+
+
+
+1041
+00:34:39,889 --> 00:34:43,960
+wir haben wieder die voraussetzung von
+
+1042
+00:34:43,960 --> 00:34:43,970
+
+
+
+1043
+00:34:43,970 --> 00:34:45,550
+xy
+
+1044
+00:34:45,550 --> 00:34:45,560
+
+
+
+1045
+00:34:45,560 --> 00:34:50,840
+und in gewisser weise sind gleich nur
+
+1046
+00:34:50,840 --> 00:34:50,850
+
+
+
+1047
+00:34:50,850 --> 00:34:52,310
+definition sondern ist eigentlich der
+
+1048
+00:34:52,310 --> 00:34:52,320
+
+
+
+1049
+00:34:52,320 --> 00:34:56,540
+satz verloren
+
+1050
+00:34:59,260 --> NaN:NaN:NaN,NaN
+
+
+
+1051
+00:34:59,270 --> 00:35:05,660
+also dieser funktion und jetzt
+
+1052
+00:35:05,660 --> 00:35:05,670
+
+
+
+1053
+00:35:05,670 --> 00:35:07,070
+vielleicht dieses beispiel gerade
+
+1054
+00:35:07,070 --> 00:35:07,080
+
+
+
+1055
+00:35:07,080 --> 00:35:09,920
+nochmal anschauen können wir sagen da
+
+1056
+00:35:09,920 --> 00:35:09,930
+
+
+
+1057
+00:35:09,930 --> 00:35:12,560
+zweier wird auf dem fahrrad gebildet und
+
+1058
+00:35:12,560 --> 00:35:12,570
+
+
+
+1059
+00:35:12,570 --> 00:35:14,000
+aber nur einzige element ist auf ein
+
+1060
+00:35:14,000 --> 00:35:14,010
+
+
+
+1061
+00:35:14,010 --> 00:35:16,370
+pirat pille dienste zweier das heißt die
+
+1062
+00:35:16,370 --> 00:35:16,380
+
+
+
+1063
+00:35:16,380 --> 00:35:18,560
+kann sozusagen wenn immer element im
+
+1064
+00:35:18,560 --> 00:35:18,570
+
+
+
+1065
+00:35:18,570 --> 00:35:20,570
+bildbereich sucht kann immer das
+
+1066
+00:35:20,570 --> 00:35:20,580
+
+
+
+1067
+00:35:20,580 --> 00:35:22,310
+argument suchen das genau dorthin
+
+1068
+00:35:22,310 --> 00:35:22,320
+
+
+
+1069
+00:35:22,320 --> 00:35:23,300
+abgebildet wird
+
+1070
+00:35:23,300 --> 00:35:23,310
+
+
+
+1071
+00:35:23,310 --> 00:35:26,300
+und das ist in gewisser weise das was
+
+1072
+00:35:26,300 --> 00:35:26,310
+
+
+
+1073
+00:35:26,310 --> 00:35:28,160
+man mit einer umkehr funktion buch tut
+
+1074
+00:35:28,160 --> 00:35:28,170
+
+
+
+1075
+00:35:28,170 --> 00:35:29,780
+also die fragen so zu sagen weil ich das
+
+1076
+00:35:29,780 --> 00:35:29,790
+
+
+
+1077
+00:35:29,790 --> 00:35:32,330
+element die sich gerade auf die vier zum
+
+1078
+00:35:32,330 --> 00:35:32,340
+
+
+
+1079
+00:35:32,340 --> 00:35:40,400
+beispiel abgebildet worden und
+
+1080
+00:35:40,400 --> 00:35:40,410
+
+
+
+1081
+00:35:40,410 --> 00:35:42,740
+die aussage der satz ist sms ist genau
+
+1082
+00:35:42,740 --> 00:35:42,750
+
+
+
+1083
+00:35:42,750 --> 00:35:44,650
+dann biegt die fans eine unterfunktion
+
+1084
+00:35:44,650 --> 00:35:44,660
+
+
+
+1085
+00:35:44,660 --> 00:36:00,619
+existiert also ist genau dann aktiv
+
+1086
+00:36:04,779 --> NaN:NaN:NaN,NaN
+
+
+
+1087
+00:36:04,789 --> 00:36:12,799
+falls es eine funktion und die wir
+
+1088
+00:36:12,799 --> 00:36:12,809
+
+
+
+1089
+00:36:12,809 --> 00:36:15,020
+zeichnen wir jetzt mit f hoch - 1 oder
+
+1090
+00:36:15,020 --> 00:36:15,030
+
+
+
+1091
+00:36:15,030 --> 00:36:21,680
+unterfunktion von y nachwuchs gibt
+
+1092
+00:36:23,770 --> NaN:NaN:NaN,NaN
+
+
+
+1093
+00:36:23,780 --> 00:36:29,750
+dieser folgende eigenschaften haben und
+
+1094
+00:36:29,750 --> 00:36:29,760
+
+
+
+1095
+00:36:29,760 --> 00:36:32,599
+zwar möchte ich auf folgendes
+
+1096
+00:36:36,630 --> NaN:NaN:NaN,NaN
+
+
+
+1097
+00:36:36,640 --> 00:36:41,349
+das wenn die das buch - 1 nach auf aus
+
+1098
+00:36:41,349 --> 00:36:41,359
+
+
+
+1099
+00:36:41,359 --> 00:36:51,310
+für das heißt es erste element im x1
+
+1100
+00:36:51,310 --> 00:36:51,320
+
+
+
+1101
+00:36:51,320 --> 00:36:54,520
+kommen auf y und wenn dein ex news
+
+1102
+00:36:54,520 --> 00:36:54,530
+
+
+
+1103
+00:36:54,530 --> 00:36:55,150
+einsatz
+
+1104
+00:36:55,150 --> 00:36:55,160
+
+
+
+1105
+00:36:55,160 --> 00:36:57,790
+es kommen auch wieder ickx und zwar so
+
+1106
+00:36:57,790 --> 00:36:57,800
+
+
+
+1107
+00:36:57,800 --> 00:37:01,120
+lässt die identität der weg sein sagte
+
+1108
+00:37:01,120 --> 00:37:01,130
+
+
+
+1109
+00:37:01,130 --> 00:37:05,440
+dazu was das ist und die zweite
+
+1110
+00:37:05,440 --> 00:37:05,450
+
+
+
+1111
+00:37:05,450 --> 00:37:13,150
+eigenschaft ist das f nach -1 ist die
+
+1112
+00:37:13,150 --> 00:37:13,160
+
+
+
+1113
+00:37:13,160 --> 00:37:21,190
+identität auf y und leicht krater so was
+
+1114
+00:37:21,190 --> 00:37:21,200
+
+
+
+1115
+00:37:21,200 --> 00:37:24,609
+ist eigentlich die identität also die
+
+1116
+00:37:25,020 --> NaN:NaN:NaN,NaN
+
+
+
+1117
+00:37:25,030 --> 00:37:31,839
+die abbildung von xfx wobei jedes
+
+1118
+00:37:31,839 --> 00:37:31,849
+
+
+
+1119
+00:37:31,849 --> 00:37:34,720
+argument auf sich selber abgebildet wird
+
+1120
+00:37:34,720 --> 00:37:34,730
+
+
+
+1121
+00:37:34,730 --> 00:37:38,619
+das bezeichnet man als
+
+1122
+00:37:48,690 --> NaN:NaN:NaN,NaN
+
+
+
+1123
+00:37:48,700 --> 00:38:01,660
+als die identität auf ihks in dem fall
+
+1124
+00:38:03,300 --> NaN:NaN:NaN,NaN
+
+
+
+1125
+00:38:03,310 --> 00:38:06,359
+gerne noch mal zurück zu unserem satz
+
+1126
+00:38:06,359 --> 00:38:06,369
+
+
+
+1127
+00:38:06,369 --> 00:38:10,210
+gesagt eine funktion ist die aktiv als
+
+1128
+00:38:10,210 --> 00:38:10,220
+
+
+
+1129
+00:38:10,220 --> 00:38:12,099
+eben diese umkehr funktion oder halt
+
+1130
+00:38:12,099 --> 00:38:12,109
+
+
+
+1131
+00:38:12,109 --> 00:38:14,680
+dieses fos 1 bilden kann so dass wenn
+
+1132
+00:38:14,680 --> 00:38:14,690
+
+
+
+1133
+00:38:14,690 --> 00:38:16,870
+die zellstoff und dann einfach -1
+
+1134
+00:38:16,870 --> 00:38:16,880
+
+
+
+1135
+00:38:16,880 --> 00:38:21,760
+anwender dass sie dann die identität
+
+1136
+00:38:21,760 --> 00:38:21,770
+
+
+
+1137
+00:38:21,770 --> 00:38:23,800
+aufs haupt also wenn ich da element
+
+1138
+00:38:23,800 --> 00:38:23,810
+
+
+
+1139
+00:38:23,810 --> 00:38:25,480
+einsatz kommen wieder auf selber element
+
+1140
+00:38:25,480 --> 00:38:25,490
+
+
+
+1141
+00:38:25,490 --> 00:38:28,200
+zurück ins gleiche gilt wenn das ganze
+
+1142
+00:38:28,200 --> 00:38:28,210
+
+
+
+1143
+00:38:28,210 --> 00:38:31,180
+umgekehrt ausführen und die evangelische
+
+1144
+00:38:31,180 --> 00:38:31,190
+
+
+
+1145
+00:38:31,190 --> 00:38:36,150
+öfters verwendet also diese definition
+
+1146
+00:38:36,150 --> 00:38:36,160
+
+
+
+1147
+00:38:36,160 --> 00:38:41,740
+man nennt dann ist dieses f - 1 die
+
+1148
+00:38:41,740 --> 00:38:41,750
+
+
+
+1149
+00:38:41,750 --> 00:38:45,040
+umkehr funktion von f
+
+1150
+00:38:57,710 --> NaN:NaN:NaN,NaN
+
+
+
+1151
+00:38:57,720 --> 00:39:00,599
+also wenn man das so sagen ja wenn man
+
+1152
+00:39:00,599 --> 00:39:00,609
+
+
+
+1153
+00:39:00,609 --> 00:39:03,150
+es wieder so zeichnen wollte in der
+
+1154
+00:39:03,150 --> 00:39:03,160
+
+
+
+1155
+00:39:03,160 --> 00:39:09,480
+menge ist bunt daher im psycho gibt da
+
+1156
+00:39:09,480 --> 00:39:09,490
+
+
+
+1157
+00:39:09,490 --> 00:39:11,370
+zwei elemente und klar zwei elemente
+
+1158
+00:39:11,370 --> 00:39:11,380
+
+
+
+1159
+00:39:11,380 --> 00:39:16,410
+sagen wir es mal dann wird es sozusagen
+
+1160
+00:39:16,410 --> 00:39:16,420
+
+
+
+1161
+00:39:16,420 --> 00:39:19,470
+die abbildung und das was er als auch an
+
+1162
+00:39:19,470 --> 00:39:19,480
+
+
+
+1163
+00:39:19,480 --> 00:39:26,510
+zeichnet werden die ausbildung hoch - 1
+
+1164
+00:39:26,510 --> 00:39:26,520
+
+
+
+1165
+00:39:26,520 --> 00:39:29,210
+also man sieht ein gewisser weise
+
+1166
+00:39:29,210 --> 00:39:29,220
+
+
+
+1167
+00:39:29,220 --> 00:39:32,310
+wahrscheinlich diese eigenschaft von von
+
+1168
+00:39:32,310 --> 00:39:32,320
+
+
+
+1169
+00:39:32,320 --> 00:39:34,530
+dieser aktivität im englischen nennt man
+
+1170
+00:39:34,530 --> 00:39:34,540
+
+
+
+1171
+00:39:34,540 --> 00:39:36,839
+ein sogenanntes one to one mapping also
+
+1172
+00:39:36,839 --> 00:39:36,849
+
+
+
+1173
+00:39:36,849 --> 00:39:39,390
+es wird sozusagen immer ein elementar
+
+1174
+00:39:39,390 --> 00:39:39,400
+
+
+
+1175
+00:39:39,400 --> 00:39:41,630
+genau auf ein element da drüben
+
+1176
+00:39:41,630 --> 00:39:41,640
+
+
+
+1177
+00:39:41,640 --> 00:39:43,980
+abgebildet und wenn ihr ebenso objektive
+
+1178
+00:39:43,980 --> 00:39:43,990
+
+
+
+1179
+00:39:43,990 --> 00:39:47,910
+funktion habe dann kann eben auch die
+
+1180
+00:39:47,910 --> 00:39:47,920
+
+
+
+1181
+00:39:47,920 --> 00:39:51,060
+umkehr blut bilden
+
+1182
+00:39:52,070 --> NaN:NaN:NaN,NaN
+
+
+
+1183
+00:39:52,080 --> 00:39:55,200
+gut das ist wirklich äquivalent ist also
+
+1184
+00:39:55,200 --> 00:39:55,210
+
+
+
+1185
+00:39:55,210 --> 00:39:59,910
+das ist die existenz einer unterfunktion
+
+1186
+00:40:01,849 --> NaN:NaN:NaN,NaN
+
+
+
+1187
+00:40:01,859 --> 00:40:05,990
+äquivalent subjektivität ist den beweis
+
+1188
+00:40:05,990 --> 00:40:06,000
+
+
+
+1189
+00:40:06,000 --> 00:40:09,920
+dafür auf pro seminar verschieben
+
+1190
+00:40:09,920 --> 00:40:09,930
+
+
+
+1191
+00:40:09,930 --> 00:40:11,940
+ich darf aber jetzt nur ganz schnell
+
+1192
+00:40:11,940 --> 00:40:11,950
+
+
+
+1193
+00:40:11,950 --> 00:40:15,120
+beispiel dazu bringen und zwar durch
+
+1194
+00:40:15,120 --> 00:40:15,130
+
+
+
+1195
+00:40:15,130 --> 00:40:16,650
+diese umkehr funktion kriegt man klein
+
+1196
+00:40:16,650 --> 00:40:16,660
+
+
+
+1197
+00:40:16,660 --> 00:40:20,700
+auf natürliche weise eigentlich ja
+
+1198
+00:40:20,700 --> 00:40:20,710
+
+
+
+1199
+00:40:20,710 --> 00:40:24,750
+gewisse menge an funktionen erhält im
+
+1200
+00:40:24,750 --> 00:40:24,760
+
+
+
+1201
+00:40:24,760 --> 00:40:28,500
+jahr erhält man dadurch und zwar in dem
+
+1202
+00:40:28,500 --> 00:40:28,510
+
+
+
+1203
+00:40:28,510 --> 00:40:30,599
+fall weil ich sozusagen jetzt die die
+
+1204
+00:40:30,599 --> 00:40:30,609
+
+
+
+1205
+00:40:30,609 --> 00:40:33,140
+funktionen die ist der gar nur kurz
+
+1206
+00:40:33,140 --> 00:40:33,150
+
+
+
+1207
+00:40:33,150 --> 00:40:39,030
+einführen wollte und zwar schon gesagt
+
+1208
+00:40:39,030 --> 00:40:39,040
+
+
+
+1209
+00:40:39,040 --> 00:40:41,970
+eben dass die funktion
+
+1210
+00:40:46,549 --> NaN:NaN:NaN,NaN
+
+
+
+1211
+00:40:46,559 --> 00:40:49,529
+timo volkmann also dieses nun endlich
+
+1212
+00:40:49,529 --> 00:40:49,539
+
+
+
+1213
+00:40:49,539 --> 00:40:50,430
+wird abgebildet
+
+1214
+00:40:50,430 --> 00:40:50,440
+
+
+
+1215
+00:40:50,440 --> 00:40:52,799
+also die quadrat funktion auf nun
+
+1216
+00:40:52,799 --> 00:40:52,809
+
+
+
+1217
+00:40:52,809 --> 00:40:58,130
+endlich wo xfx vertrat abgebildet wird
+
+1218
+00:40:58,130 --> 00:40:58,140
+
+
+
+1219
+00:40:58,140 --> 00:41:03,930
+diese objektiv sie kommt kurz auf die
+
+1220
+00:41:03,930 --> 00:41:03,940
+
+
+
+1221
+00:41:03,940 --> 00:41:07,079
+aktiv mit bj ab das heißt ich kann
+
+1222
+00:41:07,079 --> 00:41:07,089
+
+
+
+1223
+00:41:07,089 --> 00:41:10,430
+insbesondere die umkehr funktion bilden
+
+1224
+00:41:10,430 --> 00:41:10,440
+
+
+
+1225
+00:41:10,440 --> 00:41:16,680
+also die und für ihre umkehr funktion
+
+1226
+00:41:18,709 --> NaN:NaN:NaN,NaN
+
+
+
+1227
+00:41:18,719 --> 00:41:21,989
+ging das zeichnet uns auf jeden fall der
+
+1228
+00:41:21,989 --> 00:41:21,999
+
+
+
+1229
+00:41:21,999 --> 00:41:23,579
+schule bekannt schreibt man immer
+
+1230
+00:41:23,579 --> 00:41:23,589
+
+
+
+1231
+00:41:23,589 --> 00:41:25,709
+sozusagen zur wurzel
+
+1232
+00:41:25,709 --> 00:41:25,719
+
+
+
+1233
+00:41:25,719 --> 00:41:30,709
+das ist dann wiederum von 0 unendlich
+
+1234
+00:41:30,709 --> 00:41:30,719
+
+
+
+1235
+00:41:30,719 --> 00:41:36,989
+geht das ganze nach unendlich wobei eben
+
+1236
+00:41:36,989 --> 00:41:36,999
+
+
+
+1237
+00:41:36,999 --> 00:41:40,529
+da es wird abgebildet auf die wurzel aus
+
+1238
+00:41:40,529 --> 00:41:40,539
+
+
+
+1239
+00:41:40,539 --> 00:41:42,839
+aix und dies jetzt einfach ein führt als
+
+1240
+00:41:42,839 --> 00:41:42,849
+
+
+
+1241
+00:41:42,849 --> 00:41:48,150
+die umkehr funktion als junker
+
+1242
+00:41:48,150 --> 00:41:48,160
+
+
+
+1243
+00:41:48,160 --> 00:41:50,430
+funktionär quadrat funktion also das
+
+1244
+00:41:50,430 --> 00:41:50,440
+
+
+
+1245
+00:41:50,440 --> 00:41:58,140
+ganze heißt wurzel funktion
+
+1246
+00:42:01,339 --> NaN:NaN:NaN,NaN
+
+
+
+1247
+00:42:01,349 --> 00:42:04,169
+ja ich denke die darf der geraden
+
+1248
+00:42:04,169 --> 00:42:04,179
+
+
+
+1249
+00:42:04,179 --> 00:42:05,669
+schnell die zeichen immer zu machen
+
+1250
+00:42:05,669 --> 00:42:05,679
+
+
+
+1251
+00:42:05,679 --> 00:42:07,979
+wie schaut die zeit nur wurzel aus das
+
+1252
+00:42:07,979 --> 00:42:07,989
+
+
+
+1253
+00:42:07,989 --> 00:42:10,259
+ist welchen groben ungefähr bekannt dass
+
+1254
+00:42:10,259 --> 00:42:10,269
+
+
+
+1255
+00:42:10,269 --> 00:42:13,799
+er das ganze hat so ungefähr aus ja was
+
+1256
+00:42:13,799 --> 00:42:13,809
+
+
+
+1257
+00:42:13,809 --> 00:42:17,059
+nehme jetzt dafür punkte an
+
+1258
+00:42:17,059 --> 00:42:17,069
+
+
+
+1259
+00:42:17,069 --> 00:42:19,649
+1 mit auf eins abgebildet das noch
+
+1260
+00:42:19,649 --> 00:42:19,659
+
+
+
+1261
+00:42:19,659 --> 00:42:24,179
+relativ klar ja zwei sollte auf 4
+
+1262
+00:42:24,179 --> 00:42:24,189
+
+
+
+1263
+00:42:24,189 --> 00:42:26,459
+abgebildet werden warum warum 24
+
+1264
+00:42:26,459 --> 00:42:26,469
+
+
+
+1265
+00:42:26,469 --> 00:42:28,679
+bei der quadrat funktion wird gerade
+
+1266
+00:42:28,679 --> 00:42:28,689
+
+
+
+1267
+00:42:28,689 --> 00:42:31,049
+zwei auf vier abgebildete funktion muss
+
+1268
+00:42:31,049 --> 00:42:31,059
+
+
+
+1269
+00:42:31,059 --> 00:42:32,819
+ich noch nie vier auf die zwei abbilden
+
+1270
+00:42:32,819 --> 00:42:32,829
+
+
+
+1271
+00:42:32,829 --> 00:42:36,079
+oder anders gesagt die wurzel aus 42
+
+1272
+00:42:36,079 --> 00:42:36,089
+
+
+
+1273
+00:42:36,089 --> 00:42:41,549
+könnten natürlich noch weiter fortsetzen
+
+1274
+00:42:45,859 --> NaN:NaN:NaN,NaN
+
+
+
+1275
+00:42:45,869 --> 00:42:48,869
+gut
+
+1276
+00:42:49,599 --> NaN:NaN:NaN,NaN
+
+
+
+1277
+00:42:49,609 --> 00:42:50,950
+hier wird sagen damit gerade einen guten
+
+1278
+00:42:50,950 --> 00:42:50,960
+
+
+
+1279
+00:42:50,960 --> 00:42:54,970
+zeitpunkt angelangt sind
+
+1280
+00:42:55,739 --> NaN:NaN:NaN,NaN
+
+
+
+1281
+00:42:55,749 --> 00:42:57,970
+fragen mal gibt es jetzt so weiter
+
+1282
+00:42:57,970 --> 00:42:57,980
+
+
+
+1283
+00:42:57,980 --> 00:43:03,009
+fragen dazu ansonsten macht mal fünf
+
+1284
+00:43:03,009 --> 00:43:03,019
+
+
+
+1285
+00:43:03,019 --> 00:43:06,309
+stunden pause und dann wärmer mitsummen
+
+1286
+00:43:06,309 --> 00:43:06,319
+
+
+
+1287
+00:43:06,319 --> 00:43:08,829
+und produkten weitermachen ich glaube es
+
+1288
+00:43:08,829 --> 00:43:08,839
+
+
+
+1289
+00:43:08,839 --> 00:43:12,729
+hat den punkt 13 scriptum und zwar geht
+
+1290
+00:43:12,729 --> 00:43:12,739
+
+
+
+1291
+00:43:12,739 --> 00:43:20,529
+es da um summen und produkte
+
+1292
+00:43:22,739 --> NaN:NaN:NaN,NaN
+
+
+
+1293
+00:43:22,749 --> 00:43:25,210
+was zunächst vielleicht der definition
+
+1294
+00:43:25,210 --> 00:43:25,220
+
+
+
+1295
+00:43:25,220 --> 00:43:28,809
+oder schreibweise sein bild führt es
+
+1296
+00:43:28,809 --> 00:43:28,819
+
+
+
+1297
+00:43:28,819 --> 00:43:32,380
+dann wenn man also doppelt berechnet ein
+
+1298
+00:43:32,380 --> 00:43:32,390
+
+
+
+1299
+00:43:32,390 --> 00:43:33,039
+beispiel
+
+1300
+00:43:33,039 --> 00:43:33,049
+
+
+
+1301
+00:43:33,049 --> 00:43:36,609
+und dann wird uns das prinzip der
+
+1302
+00:43:36,609 --> 00:43:36,619
+
+
+
+1303
+00:43:36,619 --> 00:43:38,099
+vollständigen induktion fühlen aber
+
+1304
+00:43:38,099 --> 00:43:38,109
+
+
+
+1305
+00:43:38,109 --> 00:43:40,660
+zuerst einmal zur definition von summen
+
+1306
+00:43:40,660 --> 00:43:40,670
+
+
+
+1307
+00:43:40,670 --> 00:43:43,299
+und produkten
+
+1308
+00:43:44,249 --> NaN:NaN:NaN,NaN
+
+
+
+1309
+00:43:44,259 --> 00:43:47,170
+na ja was haben wir mal wir starten man
+
+1310
+00:43:47,170 --> 00:43:47,180
+
+
+
+1311
+00:43:47,180 --> 00:43:49,569
+die zwei natürlichen zahlen oder
+
+1312
+00:43:49,569 --> 00:43:49,579
+
+
+
+1313
+00:43:49,579 --> 00:43:51,569
+eigentlich mit zwei ganzen zahlen also
+
+1314
+00:43:51,569 --> 00:43:51,579
+
+
+
+1315
+00:43:51,579 --> 00:43:53,640
+anderson aus z
+
+1316
+00:43:53,640 --> 00:43:53,650
+
+
+
+1317
+00:43:53,650 --> 00:43:58,450
+wobei ein grosser gleichem sein soll und
+
+1318
+00:43:58,450 --> 00:43:58,460
+
+
+
+1319
+00:43:58,460 --> 00:43:59,979
+dazu haben wir eine menge an realen
+
+1320
+00:43:59,979 --> 00:43:59,989
+
+
+
+1321
+00:43:59,989 --> 00:44:00,870
+zahlen
+
+1322
+00:44:00,870 --> 00:44:00,880
+
+
+
+1323
+00:44:00,880 --> 00:44:06,489
+marielle zahlen und zwar bis ende sollen
+
+1324
+00:44:06,489 --> 00:44:06,499
+
+
+
+1325
+00:44:06,499 --> 00:44:15,279
+alles reelle zahlen seien und als führer
+
+1326
+00:44:15,279 --> 00:44:15,289
+
+
+
+1327
+00:44:15,289 --> 00:44:19,329
+folge schreibweise ein schreibt immer
+
+1328
+00:44:19,329 --> 00:44:19,339
+
+
+
+1329
+00:44:19,339 --> 00:44:20,049
+zuerst hin
+
+1330
+00:44:20,049 --> 00:44:20,059
+
+
+
+1331
+00:44:20,059 --> 00:44:22,630
+also mal bezeichnet sozusagen die summe
+
+1332
+00:44:22,630 --> 00:44:22,640
+
+
+
+1333
+00:44:22,640 --> 00:44:23,789
+mit einem großen sieg
+
+1334
+00:44:23,789 --> 00:44:23,799
+
+
+
+1335
+00:44:23,799 --> 00:44:29,609
+und wieso mir dann sozusagen über die ak
+
+1336
+00:44:29,609 --> 00:44:29,619
+
+
+
+1337
+00:44:29,619 --> 00:44:34,210
+schüler schreiben das ganze ja wie ist
+
+1338
+00:44:34,210 --> 00:44:34,220
+
+
+
+1339
+00:44:34,220 --> 00:44:38,370
+das definiert das ist nichts anderes als
+
+1340
+00:44:38,370 --> 00:44:38,380
+
+
+
+1341
+00:44:38,380 --> 00:44:45,579
++ m + 1 plus ist die voraussetzung
+
+1342
+00:44:45,579 --> 00:44:45,589
+
+
+
+1343
+00:44:45,589 --> 00:44:47,140
+jahren muss natürlich größer gleich als
+
+1344
+00:44:47,140 --> 00:44:47,150
+
+
+
+1345
+00:44:47,150 --> 00:44:51,210
+ihm sein sonst kann er links anfangen
+
+1346
+00:44:51,210 --> 00:44:51,220
+
+
+
+1347
+00:44:51,220 --> 00:44:57,370
+das wurde dann eben die summe oft mal
+
+1348
+00:44:57,370 --> 00:44:57,380
+
+
+
+1349
+00:44:57,380 --> 00:44:59,160
+sagt man dann irgendwie vielleicht also
+
+1350
+00:44:59,160 --> 00:44:59,170
+
+
+
+1351
+00:44:59,170 --> 00:45:02,680
+somit der ak
+
+1352
+00:45:04,470 --> NaN:NaN:NaN,NaN
+
+
+
+1353
+00:45:04,480 --> 00:45:08,260
+wobei eben dieses dieses jahr werden in
+
+1354
+00:45:08,260 --> 00:45:08,270
+
+
+
+1355
+00:45:08,270 --> 00:45:14,050
+dem fall will man daneben als formations
+
+1356
+00:45:14,050 --> 00:45:14,060
+
+
+
+1357
+00:45:14,060 --> 00:45:17,050
+index bezeichnen
+
+1358
+00:45:23,579 --> NaN:NaN:NaN,NaN
+
+
+
+1359
+00:45:23,589 --> 00:45:26,069
+und die summe geht von m bis m
+
+1360
+00:45:26,069 --> 00:45:26,079
+
+
+
+1361
+00:45:26,079 --> 00:45:27,809
+überschreibt das im juni zum großen
+
+1362
+00:45:27,809 --> 00:45:27,819
+
+
+
+1363
+00:45:27,819 --> 00:45:31,829
+zimmer analogkamera immer als produkt
+
+1364
+00:45:31,829 --> 00:45:31,839
+
+
+
+1365
+00:45:31,839 --> 00:45:34,680
+von reellen zahlen definieren
+
+1366
+00:45:34,680 --> 00:45:34,690
+
+
+
+1367
+00:45:34,690 --> 00:45:38,509
+das schreibt man mit zum großen peking
+
+1368
+00:45:38,509 --> 00:45:38,519
+
+
+
+1369
+00:45:38,519 --> 00:45:41,549
+also wiederum von ksm bis ende soll
+
+1370
+00:45:41,549 --> 00:45:41,559
+
+
+
+1371
+00:45:41,559 --> 00:45:45,269
+heißen ja ich fange an beim zu
+
+1372
+00:45:45,269 --> 00:45:45,279
+
+
+
+1373
+00:45:45,279 --> 00:45:48,979
+multiplizieren und multipliziert bis m
+
+1374
+00:45:48,979 --> 00:45:48,989
+
+
+
+1375
+00:45:48,989 --> 00:45:55,400
+und ist wiederum definiert ehemals x 11
+
+1376
+00:45:55,400 --> 00:45:55,410
+
+
+
+1377
+00:45:55,410 --> 00:46:01,380
+und das ganze geht ja danke und es geht
+
+1378
+00:46:01,380 --> 00:46:01,390
+
+
+
+1379
+00:46:01,390 --> 00:46:03,989
+bis 1
+
+1380
+00:46:05,569 --> NaN:NaN:NaN,NaN
+
+
+
+1381
+00:46:05,579 --> 00:46:07,559
+also bitte klein melden wenn ihr zu
+
+1382
+00:46:07,559 --> 00:46:07,569
+
+
+
+1383
+00:46:07,569 --> 00:46:17,489
+klein schreibt und dass wir dann
+
+1384
+00:46:17,489 --> 00:46:17,499
+
+
+
+1385
+00:46:17,499 --> 00:46:23,910
+sozusagen einfach irgendwann als produkt
+
+1386
+00:46:23,910 --> 00:46:23,920
+
+
+
+1387
+00:46:23,920 --> 00:46:29,219
+bezeichnen bzw des kba zum beispiel der
+
+1388
+00:46:29,219 --> 00:46:29,229
+
+
+
+1389
+00:46:29,229 --> 00:46:32,219
+multiplikation synnex
+
+1390
+00:46:45,440 --> NaN:NaN:NaN,NaN
+
+
+
+1391
+00:46:45,450 --> 00:46:49,670
+jetzt vielleicht nur gott so zwei
+
+1392
+00:46:49,670 --> 00:46:49,680
+
+
+
+1393
+00:46:49,680 --> 00:46:51,960
+spezialfälle dazu oder spezial
+
+1394
+00:46:51,960 --> 00:46:51,970
+
+
+
+1395
+00:46:51,970 --> 00:47:02,070
+philharmonie zahlen konventionen und
+
+1396
+00:47:02,070 --> 00:47:02,080
+
+
+
+1397
+00:47:02,080 --> 00:47:05,070
+zwar folgendes wenn wir jetzt den fall
+
+1398
+00:47:05,070 --> 00:47:05,080
+
+
+
+1399
+00:47:05,080 --> 00:47:13,380
+haben dass das m größer wenn fall haben
+
+1400
+00:47:13,380 --> 00:47:13,390
+
+
+
+1401
+00:47:13,390 --> 00:47:15,180
+dass das m größer als es endlich also
+
+1402
+00:47:15,180 --> 00:47:15,190
+
+
+
+1403
+00:47:15,190 --> 00:47:17,460
+das untere index oder start index ein
+
+1404
+00:47:17,460 --> 00:47:17,470
+
+
+
+1405
+00:47:17,470 --> 00:47:20,730
+stück größer als der index ruhe auf
+
+1406
+00:47:20,730 --> 00:47:20,740
+
+
+
+1407
+00:47:20,740 --> 00:47:22,920
+dann hat man üblicherweise die
+
+1408
+00:47:22,920 --> 00:47:22,930
+
+
+
+1409
+00:47:22,930 --> 00:47:26,790
+konvention dass man dann groß genug
+
+1410
+00:47:26,790 --> 00:47:26,800
+
+
+
+1411
+00:47:26,800 --> 00:47:32,370
+schreibt dass man dieses diese summe
+
+1412
+00:47:32,370 --> 00:47:32,380
+
+
+
+1413
+00:47:32,380 --> 00:47:34,220
+dann von m bis m
+
+1414
+00:47:34,220 --> 00:47:34,230
+
+
+
+1415
+00:47:34,230 --> 00:47:37,890
+die definiert dann als null also das
+
+1416
+00:47:37,890 --> 00:47:37,900
+
+
+
+1417
+00:47:37,900 --> 00:47:41,310
+weltall leeres produkt habe eigentlich
+
+1418
+00:47:41,310 --> 00:47:41,320
+
+
+
+1419
+00:47:41,320 --> 00:47:43,950
+nichts über das sieht nicht zugehen
+
+1420
+00:47:43,950 --> 00:47:43,960
+
+
+
+1421
+00:47:43,960 --> 00:47:46,710
+leeres produkt eine lehre summe selbst
+
+1422
+00:47:46,710 --> 00:47:46,720
+
+
+
+1423
+00:47:46,720 --> 00:47:48,090
+zu sagen eigentlich nichts über lässt
+
+1424
+00:47:48,090 --> 00:47:48,100
+
+
+
+1425
+00:47:48,100 --> 00:47:50,970
+sich trainieren kann und
+
+1426
+00:47:56,819 --> NaN:NaN:NaN,NaN
+
+
+
+1427
+00:47:56,829 --> 00:48:00,130
+analog beim produkt wie wenn man das
+
+1428
+00:48:00,130 --> 00:48:00,140
+
+
+
+1429
+00:48:00,140 --> 00:48:02,559
+definieren
+
+1430
+00:48:03,029 --> NaN:NaN:NaN,NaN
+
+
+
+1431
+00:48:03,039 --> 00:48:05,709
+das definiert als 1 also das wäre
+
+1432
+00:48:05,709 --> 00:48:05,719
+
+
+
+1433
+00:48:05,719 --> 00:48:14,249
+sozusagen als leere produkte so alt als
+
+1434
+00:48:14,249 --> 00:48:14,259
+
+
+
+1435
+00:48:14,259 --> 00:48:16,269
+neutrales element bezüglich der
+
+1436
+00:48:16,269 --> 00:48:16,279
+
+
+
+1437
+00:48:16,279 --> 00:48:20,199
+rechenoperation wieder geradeaus führt
+
+1438
+00:48:20,909 --> NaN:NaN:NaN,NaN
+
+
+
+1439
+00:48:20,919 --> 00:48:25,870
+als gerade so zu einer eine folgerung
+
+1440
+00:48:25,870 --> 00:48:25,880
+
+
+
+1441
+00:48:25,880 --> 00:48:27,999
+bemerken zusätzliches meist nicht
+
+1442
+00:48:27,999 --> 00:48:28,009
+
+
+
+1443
+00:48:28,009 --> 00:48:32,579
+verschiedene gezeichnet oftmals wird das
+
+1444
+00:48:32,579 --> 00:48:32,589
+
+
+
+1445
+00:48:32,589 --> 00:48:34,509
+auftauchen das jetzt nicht unbedingt bei
+
+1446
+00:48:34,509 --> 00:48:34,519
+
+
+
+1447
+00:48:34,519 --> 00:48:36,789
+m und ändern von sondern sie von mir aus
+
+1448
+00:48:36,789 --> 00:48:36,799
+
+
+
+1449
+00:48:36,799 --> 00:48:44,049
+für eine schöne zahl sz dass sie damals
+
+1450
+00:48:44,049 --> 00:48:44,059
+
+
+
+1451
+00:48:44,059 --> 00:48:46,299
+folgendes habt dass sie da eben dieses
+
+1452
+00:48:46,299 --> 00:48:46,309
+
+
+
+1453
+00:48:46,309 --> 00:48:52,659
+produkt von m + m + 11 cent plus l
+
+1454
+00:48:52,659 --> 00:48:52,669
+
+
+
+1455
+00:48:52,669 --> 00:48:56,519
+betracht aber dafür im index meiner zahl
+
+1456
+00:48:56,519 --> 00:48:56,529
+
+
+
+1457
+00:48:56,529 --> 00:48:59,859
+usa verschoben ist also ein a der index
+
+1458
+00:48:59,859 --> 00:48:59,869
+
+
+
+1459
+00:48:59,869 --> 00:49:03,999
+steht steht der ksl drin wenn man
+
+1460
+00:49:03,999 --> 00:49:04,009
+
+
+
+1461
+00:49:04,009 --> 00:49:05,259
+ausrechnen was passiert denn eigentlich
+
+1462
+00:49:05,259 --> 00:49:05,269
+
+
+
+1463
+00:49:05,269 --> 00:49:10,359
+darf was musst du tun musst ist k muss
+
+1464
+00:49:10,359 --> 00:49:10,369
+
+
+
+1465
+00:49:10,369 --> 00:49:12,909
+die ganze berg der inzwischen im plus l
+
+1466
+00:49:12,909 --> 00:49:12,919
+
+
+
+1467
+00:49:12,919 --> 00:49:14,979
+und m + l einsetzen wie man das
+
+1468
+00:49:14,979 --> 00:49:14,989
+
+
+
+1469
+00:49:14,989 --> 00:49:17,079
+eigentlich da mit andere schöne
+
+1470
+00:49:17,079 --> 00:49:17,089
+
+
+
+1471
+00:49:17,089 --> 00:49:20,289
+definition akp 6 km 1
+
+1472
+00:49:20,289 --> 00:49:20,299
+
+
+
+1473
+00:49:20,299 --> 00:49:23,289
+dann mal ein plus eins und zwar so lange
+
+1474
+00:49:23,289 --> 00:49:23,299
+
+
+
+1475
+00:49:23,299 --> 00:49:24,429
+bis sie bei amg
+
+1476
+00:49:24,429 --> 00:49:24,439
+
+
+
+1477
+00:49:24,439 --> 00:49:28,839
+das mache das gleiche habe wieder ein
+
+1478
+00:49:28,839 --> 00:49:28,849
+
+
+
+1479
+00:49:28,849 --> 00:49:36,909
+plus 11 + m + l + 1 - l und so weiter
+
+1480
+00:49:36,909 --> 00:49:36,919
+
+
+
+1481
+00:49:36,919 --> 00:49:43,599
+diese bei intercell minus l will lernen
+
+1482
+00:49:43,599 --> 00:49:43,609
+
+
+
+1483
+00:49:43,609 --> 00:49:44,529
+wenn man schauen was steht eigentlich
+
+1484
+00:49:44,529 --> 00:49:44,539
+
+
+
+1485
+00:49:44,539 --> 00:49:48,130
+darin diese ganzen indizes drin da steht
+
+1486
+00:49:48,130 --> 00:49:48,140
+
+
+
+1487
+00:49:48,140 --> 00:49:52,120
+eigentlich nichts anderes wie h m + m +
+
+1488
+00:49:52,120 --> 00:49:52,130
+
+
+
+1489
+00:49:52,130 --> 00:49:55,349
+1 untersteht so lange weiter bis sie bei
+
+1490
+00:49:55,349 --> 00:49:55,359
+
+
+
+1491
+00:49:55,359 --> 00:49:58,059
+und bin und das eigentlich und auch
+
+1492
+00:49:58,059 --> 00:49:58,069
+
+
+
+1493
+00:49:58,069 --> 00:49:59,469
+unserer vorigen schreibweise nichts
+
+1494
+00:49:59,469 --> 00:49:59,479
+
+
+
+1495
+00:49:59,479 --> 00:50:02,420
+anderes als die summe von
+
+1496
+00:50:02,420 --> 00:50:02,430
+
+
+
+1497
+00:50:02,430 --> 00:50:08,359
+m bis m der ak das ganze was wir jetzt
+
+1498
+00:50:08,359 --> 00:50:08,369
+
+
+
+1499
+00:50:08,369 --> 00:50:10,099
+gerade nachgerechnet haben nennt man
+
+1500
+00:50:10,099 --> 00:50:10,109
+
+
+
+1501
+00:50:10,109 --> 00:50:14,030
+üblicherweise index verschiebung und
+
+1502
+00:50:14,030 --> 00:50:14,040
+
+
+
+1503
+00:50:14,040 --> 00:50:17,900
+dieser sache die sehr oft vorkommen wird
+
+1504
+00:50:19,180 --> NaN:NaN:NaN,NaN
+
+
+
+1505
+00:50:19,190 --> 00:50:21,470
+nochmal kurz wiederholung was passiert
+
+1506
+00:50:21,470 --> 00:50:21,480
+
+
+
+1507
+00:50:21,480 --> 00:50:24,589
+erich start eigentlich an gewisse zahl
+
+1508
+00:50:24,589 --> 00:50:24,599
+
+
+
+1509
+00:50:24,599 --> 00:50:27,470
+verschoben natürlich alisa ganze zahl
+
+1510
+00:50:27,470 --> 00:50:27,480
+
+
+
+1511
+00:50:27,480 --> 00:50:29,630
+ist es kann dann negativ sein also die
+
+1512
+00:50:29,630 --> 00:50:29,640
+
+
+
+1513
+00:50:29,640 --> 00:50:32,180
+stadt etwas später und später und stand
+
+1514
+00:50:32,180 --> 00:50:32,190
+
+
+
+1515
+00:50:32,190 --> 00:50:34,370
+früher und früher aber die entsprechende
+
+1516
+00:50:34,370 --> 00:50:34,380
+
+
+
+1517
+00:50:34,380 --> 00:50:35,720
+verschiebung macht dann meinem index
+
+1518
+00:50:35,720 --> 00:50:35,730
+
+
+
+1519
+00:50:35,730 --> 00:50:39,829
+führt so gut das ist das gleiche wie
+
+1520
+00:50:40,089 --> NaN:NaN:NaN,NaN
+
+
+
+1521
+00:50:40,099 --> 00:50:44,089
+diesen verschobene summe ja ganz analog
+
+1522
+00:50:44,089 --> 00:50:44,099
+
+
+
+1523
+00:50:44,099 --> 00:50:47,450
+kann ich das natürlich fürs produkt mir
+
+1524
+00:50:47,450 --> 00:50:47,460
+
+
+
+1525
+00:50:47,460 --> 00:50:48,280
+überlegen
+
+1526
+00:50:48,280 --> 00:50:48,290
+
+
+
+1527
+00:50:48,290 --> 00:50:55,099
+also das produkt von k ist gleich bis 11
+
+1528
+00:50:55,099 --> 00:50:55,109
+
+
+
+1529
+00:50:55,109 --> 00:50:59,900
+der ak - l ist nichts anderes wie es
+
+1530
+00:50:59,900 --> 00:50:59,910
+
+
+
+1531
+00:50:59,910 --> 00:51:07,190
+produkt von christa m bis m der ak
+
+1532
+00:51:12,970 --> NaN:NaN:NaN,NaN
+
+
+
+1533
+00:51:12,980 --> 00:51:15,680
+wir können gleich diese definition oder
+
+1534
+00:51:15,680 --> 00:51:15,690
+
+
+
+1535
+00:51:15,690 --> 00:51:17,839
+mit können gleich die schreibweise für
+
+1536
+00:51:17,839 --> 00:51:17,849
+
+
+
+1537
+00:51:17,849 --> 00:51:21,080
+definition verwenden
+
+1538
+00:51:32,800 --> NaN:NaN:NaN,NaN
+
+
+
+1539
+00:51:32,810 --> 00:51:36,920
+und denke sache die vielleicht größte
+
+1540
+00:51:36,920 --> 00:51:36,930
+
+
+
+1541
+00:51:36,930 --> 00:51:39,770
+schule bekannt ist damals
+
+1542
+00:51:39,770 --> 00:51:39,780
+
+
+
+1543
+00:51:39,780 --> 00:51:45,950
+voraussetzungen natürliche zahl und dann
+
+1544
+00:51:45,950 --> 00:51:45,960
+
+
+
+1545
+00:51:45,960 --> 00:51:49,370
+definieren also das soll nicht so mein
+
+1546
+00:51:49,370 --> 00:51:49,380
+
+
+
+1547
+00:51:49,380 --> 00:51:52,550
+eng mit dem rufzeichen sein die für ihre
+
+1548
+00:51:52,550 --> 00:51:52,560
+
+
+
+1549
+00:51:52,560 --> 00:51:55,190
+als das produkt und k ist gleich eins
+
+1550
+00:51:55,190 --> 00:51:55,200
+
+
+
+1551
+00:51:55,200 --> 00:51:57,220
+bis nhk
+
+1552
+00:51:57,220 --> 00:51:57,230
+
+
+
+1553
+00:51:57,230 --> 00:52:02,360
+ich glaube dass aus der schule
+
+1554
+00:52:02,360 --> 00:52:02,370
+
+
+
+1555
+00:52:02,370 --> 00:52:08,990
+bezeichnet welcher weise als in fakultät
+
+1556
+00:52:10,540 --> NaN:NaN:NaN,NaN
+
+
+
+1557
+00:52:10,550 --> 00:52:13,160
+also bei dann sowas wie einst einmal
+
+1558
+00:52:13,160 --> 00:52:13,170
+
+
+
+1559
+00:52:13,170 --> 00:52:21,080
+zweimal dreimal vier bis er sich selbst
+
+1560
+00:52:21,080 --> 00:52:21,090
+
+
+
+1561
+00:52:21,090 --> 00:52:22,820
+für ein element ende jahr üblich weiß
+
+1562
+00:52:22,820 --> 00:52:22,830
+
+
+
+1563
+00:52:22,830 --> 00:52:24,860
+wenn man so ähnlich schreibt ist die
+
+1564
+00:52:24,860 --> 00:52:24,870
+
+
+
+1565
+00:52:24,870 --> 00:52:28,390
+null mit dabei wir können aber durchaus
+
+1566
+00:52:28,390 --> 00:52:28,400
+
+
+
+1567
+00:52:28,400 --> 00:52:31,160
+a40 definieren was wenn jetzt wenn sie
+
+1568
+00:52:31,160 --> 00:52:31,170
+
+
+
+1569
+00:52:31,170 --> 00:52:34,520
+sich jetzt da an unsere konvention daran
+
+1570
+00:52:34,520 --> 00:52:34,530
+
+
+
+1571
+00:52:34,530 --> 00:52:38,570
+denken wie wohl man jetzt die 0 fakultät
+
+1572
+00:52:38,570 --> 00:52:38,580
+
+
+
+1573
+00:52:38,580 --> 00:52:43,450
+definieren genau als 1 definieren
+
+1574
+00:52:43,450 --> 00:52:43,460
+
+
+
+1575
+00:52:43,460 --> 00:52:46,880
+warum es wäre einfach eigentlich wenn
+
+1576
+00:52:46,880 --> 00:52:46,890
+
+
+
+1577
+00:52:46,890 --> 00:52:48,110
+man da einfach einsetzen würden das
+
+1578
+00:52:48,110 --> 00:52:48,120
+
+
+
+1579
+00:52:48,120 --> 00:52:50,150
+produkt von k s 1 bis 0
+
+1580
+00:52:50,150 --> 00:52:50,160
+
+
+
+1581
+00:52:50,160 --> 00:52:52,520
+dies wäre wiederum das leere produktes
+
+1582
+00:52:52,520 --> 00:52:52,530
+
+
+
+1583
+00:52:52,530 --> 00:52:54,110
+wurde haben also das fahrzeug
+
+1584
+00:52:54,110 --> 00:52:54,120
+
+
+
+1585
+00:52:54,120 --> 00:52:58,970
+analog zur definition
+
+1586
+00:53:07,559 --> NaN:NaN:NaN,NaN
+
+
+
+1587
+00:53:07,569 --> 00:53:10,279
+ok dafür zum beispiel fortsetzung
+
+1588
+00:53:10,279 --> 00:53:10,289
+
+
+
+1589
+00:53:10,289 --> 00:53:12,390
+umfangreicheres beispiel es zu gleich
+
+1590
+00:53:12,390 --> 00:53:12,400
+
+
+
+1591
+00:53:12,400 --> 00:53:14,699
+danach das beweis prinzip der
+
+1592
+00:53:14,699 --> 00:53:14,709
+
+
+
+1593
+00:53:14,709 --> 00:53:17,269
+vollständigen induktion motiviert
+
+1594
+00:53:17,269 --> 00:53:17,279
+
+
+
+1595
+00:53:17,279 --> 00:53:25,099
+beispiel berechnung einer doppel summe
+
+1596
+00:53:25,099 --> 00:53:25,109
+
+
+
+1597
+00:53:25,109 --> 00:53:27,900
+also da sehen sie klar dass diese summen
+
+1598
+00:53:27,900 --> 00:53:27,910
+
+
+
+1599
+00:53:27,910 --> 00:53:31,849
+zeichnen absagen mehr mehrfacher form
+
+1600
+00:53:31,849 --> 00:53:31,859
+
+
+
+1601
+00:53:31,859 --> 00:53:34,529
+auftreten kann und zwar wollen wir
+
+1602
+00:53:34,529 --> 00:53:34,539
+
+
+
+1603
+00:53:34,539 --> 00:53:39,779
+folgendes machen und zwar für berechne
+
+1604
+00:53:39,779 --> 00:53:39,789
+
+
+
+1605
+00:53:39,789 --> 00:53:45,209
+für natürliche zahlen wollen wir folgen
+
+1606
+00:53:45,209 --> 00:53:45,219
+
+
+
+1607
+00:53:45,219 --> 00:53:46,410
+den ausdruck berechnen
+
+1608
+00:53:46,410 --> 00:53:46,420
+
+
+
+1609
+00:53:46,420 --> 00:53:50,130
+wer einmal die summe und k ist gleich 1
+
+1610
+00:53:50,130 --> 00:53:50,140
+
+
+
+1611
+00:53:50,140 --> 00:53:54,089
+bis 1 und einmal ist von gott schauen
+
+1612
+00:53:54,089 --> 00:53:54,099
+
+
+
+1613
+00:53:54,099 --> 00:53:55,890
+also die gleichen initialen skript und
+
+1614
+00:53:55,890 --> 00:53:55,900
+
+
+
+1615
+00:53:55,900 --> 00:53:57,930
+verwende nicht vertauscht haben sie
+
+1616
+00:53:57,930 --> 00:53:57,940
+
+
+
+1617
+00:53:57,940 --> 00:54:03,959
+natürlich schon vertauscht gestartet von
+
+1618
+00:54:03,959 --> 00:54:03,969
+
+
+
+1619
+00:54:03,969 --> 00:54:08,579
+11 die schaltet also einmal haben die
+
+1620
+00:54:08,579 --> 00:54:08,589
+
+
+
+1621
+00:54:08,589 --> 00:54:10,469
+summe ist durch 1 bis en und iso mika
+
+1622
+00:54:10,469 --> 00:54:10,479
+
+
+
+1623
+00:54:10,479 --> 00:54:16,979
+ist gleich lbm von ldk ja oftmals
+
+1624
+00:54:16,979 --> 00:54:16,989
+
+
+
+1625
+00:54:16,989 --> 00:54:18,779
+klammert man es so kann man natürlich
+
+1626
+00:54:18,779 --> 00:54:18,789
+
+
+
+1627
+00:54:18,789 --> 00:54:22,079
+auch weglassen als interpretiert zeigt
+
+1628
+00:54:22,079 --> 00:54:22,089
+
+
+
+1629
+00:54:22,089 --> 00:54:23,819
+was die zweite hilfssumme ja es wird
+
+1630
+00:54:23,819 --> 00:54:23,829
+
+
+
+1631
+00:54:23,829 --> 00:54:25,680
+sozusagen die bank immer erst beim
+
+1632
+00:54:25,680 --> 00:54:25,690
+
+
+
+1633
+00:54:25,690 --> 00:54:28,019
+summation index der ersten summe an
+
+1634
+00:54:28,019 --> 00:54:28,029
+
+
+
+1635
+00:54:28,029 --> 00:54:31,709
+und ja darüber will die summe und wir
+
+1636
+00:54:31,709 --> 00:54:31,719
+
+
+
+1637
+00:54:31,719 --> 00:54:34,380
+haben dafür das ganze hilfsmittel zur
+
+1638
+00:54:34,380 --> 00:54:34,390
+
+
+
+1639
+00:54:34,390 --> 00:54:43,189
+verfügung und dafür zu kurz
+
+1640
+00:54:43,189 --> 00:54:43,199
+
+
+
+1641
+00:54:43,199 --> 00:54:47,489
+wir verwenden dazu folgende die gauchos
+
+1642
+00:54:47,489 --> 00:54:47,499
+
+
+
+1643
+00:54:47,499 --> 00:54:49,589
+um aktionsformen lentes nennt man das
+
+1644
+00:54:49,589 --> 00:54:49,599
+
+
+
+1645
+00:54:49,599 --> 00:54:50,670
+thema verwenden wollen
+
+1646
+00:54:50,670 --> 00:54:50,680
+
+
+
+1647
+00:54:50,680 --> 00:54:53,489
+und zwar ist es folgendes wenn die die
+
+1648
+00:54:53,489 --> 00:54:53,499
+
+
+
+1649
+00:54:53,499 --> 00:54:56,910
+zahlen von 1 bis nr dir also wenn diese
+
+1650
+00:54:56,910 --> 00:54:56,920
+
+
+
+1651
+00:54:56,920 --> 00:54:59,219
+als summe hin schreibt die ska ist
+
+1652
+00:54:59,219 --> 00:54:59,229
+
+
+
+1653
+00:54:59,229 --> 00:55:02,150
+vielleicht ein bisschen summe über die k
+
+1654
+00:55:02,150 --> 00:55:02,160
+
+
+
+1655
+00:55:02,160 --> 00:55:08,160
+man kann sich ausrechnen als einmal m +
+
+1656
+00:55:08,160 --> 00:55:08,170
+
+
+
+1657
+00:55:08,170 --> 00:55:13,000
+1 halbe also dass bekannt als
+
+1658
+00:55:13,000 --> 00:55:13,010
+
+
+
+1659
+00:55:13,010 --> 00:55:19,970
+die gaußsche formations rommel
+
+1660
+00:55:26,260 --> NaN:NaN:NaN,NaN
+
+
+
+1661
+00:55:26,270 --> 00:55:30,020
+ich weiß nicht ob wirklich wirklich
+
+1662
+00:55:30,020 --> 00:55:30,030
+
+
+
+1663
+00:55:30,030 --> 00:55:31,880
+nachhaltig aus der erste war die sie
+
+1664
+00:55:31,880 --> 00:55:31,890
+
+
+
+1665
+00:55:31,890 --> 00:55:33,770
+entdeckt hat es gibt eine ganz nette
+
+1666
+00:55:33,770 --> 00:55:33,780
+
+
+
+1667
+00:55:33,780 --> 00:55:37,880
+anekdote dazu wo man sagt gerber der
+
+1668
+00:55:37,880 --> 00:55:37,890
+
+
+
+1669
+00:55:37,890 --> 00:55:40,609
+junge aus in der schule hat ein lehrer
+
+1670
+00:55:40,609 --> 00:55:40,619
+
+
+
+1671
+00:55:40,619 --> 00:55:42,200
+die aufgabe krieg die zahlen von eins
+
+1672
+00:55:42,200 --> 00:55:42,210
+
+
+
+1673
+00:55:42,210 --> 00:55:44,299
+bis 100 samt zu rechnen der lehrer hat
+
+1674
+00:55:44,299 --> 00:55:44,309
+
+
+
+1675
+00:55:44,309 --> 00:55:45,440
+damit gerechnet dass der gas ja
+
+1676
+00:55:45,440 --> 00:55:45,450
+
+
+
+1677
+00:55:45,450 --> 00:55:46,970
+mindestens fünf minuten zehn minuten
+
+1678
+00:55:46,970 --> 00:55:46,980
+
+
+
+1679
+00:55:46,980 --> 00:55:49,760
+damit beschäftigt ist der kreis hat sich
+
+1680
+00:55:49,760 --> 00:55:49,770
+
+
+
+1681
+00:55:49,770 --> 00:55:51,559
+das aber geometrisch diese formel
+
+1682
+00:55:51,559 --> 00:55:51,569
+
+
+
+1683
+00:55:51,569 --> 00:55:53,450
+überlegt hat nach einer minute bereits
+
+1684
+00:55:53,450 --> 00:55:53,460
+
+
+
+1685
+00:55:53,460 --> 00:55:55,130
+das ergebnis kopfunter lehrer surfen
+
+1686
+00:55:55,130 --> 00:55:55,140
+
+
+
+1687
+00:55:55,140 --> 00:55:56,930
+sehr erzürnt worden und meint eigentlich
+
+1688
+00:55:56,930 --> 00:55:56,940
+
+
+
+1689
+00:55:56,940 --> 00:56:01,220
+der wildpflanzen die beweis davon oder
+
+1690
+00:56:01,220 --> 00:56:01,230
+
+
+
+1691
+00:56:01,230 --> 00:56:02,480
+wie man sowas zeigen kann weil man
+
+1692
+00:56:02,480 --> 00:56:02,490
+
+
+
+1693
+00:56:02,490 --> 00:56:05,870
+später uns genau anschauen
+
+1694
+00:56:05,870 --> 00:56:05,880
+
+
+
+1695
+00:56:05,880 --> 00:56:07,400
+wir wollen es als erstes einmal diese
+
+1696
+00:56:07,400 --> 00:56:07,410
+
+
+
+1697
+00:56:07,410 --> 00:56:12,349
+doppel summe berechnen und vielleicht
+
+1698
+00:56:12,349 --> 00:56:12,359
+
+
+
+1699
+00:56:12,359 --> 00:56:16,849
+dafür zugleich herunten weiterschreiben
+
+1700
+00:56:18,339 --> NaN:NaN:NaN,NaN
+
+
+
+1701
+00:56:18,349 --> 00:56:20,870
+schreibweise die fleischteile einführen
+
+1702
+00:56:20,870 --> 00:56:20,880
+
+
+
+1703
+00:56:20,880 --> 00:56:27,020
+darf die ganz praktisch ist oftmals in
+
+1704
+00:56:27,020 --> 00:56:27,030
+
+
+
+1705
+00:56:27,030 --> 00:56:30,200
+folgender weise hin dass eltern
+
+1706
+00:56:30,200 --> 00:56:30,210
+
+
+
+1707
+00:56:30,210 --> 00:56:32,030
+beliebige werte zwischen 1 und ändern
+
+1708
+00:56:32,030 --> 00:56:32,040
+
+
+
+1709
+00:56:32,040 --> 00:56:35,839
+nehmen aber das kvr vl an und geht dann
+
+1710
+00:56:35,839 --> 00:56:35,849
+
+
+
+1711
+00:56:35,849 --> 00:56:36,470
+bis ende
+
+1712
+00:56:36,470 --> 00:56:36,480
+
+
+
+1713
+00:56:36,480 --> 00:56:38,809
+das heißt oftmals einfach so hin ist mir
+
+1714
+00:56:38,809 --> 00:56:38,819
+
+
+
+1715
+00:56:38,819 --> 00:56:43,670
+überall ik dor und 11.1 kleiner gleich
+
+1716
+00:56:43,670 --> 00:56:43,680
+
+
+
+1717
+00:56:43,680 --> 00:56:49,099
+elf kleiner gleich k kleiner gleichen
+
+1718
+00:56:50,079 --> NaN:NaN:NaN,NaN
+
+
+
+1719
+00:56:50,089 --> 00:56:54,440
+von ebendiesem also die sich vielleicht
+
+1720
+00:56:54,440 --> 00:56:54,450
+
+
+
+1721
+00:56:54,450 --> 00:56:56,990
+oftmals schnelle schreibweise die diese
+
+1722
+00:56:56,990 --> 00:56:57,000
+
+
+
+1723
+00:56:57,000 --> 00:57:00,230
+doppel summe wie man es dann wie man es
+
+1724
+00:57:00,230 --> 00:57:00,240
+
+
+
+1725
+00:57:00,240 --> 00:57:03,109
+oft um macht und wenn ich sie analoge
+
+1726
+00:57:03,109 --> 00:57:03,119
+
+
+
+1727
+00:57:03,119 --> 00:57:04,460
+weiß wieder zurück für so vielleicht
+
+1728
+00:57:04,460 --> 00:57:04,470
+
+
+
+1729
+00:57:04,470 --> 00:57:06,079
+namen des kleinen einmal formal genau
+
+1730
+00:57:06,079 --> 00:57:06,089
+
+
+
+1731
+00:57:06,089 --> 00:57:08,450
+besprechen was mir eigentlich machen
+
+1732
+00:57:08,450 --> 00:57:08,460
+
+
+
+1733
+00:57:08,460 --> 00:57:10,400
+dann kann es folgen folgender weise an
+
+1734
+00:57:10,400 --> 00:57:10,410
+
+
+
+1735
+00:57:10,410 --> 00:57:12,620
+machen kann sozusagen den informations
+
+1736
+00:57:12,620 --> 00:57:12,630
+
+
+
+1737
+00:57:12,630 --> 00:57:16,069
+index vertauschen sie kann sagen wir
+
+1738
+00:57:16,069 --> 00:57:16,079
+
+
+
+1739
+00:57:16,079 --> 00:57:18,230
+machen folgendes gesagt dass k so die
+
+1740
+00:57:18,230 --> 00:57:18,240
+
+
+
+1741
+00:57:18,240 --> 00:57:20,150
+äußeres und wiesen und deshalb von 1 bis
+
+1742
+00:57:20,150 --> 00:57:20,160
+
+
+
+1743
+00:57:20,160 --> 00:57:23,579
+1 gehen aber dazu muss sie aufpassen
+
+1744
+00:57:23,579 --> 00:57:23,589
+
+
+
+1745
+00:57:23,589 --> 00:57:26,279
+sl ist jetzt nur beliebig das lgs
+
+1746
+00:57:26,279 --> 00:57:26,289
+
+
+
+1747
+00:57:26,289 --> 00:57:33,630
+nummern von 1 bis k also genau
+
+1748
+00:57:33,630 --> 00:57:33,640
+
+
+
+1749
+00:57:33,640 --> 00:57:35,219
+begründung ist eigentlich dass dieses
+
+1750
+00:57:35,219 --> 00:57:35,229
+
+
+
+1751
+00:57:35,229 --> 00:57:37,650
+dass die mengen über die in dem fall zu
+
+1752
+00:57:37,650 --> 00:57:37,660
+
+
+
+1753
+00:57:37,660 --> 00:57:42,839
+mir jeweils die gleichen sind
+
+1754
+00:57:45,979 --> NaN:NaN:NaN,NaN
+
+
+
+1755
+00:57:45,989 --> 00:57:47,930
+man kann sich das in gewisser weise
+
+1756
+00:57:47,930 --> 00:57:47,940
+
+
+
+1757
+00:57:47,940 --> 00:57:49,799
+aufzeichnen wenn man will also welche
+
+1758
+00:57:49,799 --> 00:57:49,809
+
+
+
+1759
+00:57:49,809 --> 00:57:51,930
+paare von natürlichen zahlen über die
+
+1760
+00:57:51,930 --> 00:57:51,940
+
+
+
+1761
+00:57:51,940 --> 00:58:00,900
+lieder zu mir kommen davor im skript und
+
+1762
+00:58:00,900 --> 00:58:00,910
+
+
+
+1763
+00:58:00,910 --> 00:58:02,700
+haben sie noch mal genau begründung wie
+
+1764
+00:58:02,700 --> 00:58:02,710
+
+
+
+1765
+00:58:02,710 --> 00:58:04,289
+das mit den mengen also mengen über die
+
+1766
+00:58:04,289 --> 00:58:04,299
+
+
+
+1767
+00:58:04,299 --> 00:58:06,209
+zu mir bleiben sozusagen die gleichen
+
+1768
+00:58:06,209 --> 00:58:06,219
+
+
+
+1769
+00:58:06,219 --> 00:58:07,859
+die mengen die als kombination als
+
+1770
+00:58:07,859 --> 00:58:07,869
+
+
+
+1771
+00:58:07,869 --> 00:58:09,900
+indizes auftreten bleiben wir immer die
+
+1772
+00:58:09,900 --> 00:58:09,910
+
+
+
+1773
+00:58:09,910 --> 00:58:11,999
+gleichen
+
+1774
+00:58:23,859 --> NaN:NaN:NaN,NaN
+
+
+
+1775
+00:58:23,869 --> 00:58:29,769
+gut und was kann jetzt machen das erste
+
+1776
+00:58:29,769 --> 00:58:29,779
+
+
+
+1777
+00:58:29,779 --> 00:58:31,569
+was sie machen kann ist die kann einmal
+
+1778
+00:58:31,569 --> 00:58:31,579
+
+
+
+1779
+00:58:31,579 --> 00:58:33,180
+herausheben
+
+1780
+00:58:33,180 --> 00:58:33,190
+
+
+
+1781
+00:58:33,190 --> 00:58:37,660
+wo kann die da herausheben und zwar kann
+
+1782
+00:58:37,660 --> 00:58:37,670
+
+
+
+1783
+00:58:37,670 --> 00:58:39,970
+es an der stelle machen und 21 der
+
+1784
+00:58:39,970 --> 00:58:39,980
+
+
+
+1785
+00:58:39,980 --> 00:58:41,289
+anstalt über wasser der inneren zu
+
+1786
+00:58:41,289 --> 00:58:41,299
+
+
+
+1787
+00:58:41,299 --> 00:58:44,019
+missioniert wird dann wird überall durch
+
+1788
+00:58:44,019 --> 00:58:44,029
+
+
+
+1789
+00:58:44,029 --> 00:58:47,349
+pensioniert wobei die ska eigentlich da
+
+1790
+00:58:47,349 --> 00:58:47,359
+
+
+
+1791
+00:58:47,359 --> 00:58:49,630
+immer fix bleibt also das heißt dazu
+
+1792
+00:58:49,630 --> 00:58:49,640
+
+
+
+1793
+00:58:49,640 --> 00:58:54,700
+über 1 durch k 23 durch ko zweiter in
+
+1794
+00:58:54,700 --> 00:58:54,710
+
+
+
+1795
+00:58:54,710 --> 00:58:58,150
+diesem inneren sei das heißt eigentlich
+
+1796
+00:58:58,150 --> 00:58:58,160
+
+
+
+1797
+00:58:58,160 --> 00:59:01,329
+dieses 1 durch cani heraus hilft es kann
+
+1798
+00:59:01,329 --> 00:59:01,339
+
+
+
+1799
+00:59:01,339 --> 00:59:04,599
+in folgende vormachen schaut so aus
+
+1800
+00:59:04,599 --> 00:59:04,609
+
+
+
+1801
+00:59:04,609 --> 00:59:08,289
+jetzt ein christ gleich 1 bis 1 1 durch
+
+1802
+00:59:08,289 --> 00:59:08,299
+
+
+
+1803
+00:59:08,299 --> 00:59:11,859
+k und die innere summe geht dann endlich
+
+1804
+00:59:11,859 --> 00:59:11,869
+
+
+
+1805
+00:59:11,869 --> 00:59:17,170
+gleich 1 kl
+
+1806
+00:59:21,000 --> NaN:NaN:NaN,NaN
+
+
+
+1807
+00:59:21,010 --> 00:59:24,010
+den schritt noch mal kurz begründen oder
+
+1808
+00:59:24,010 --> 00:59:24,020
+
+
+
+1809
+00:59:24,020 --> 00:59:25,300
+ist es eben darum klar
+
+1810
+00:59:25,300 --> 00:59:25,310
+
+
+
+1811
+00:59:25,310 --> 00:59:27,370
+also vielleicht schreibe das gerade mal
+
+1812
+00:59:27,370 --> 00:59:27,380
+
+
+
+1813
+00:59:27,380 --> 00:59:30,220
+kurz dahin über was geht die summe also
+
+1814
+00:59:30,220 --> 00:59:30,230
+
+
+
+1815
+00:59:30,230 --> 00:59:31,270
+die summe schaut so aus
+
+1816
+00:59:31,270 --> 00:59:31,280
+
+
+
+1817
+00:59:31,280 --> 00:59:35,050
+das ist sowas wie einst durch k + 2
+
+1818
+00:59:35,050 --> 00:59:35,060
+
+
+
+1819
+00:59:35,060 --> 00:59:39,690
+dufka plus und das geht eben bisher
+
+1820
+00:59:39,690 --> 00:59:39,700
+
+
+
+1821
+00:59:39,700 --> 00:59:45,430
+durch k1 mache ich folgendes das gleiche
+
+1822
+00:59:45,430 --> 00:59:45,440
+
+
+
+1823
+00:59:45,440 --> 00:59:50,040
+wie einst doch k x 1 + 2
+
+1824
+00:59:50,040 --> 00:59:50,050
+
+
+
+1825
+00:59:50,050 --> 00:59:54,640
+und das ganze geht muss k und das ist
+
+1826
+00:59:54,640 --> 00:59:54,650
+
+
+
+1827
+00:59:54,650 --> 00:59:56,260
+nicht nur das was sie da gemacht was ich
+
+1828
+00:59:56,260 --> 00:59:56,270
+
+
+
+1829
+00:59:56,270 --> 00:59:57,960
+habe aus dieser summe dieses 1 durch cha
+
+1830
+00:59:57,960 --> 00:59:57,970
+
+
+
+1831
+00:59:57,970 --> 01:00:02,320
+herauskommen und jetzt kann man diese
+
+1832
+01:00:02,320 --> 01:00:02,330
+
+
+
+1833
+01:00:02,330 --> 01:00:05,830
+gaußturm aktionsformen verwenden also
+
+1834
+01:00:05,830 --> 01:00:05,840
+
+
+
+1835
+01:00:05,840 --> 01:00:09,640
+die summe der zahlen von 1 bis k was
+
+1836
+01:00:09,640 --> 01:00:09,650
+
+
+
+1837
+01:00:09,650 --> 01:00:12,040
+aber gesagt die sind mit dem von kamal k
+
+1838
+01:00:12,040 --> 01:00:12,050
+
+
+
+1839
+01:00:12,050 --> 01:00:20,290
+press1 halbe also gleich eins bis elf
+
+1840
+01:00:20,290 --> 01:00:20,300
+
+
+
+1841
+01:00:20,300 --> 01:00:23,260
+sowie das ist eines doch k während
+
+1842
+01:00:23,260 --> 01:00:23,270
+
+
+
+1843
+01:00:23,270 --> 01:00:28,180
+dieses mittags gibt kamal k + 1 halbe
+
+1844
+01:00:28,180 --> 01:00:28,190
+
+
+
+1845
+01:00:28,190 --> 01:00:32,380
+kann an der stelle bereits kürzen und es
+
+1846
+01:00:32,380 --> 01:00:32,390
+
+
+
+1847
+01:00:32,390 --> 01:00:33,760
+bleibt zu sagen nur mit dieser zweite
+
+1848
+01:00:33,760 --> 01:00:33,770
+
+
+
+1849
+01:00:33,770 --> 01:00:36,609
+teil zu berechnen
+
+1850
+01:00:39,090 --> NaN:NaN:NaN,NaN
+
+
+
+1851
+01:00:39,100 --> 01:00:43,990
+es kann jetzt nur machen bleibt wird man
+
+1852
+01:00:43,990 --> 01:00:44,000
+
+
+
+1853
+01:00:44,000 --> 01:00:45,970
+einfach normal diese formation form
+
+1854
+01:00:45,970 --> 01:00:45,980
+
+
+
+1855
+01:00:45,980 --> 01:00:47,430
+verwenden
+
+1856
+01:00:47,430 --> 01:00:47,440
+
+
+
+1857
+01:00:47,440 --> 01:00:49,150
+deshalb kann ich vielleicht soweit
+
+1858
+01:00:49,150 --> 01:00:49,160
+
+
+
+1859
+01:00:49,160 --> 01:00:52,810
+herausheben und was jetzt noch übrig
+
+1860
+01:00:52,810 --> 01:00:52,820
+
+
+
+1861
+01:00:52,820 --> 01:00:59,790
+bleibt gleich eins plus eins
+
+1862
+01:00:59,790 --> 01:00:59,800
+
+
+
+1863
+01:00:59,800 --> 01:01:02,500
+so was kann jetzt danach jetzt ein
+
+1864
+01:01:02,500 --> 01:01:02,510
+
+
+
+1865
+01:01:02,510 --> 01:01:04,570
+bissel unpraktisch weil die folgen die
+
+1866
+01:01:04,570 --> 01:01:04,580
+
+
+
+1867
+01:01:04,580 --> 01:01:07,240
+dasteht unterscheidet sich ein bissl bei
+
+1868
+01:01:07,240 --> 01:01:07,250
+
+
+
+1869
+01:01:07,250 --> 01:01:08,680
+der groschen simulations- formen steht
+
+1870
+01:01:08,680 --> 01:01:08,690
+
+
+
+1871
+01:01:08,690 --> 01:01:13,540
+damit steht da kann liebe sagt +1 gibt
+
+1872
+01:01:13,540 --> 01:01:13,550
+
+
+
+1873
+01:01:13,550 --> 01:01:14,920
+es zwei möglichkeiten wie man es das
+
+1874
+01:01:14,920 --> 01:01:14,930
+
+
+
+1875
+01:01:14,930 --> 01:01:16,800
+einmal überlegen können
+
+1876
+01:01:16,800 --> 01:01:16,810
+
+
+
+1877
+01:01:16,810 --> 01:01:18,730
+eine möglichkeit wäre zum beispiel
+
+1878
+01:01:18,730 --> 01:01:18,740
+
+
+
+1879
+01:01:18,740 --> 01:01:21,700
+folgendes überlegen wir mal was passiert
+
+1880
+01:01:21,700 --> 01:01:21,710
+
+
+
+1881
+01:01:21,710 --> 01:01:25,359
+wenn ihnen ein see the closer weg lasst
+
+1882
+01:01:25,359 --> 01:01:25,369
+
+
+
+1883
+01:01:25,369 --> 01:01:27,010
+dann habe ich im prinzip wieder die
+
+1884
+01:01:27,010 --> 01:01:27,020
+
+
+
+1885
+01:01:27,020 --> 01:01:28,599
+formen kann ich so gut ist einmal im
+
+1886
+01:01:28,599 --> 01:01:28,609
+
+
+
+1887
+01:01:28,609 --> 01:01:30,820
+plus 1 halbe aber wie oft habe den 1er
+
+1888
+01:01:30,820 --> 01:01:30,830
+
+
+
+1889
+01:01:30,830 --> 01:01:33,700
+weggelassen den habe den grat einmal weg
+
+1890
+01:01:33,700 --> 01:01:33,710
+
+
+
+1891
+01:01:33,710 --> 01:01:34,860
+klar
+
+1892
+01:01:34,860 --> 01:01:34,870
+
+
+
+1893
+01:01:34,870 --> 01:01:38,770
+das heißt man kann zum beispiel sagen
+
+1894
+01:01:38,770 --> 01:01:38,780
+
+
+
+1895
+01:01:38,780 --> 01:01:42,370
+wir sind einmal im plus 1 halbe und
+
+1896
+01:01:42,370 --> 01:01:42,380
+
+
+
+1897
+01:01:42,380 --> 01:01:45,460
+musste ende zu zählen weil ihnen einst
+
+1898
+01:01:45,460 --> 01:01:45,470
+
+
+
+1899
+01:01:45,470 --> 01:01:46,570
+ein mal weglassen
+
+1900
+01:01:46,570 --> 01:01:46,580
+
+
+
+1901
+01:01:46,580 --> 01:01:49,410
+sie können sich aber anders überlegen
+
+1902
+01:01:49,410 --> 01:01:49,420
+
+
+
+1903
+01:01:49,420 --> 01:01:51,820
+ich darf das da gerade mal also drunter
+
+1904
+01:01:51,820 --> 01:01:51,830
+
+
+
+1905
+01:01:51,830 --> 01:01:54,100
+schreiben können sozusagen art
+
+1906
+01:01:54,100 --> 01:01:54,110
+
+
+
+1907
+01:01:54,110 --> 01:01:55,900
+distributor i tät verwenden sie können
+
+1908
+01:01:55,900 --> 01:01:55,910
+
+
+
+1909
+01:01:55,910 --> 01:01:58,930
+sagen das ist gleiche wie summe von k s
+
+1910
+01:01:58,930 --> 01:01:58,940
+
+
+
+1911
+01:01:58,940 --> 01:02:03,130
+1 bis ende k plus die summe ist gleich
+
+1912
+01:02:03,130 --> 01:02:03,140
+
+
+
+1913
+01:02:03,140 --> 01:02:09,430
+ein bisschen über 1 können sie wenn sich
+
+1914
+01:02:09,430 --> 01:02:09,440
+
+
+
+1915
+01:02:09,440 --> 01:02:11,140
+das nämlich den schrieb nun überlegen
+
+1916
+01:02:11,140 --> 01:02:11,150
+
+
+
+1917
+01:02:11,150 --> 01:02:13,120
+wollen einfach hin schreiben was ist das
+
+1918
+01:02:13,120 --> 01:02:13,130
+
+
+
+1919
+01:02:13,130 --> 01:02:17,440
+eigentlich wenn sie es genauso gut und
+
+1920
+01:02:17,440 --> 01:02:17,450
+
+
+
+1921
+01:02:17,450 --> 01:02:19,120
+dann ist wiederum dass das eben geraten
+
+1922
+01:02:19,120 --> 01:02:19,130
+
+
+
+1923
+01:02:19,130 --> 01:02:23,770
+ist größer als der erste ausdruck
+
+1924
+01:02:23,770 --> 01:02:23,780
+
+
+
+1925
+01:02:23,780 --> 01:02:25,990
+wiederum nach der sum aktionsform lmp1
+
+1926
+01:02:25,990 --> 01:02:26,000
+
+
+
+1927
+01:02:26,000 --> 01:02:29,350
+halbe unter zweite ausdruck knapp 1 plus
+
+1928
+01:02:29,350 --> 01:02:29,360
+
+
+
+1929
+01:02:29,360 --> 01:02:30,940
+eins plus eins plus eins plus eins und
+
+1930
+01:02:30,940 --> 01:02:30,950
+
+
+
+1931
+01:02:30,950 --> 01:02:36,880
+das ganze einmal es gibt gerade ein
+
+1932
+01:02:37,620 --> NaN:NaN:NaN,NaN
+
+
+
+1933
+01:02:37,630 --> 01:02:39,940
+guter letzt sollten natürlich wenn man
+
+1934
+01:02:39,940 --> 01:02:39,950
+
+
+
+1935
+01:02:39,950 --> 01:02:42,850
+zu vereinfachen wollen ja was für ein
+
+1936
+01:02:42,850 --> 01:02:42,860
+
+
+
+1937
+01:02:42,860 --> 01:02:46,660
+ausdruck kommen wir da ganze gemeinsame
+
+1938
+01:02:46,660 --> 01:02:46,670
+
+
+
+1939
+01:02:46,670 --> 01:02:49,650
+nenner bringen der nummer eins steht um
+
+1940
+01:02:49,650 --> 01:02:49,660
+
+
+
+1941
+01:02:49,660 --> 01:02:56,200
+einmal im plus 1 und das ganze plus 2 1
+
+1942
+01:03:01,829 --> NaN:NaN:NaN,NaN
+
+
+
+1943
+01:03:01,839 --> 01:03:06,660
+und die können jetzt noch zusammenfassen
+
+1944
+01:03:06,660 --> 01:03:06,670
+
+
+
+1945
+01:03:06,670 --> 01:03:08,859
+wir können sozusagen das ende heraus
+
+1946
+01:03:08,859 --> 01:03:08,869
+
+
+
+1947
+01:03:08,869 --> 01:03:19,150
+heben dann haben wir einmal and +34 gut
+
+1948
+01:03:19,150 --> 01:03:19,160
+
+
+
+1949
+01:03:19,160 --> 01:03:21,549
+also jetzt mal zu dieser berechnet ob
+
+1950
+01:03:21,549 --> 01:03:21,559
+
+
+
+1951
+01:03:21,559 --> 01:03:27,460
+die summe nur mal kurz was macht
+
+1952
+01:03:27,460 --> 01:03:27,470
+
+
+
+1953
+01:03:27,470 --> 01:03:30,009
+eigentlich sozusagen die informations
+
+1954
+01:03:30,009 --> 01:03:30,019
+
+
+
+1955
+01:03:30,019 --> 01:03:31,480
+reihenfolge vertauschte eben bei den
+
+1956
+01:03:31,480 --> 01:03:31,490
+
+
+
+1957
+01:03:31,490 --> 01:03:33,099
+vertauscht immer aufpassen dass man nach
+
+1958
+01:03:33,099 --> 01:03:33,109
+
+
+
+1959
+01:03:33,109 --> 01:03:35,319
+dem vertauschen nach und vorher über die
+
+1960
+01:03:35,319 --> 01:03:35,329
+
+
+
+1961
+01:03:35,329 --> 01:03:39,970
+gleichen ambitioniert die gas formations
+
+1962
+01:03:39,970 --> 01:03:39,980
+
+
+
+1963
+01:03:39,980 --> 01:03:43,329
+formel angewandt zweimal angewandt
+
+1964
+01:03:43,329 --> 01:03:43,339
+
+
+
+1965
+01:03:43,339 --> 01:03:45,759
+und damit sind auch das ergebnis kommen
+
+1966
+01:03:45,759 --> 01:03:45,769
+
+
+
+1967
+01:03:45,769 --> 01:03:47,740
+das ist natürlich nur schuldig geblieben
+
+1968
+01:03:47,740 --> 01:03:47,750
+
+
+
+1969
+01:03:47,750 --> 01:03:49,660
+bin ist der beweis dieser geist
+
+1970
+01:03:49,660 --> 01:03:49,670
+
+
+
+1971
+01:03:49,670 --> 01:03:53,319
+informations formel und den wärmer im
+
+1972
+01:03:53,319 --> 01:03:53,329
+
+
+
+1973
+01:03:53,329 --> 01:03:55,690
+nächsten teil ist uns kurz anschauen und
+
+1974
+01:03:55,690 --> 01:03:55,700
+
+
+
+1975
+01:03:55,700 --> 01:03:59,170
+zwar ist es mit den beweisen eigentlich
+
+1976
+01:03:59,170 --> 01:03:59,180
+
+
+
+1977
+01:03:59,180 --> 01:04:01,420
+generell weiß prinzip anschauen das
+
+1978
+01:04:01,420 --> 01:04:01,430
+
+
+
+1979
+01:04:01,430 --> 01:04:02,589
+nennt sich eben das prinzip der
+
+1980
+01:04:02,589 --> 01:04:02,599
+
+
+
+1981
+01:04:02,599 --> 01:04:05,940
+vollständigen induktion glaube es hat
+
+1982
+01:04:05,940 --> 01:04:05,950
+
+
+
+1983
+01:04:05,950 --> 01:04:11,940
+punkt 14 wenn man es in scriptum
+
+1984
+01:04:11,940 --> 01:04:11,950
+
+
+
+1985
+01:04:11,950 --> 01:04:15,789
+anschaut dass das prinzip
+
+1986
+01:04:19,010 --> NaN:NaN:NaN,NaN
+
+
+
+1987
+01:04:19,020 --> 01:04:35,610
+der vollständigen induktion schauen uns
+
+1988
+01:04:35,610 --> 01:04:35,620
+
+
+
+1989
+01:04:35,620 --> 01:04:37,290
+nun mal eigentlich wir wollen ja diese
+
+1990
+01:04:37,290 --> 01:04:37,300
+
+
+
+1991
+01:04:37,300 --> 01:04:39,600
+gauchos formations formel da die wollen
+
+1992
+01:04:39,600 --> 01:04:39,610
+
+
+
+1993
+01:04:39,610 --> 01:04:42,570
+wir eigentlich beweisen und diese
+
+1994
+01:04:42,570 --> 01:04:42,580
+
+
+
+1995
+01:04:42,580 --> 01:04:46,530
+aussage gilt für beliebige cent und
+
+1996
+01:04:46,530 --> 01:04:46,540
+
+
+
+1997
+01:04:46,540 --> 01:04:48,510
+gerade um das gehts ihm bei der
+
+1998
+01:04:48,510 --> 01:04:48,520
+
+
+
+1999
+01:04:48,520 --> 01:04:50,420
+vollständigen aktion
+
+2000
+01:04:50,420 --> 01:04:50,430
+
+
+
+2001
+01:04:50,430 --> 01:04:53,490
+das hieraus gehabt die von st
+
+2002
+01:04:53,490 --> 01:04:53,500
+
+
+
+2003
+01:04:53,500 --> 01:04:55,380
+die für beliebige endgerät also
+
+2004
+01:04:55,380 --> 01:04:55,390
+
+
+
+2005
+01:04:55,390 --> 01:04:56,610
+sozusagen in gewisser weise kann man
+
+2006
+01:04:56,610 --> 01:04:56,620
+
+
+
+2007
+01:04:56,620 --> 01:05:00,080
+sich vorstellen beliebig viele aussagen
+
+2008
+01:05:00,080 --> 01:05:00,090
+
+
+
+2009
+01:05:00,090 --> 01:05:02,940
+zahlt man es mal trat kurz allgemeiner
+
+2010
+01:05:02,940 --> 01:05:02,950
+
+
+
+2011
+01:05:02,950 --> 01:05:06,480
+fest bei dieser vollständig
+
+2012
+01:05:06,480 --> 01:05:06,490
+
+
+
+2013
+01:05:06,490 --> 01:05:09,150
+vollständigen option haben also ein 1 0
+
+2014
+01:05:09,150 --> 01:05:09,160
+
+
+
+2015
+01:05:09,160 --> 01:05:11,760
+elementen das was das für rolle hat wenn
+
+2016
+01:05:11,760 --> 01:05:11,770
+
+
+
+2017
+01:05:11,770 --> 01:05:15,710
+wir gleich sehen und eben ihr habt so
+
+2018
+01:05:15,710 --> 01:05:15,720
+
+
+
+2019
+01:05:15,720 --> 01:05:20,400
+reihe von aussagen also so bezeichnet
+
+2020
+01:05:20,400 --> 01:05:20,410
+
+
+
+2021
+01:05:20,410 --> 01:05:32,580
+zumal mit wunder sei ja für alle m größe
+
+2022
+01:05:32,580 --> 01:05:32,590
+
+
+
+2023
+01:05:32,590 --> 01:05:34,430
+gleich null
+
+2024
+01:05:34,430 --> 01:05:34,440
+
+
+
+2025
+01:05:34,440 --> 01:05:38,190
+eine aussage leisten
+
+2026
+01:05:41,990 --> NaN:NaN:NaN,NaN
+
+
+
+2027
+01:05:42,000 --> 01:05:44,520
+einsatz von dem walhai zweit bestimmen
+
+2028
+01:05:44,520 --> 01:05:44,530
+
+
+
+2029
+01:05:44,530 --> 01:05:51,690
+will und wir wollen dass jetzt die welt
+
+2030
+01:05:51,690 --> 01:05:51,700
+
+
+
+2031
+01:05:51,700 --> 01:05:56,010
+sozusagen alles für ein größer gleich
+
+2032
+01:05:56,010 --> 01:05:56,020
+
+
+
+2033
+01:05:56,020 --> 01:06:00,569
+null beweisen und dazu wollen wir jetzt
+
+2034
+01:06:00,569 --> 01:06:00,579
+
+
+
+2035
+01:06:00,579 --> 01:06:03,809
+eben das prinzip der vollständige
+
+2036
+01:06:03,809 --> 01:06:03,819
+
+
+
+2037
+01:06:03,819 --> 01:06:12,809
+induktion verwenden also darum zu zeigen
+
+2038
+01:06:12,809 --> 01:06:12,819
+
+
+
+2039
+01:06:12,819 --> 01:06:21,660
+dass ihm a m
+
+2040
+01:06:24,289 --> NaN:NaN:NaN,NaN
+
+
+
+2041
+01:06:24,299 --> 01:06:31,079
+für and größer gleich null war ist
+
+2042
+01:06:38,240 --> NaN:NaN:NaN,NaN
+
+
+
+2043
+01:06:38,250 --> 01:06:44,160
+verwenden hier
+
+2044
+01:06:47,290 --> NaN:NaN:NaN,NaN
+
+
+
+2045
+01:06:47,300 --> 01:06:52,460
+wenn mir eben dieses das schreiben aus
+
+2046
+01:06:52,460 --> 01:06:52,470
+
+
+
+2047
+01:06:52,470 --> 01:06:58,460
+also das prinzip der vollständigen
+
+2048
+01:06:59,319 --> NaN:NaN:NaN,NaN
+
+
+
+2049
+01:06:59,329 --> 01:07:02,329
+induktion
+
+2050
+01:07:02,920 --> NaN:NaN:NaN,NaN
+
+
+
+2051
+01:07:02,930 --> 01:07:05,329
+wie schaut das ganze aus oder wie geht
+
+2052
+01:07:05,329 --> 01:07:05,339
+
+
+
+2053
+01:07:05,339 --> 01:07:06,819
+man davor
+
+2054
+01:07:06,819 --> 01:07:06,829
+
+
+
+2055
+01:07:06,829 --> 01:07:09,859
+es besteht üblicherweise aus zwei teilen
+
+2056
+01:07:09,859 --> 01:07:09,869
+
+
+
+2057
+01:07:09,869 --> 01:07:13,990
+das ist einmal der induktions schritt
+
+2058
+01:07:13,990 --> 01:07:14,000
+
+
+
+2059
+01:07:14,000 --> 01:07:16,609
+staat oder induktions anfang
+
+2060
+01:07:16,609 --> 01:07:16,619
+
+
+
+2061
+01:07:16,619 --> 01:07:19,069
+üblicherweise bezeichnet und dann das
+
+2062
+01:07:19,069 --> 01:07:19,079
+
+
+
+2063
+01:07:19,079 --> 01:07:25,099
+sogenannte induktions schluss der
+
+2064
+01:07:25,099 --> 01:07:25,109
+
+
+
+2065
+01:07:25,109 --> 01:07:30,020
+induktions anfang dieses schema also das
+
+2066
+01:07:30,020 --> 01:07:30,030
+
+
+
+2067
+01:07:30,030 --> 01:07:31,880
+ist eigentlich ja schema wie so etwas
+
+2068
+01:07:31,880 --> 01:07:31,890
+
+
+
+2069
+01:07:31,890 --> 01:07:37,670
+beweisen kann besteht darin dass man
+
+2070
+01:07:37,670 --> 01:07:37,680
+
+
+
+2071
+01:07:37,680 --> 01:07:42,230
+einfach dieses die aussage für dieses 1
+
+2072
+01:07:42,230 --> 01:07:42,240
+
+
+
+2073
+01:07:42,240 --> 01:07:48,380
+0 zeigt wir waren es kleinere an dem
+
+2074
+01:07:48,380 --> 01:07:48,390
+
+
+
+2075
+01:07:48,390 --> 01:07:50,809
+beispiel nummer buch gehen dann sollte
+
+2076
+01:07:50,809 --> 01:07:50,819
+
+
+
+2077
+01:07:50,819 --> 01:07:52,339
+das ganze bild klarer werden wie das
+
+2078
+01:07:52,339 --> 01:07:52,349
+
+
+
+2079
+01:07:52,349 --> 01:07:52,940
+ausschaut
+
+2080
+01:07:52,940 --> 01:07:52,950
+
+
+
+2081
+01:07:52,950 --> 01:07:56,329
+also ab menge von aussagen die für jedes
+
+2082
+01:07:56,329 --> 01:07:56,339
+
+
+
+2083
+01:07:56,339 --> 01:07:59,780
+ab und gewissen staaten 0 definiert sind
+
+2084
+01:07:59,780 --> 01:07:59,790
+
+
+
+2085
+01:07:59,790 --> 01:08:02,809
+und beim induktions anfang jänner zeige
+
+2086
+01:08:02,809 --> 01:08:02,819
+
+
+
+2087
+01:08:02,819 --> 01:08:08,359
+dass einmal für dieses erste 0 gut da
+
+2088
+01:08:08,359 --> 01:08:08,369
+
+
+
+2089
+01:08:08,369 --> 01:08:10,370
+bin jetzt nicht wirklich weit kommen
+
+2090
+01:08:10,370 --> 01:08:10,380
+
+
+
+2091
+01:08:10,380 --> 01:08:12,410
+will ja eigentlich viel mehr
+
+2092
+01:08:12,410 --> 01:08:12,420
+
+
+
+2093
+01:08:12,420 --> 01:08:18,200
+und dazu machen so genannten induktions
+
+2094
+01:08:18,200 --> 01:08:18,210
+
+
+
+2095
+01:08:18,210 --> 01:08:20,390
+schluss also mit einander zu schreiben
+
+2096
+01:08:20,390 --> 01:08:20,400
+
+
+
+2097
+01:08:20,400 --> 01:08:22,430
+also das wird eben sozusagen als im
+
+2098
+01:08:22,430 --> 01:08:22,440
+
+
+
+2099
+01:08:22,440 --> 01:08:27,099
+aktions anfangs daher die abkürzung nie
+
+2100
+01:08:27,099 --> 01:08:27,109
+
+
+
+2101
+01:08:27,109 --> 01:08:30,259
+größer schreiben
+
+2102
+01:08:32,549 --> NaN:NaN:NaN,NaN
+
+
+
+2103
+01:08:32,559 --> 01:08:35,649
+und dann der induktions schluss besteht
+
+2104
+01:08:35,649 --> 01:08:35,659
+
+
+
+2105
+01:08:35,659 --> 01:08:41,829
+jetzt darin dass sie erst sagt ok weiß
+
+2106
+01:08:41,829 --> 01:08:41,839
+
+
+
+2107
+01:08:41,839 --> 01:08:44,979
+dass es für einen meine aussage gilt und
+
+2108
+01:08:44,979 --> 01:08:44,989
+
+
+
+2109
+01:08:44,989 --> 01:08:47,169
+will danach zeigen das ist für das
+
+2110
+01:08:47,169 --> 01:08:47,179
+
+
+
+2111
+01:08:47,179 --> 01:08:49,569
+darauffolgende +1 auch da gehen auch
+
+2112
+01:08:49,569 --> 01:08:49,579
+
+
+
+2113
+01:08:49,579 --> 01:08:51,999
+gilt als fachmann
+
+2114
+01:08:51,999 --> 01:08:52,009
+
+
+
+2115
+01:08:52,009 --> 01:09:00,789
+wir haben also eine index elementen und
+
+2116
+01:09:00,789 --> 01:09:00,799
+
+
+
+2117
+01:09:00,799 --> 01:09:03,849
+das ist größer gleich meinen 0 und man
+
+2118
+01:09:03,849 --> 01:09:03,859
+
+
+
+2119
+01:09:03,859 --> 01:09:05,740
+sagte mir es ist der index ist irgendwie
+
+2120
+01:09:05,740 --> 01:09:05,750
+
+
+
+2121
+01:09:05,750 --> 01:09:10,749
+so fest aber beliebig also ich kann
+
+2122
+01:09:10,749 --> 01:09:10,759
+
+
+
+2123
+01:09:10,759 --> 01:09:13,180
+sagen die zeit für die fünfte aussage
+
+2124
+01:09:13,180 --> 01:09:13,190
+
+
+
+2125
+01:09:13,190 --> 01:09:15,669
+zeigt schon für einen arm der selbst
+
+2126
+01:09:15,669 --> 01:09:15,679
+
+
+
+2127
+01:09:15,679 --> 01:09:17,439
+eigentlich seine welt als niemann endet
+
+2128
+01:09:17,439 --> 01:09:17,449
+
+
+
+2129
+01:09:17,449 --> 01:09:19,959
+aber es an sicher beliebiges ändern weil
+
+2130
+01:09:19,959 --> 01:09:19,969
+
+
+
+2131
+01:09:19,969 --> 01:09:25,569
+es vielleicht aus und jetzt nehmen wir
+
+2132
+01:09:25,569 --> 01:09:25,579
+
+
+
+2133
+01:09:25,579 --> 01:09:29,439
+mal an wir nehmen die so genannte
+
+2134
+01:09:29,439 --> 01:09:29,449
+
+
+
+2135
+01:09:29,449 --> 01:09:32,799
+induktions voraussetzung
+
+2136
+01:09:51,570 --> NaN:NaN:NaN,NaN
+
+
+
+2137
+01:09:51,580 --> 01:10:04,030
+da nimmt jetzt an anc war also nur
+
+2138
+01:10:04,030 --> 01:10:04,040
+
+
+
+2139
+01:10:04,040 --> 01:10:05,530
+normal ich gar nichts getan bis jetzt
+
+2140
+01:10:05,530 --> 01:10:05,540
+
+
+
+2141
+01:10:05,540 --> 01:10:08,199
+mal annehmen
+
+2142
+01:10:08,520 --> NaN:NaN:NaN,NaN
+
+
+
+2143
+01:10:08,530 --> 01:10:10,780
+unter der annahme muss sieht sich
+
+2144
+01:10:10,780 --> 01:10:10,790
+
+
+
+2145
+01:10:10,790 --> 01:10:15,040
+sogenannte induktions folgerung zeigen
+
+2146
+01:10:18,390 --> NaN:NaN:NaN,NaN
+
+
+
+2147
+01:10:18,400 --> 01:10:20,860
+ich hoffe dass ein skript und
+
+2148
+01:10:20,860 --> 01:10:20,870
+
+
+
+2149
+01:10:20,870 --> 01:10:23,020
+folgerungen bezeichnet wird oder als
+
+2150
+01:10:23,020 --> 01:10:23,030
+
+
+
+2151
+01:10:23,030 --> 01:10:32,620
+induktions schrift und das ist
+
+2152
+01:10:32,620 --> 01:10:32,630
+
+
+
+2153
+01:10:32,630 --> 01:10:34,959
+eigentlich der punkt wo dann
+
+2154
+01:10:34,959 --> 01:10:34,969
+
+
+
+2155
+01:10:34,969 --> 01:10:36,189
+üblicherweise die meiste arbeit
+
+2156
+01:10:36,189 --> 01:10:36,199
+
+
+
+2157
+01:10:36,199 --> 01:10:38,890
+drinsteckt
+
+2158
+01:10:39,090 --> NaN:NaN:NaN,NaN
+
+
+
+2159
+01:10:39,100 --> 01:10:44,439
+man zeigt jetzt in ihm an des st und da
+
+2160
+01:10:44,439 --> 01:10:44,449
+
+
+
+2161
+01:10:44,449 --> 01:10:46,990
+dann muss sich folgern dass die darauf
+
+2162
+01:10:46,990 --> 01:10:47,000
+
+
+
+2163
+01:10:47,000 --> 01:10:48,910
+folgende aussage also die ausrede für a
+
+2164
+01:10:48,910 --> 01:10:48,920
+
+
+
+2165
+01:10:48,920 --> 01:10:53,140
+m + 1 unter dieser voraussetzung auch
+
+2166
+01:10:53,140 --> 01:10:53,150
+
+
+
+2167
+01:10:53,150 --> 01:10:59,050
+stimmt also aus erfolgt im plus 1 ich
+
+2168
+01:10:59,050 --> 01:10:59,060
+
+
+
+2169
+01:10:59,060 --> 01:11:01,390
+weise schwierigste teil kann aber im
+
+2170
+01:11:01,390 --> 01:11:01,400
+
+
+
+2171
+01:11:01,400 --> 01:11:03,280
+induktions start der schwierigste teil
+
+2172
+01:11:03,280 --> 01:11:03,290
+
+
+
+2173
+01:11:03,290 --> 01:11:03,790
+sein
+
+2174
+01:11:03,790 --> 01:11:03,800
+
+
+
+2175
+01:11:03,800 --> 01:11:06,280
+jetzt kann ich das irgendwie so auf wir
+
+2176
+01:11:06,280 --> 01:11:06,290
+
+
+
+2177
+01:11:06,290 --> 01:11:07,990
+was steckt hinter dem chemie kann man es
+
+2178
+01:11:07,990 --> 01:11:08,000
+
+
+
+2179
+01:11:08,000 --> 01:11:10,390
+also auf viren dominoeffekt vorstellen
+
+2180
+01:11:10,390 --> 01:11:10,400
+
+
+
+2181
+01:11:10,400 --> 01:11:11,830
+meine aussage 1 0
+
+2182
+01:11:11,830 --> 01:11:11,840
+
+
+
+2183
+01:11:11,840 --> 01:11:14,680
+danach steht nächste domino 1 0 +1 und
+
+2184
+01:11:14,680 --> 01:11:14,690
+
+
+
+2185
+01:11:14,690 --> 01:11:17,650
+so weiter und jetzt als erstes machen
+
+2186
+01:11:17,650 --> 01:11:17,660
+
+
+
+2187
+01:11:17,660 --> 01:11:19,840
+den aktions anfang die stufe sozusagen
+
+2188
+01:11:19,840 --> 01:11:19,850
+
+
+
+2189
+01:11:19,850 --> 01:11:22,090
+den ersten dominostein an den andrew
+
+2190
+01:11:22,090 --> 01:11:22,100
+
+
+
+2191
+01:11:22,100 --> 01:11:27,939
+stein und der induktion schluss sichert
+
+2192
+01:11:27,939 --> 01:11:27,949
+
+
+
+2193
+01:11:27,949 --> 01:11:29,830
+man folgendes na ja wenn ich weiß dass
+
+2194
+01:11:29,830 --> 01:11:29,840
+
+
+
+2195
+01:11:29,840 --> 01:11:32,080
+der erste dominostein umfeld also wenn
+
+2196
+01:11:32,080 --> 01:11:32,090
+
+
+
+2197
+01:11:32,090 --> 01:11:34,150
+ich den bewiesen ob dann folgt falls der
+
+2198
+01:11:34,150 --> 01:11:34,160
+
+
+
+2199
+01:11:34,160 --> 01:11:36,310
+nächstes folgt folgt die zweite oder
+
+2200
+01:11:36,310 --> 01:11:36,320
+
+
+
+2201
+01:11:36,320 --> 01:11:38,620
+dritte und so weiter das heißt diese
+
+2202
+01:11:38,620 --> 01:11:38,630
+
+
+
+2203
+01:11:38,630 --> 01:11:44,350
+aussage für beliebiges ende zeigt eine
+
+2204
+01:11:44,350 --> 01:11:44,360
+
+
+
+2205
+01:11:44,360 --> 01:11:47,169
+aussage im team zur klassische ausdrücke
+
+2206
+01:11:47,169 --> 01:11:47,179
+
+
+
+2207
+01:11:47,179 --> 01:11:49,450
+wie für beliebige cent gilt ist gerade
+
+2208
+01:11:49,450 --> 01:11:49,460
+
+
+
+2209
+01:11:49,460 --> 01:11:54,850
+die situations formel und das ist gerade
+
+2210
+01:11:54,850 --> 01:11:54,860
+
+
+
+2211
+01:11:54,860 --> 01:11:57,189
+das beispiel ist dazu uns anschauen
+
+2212
+01:11:57,189 --> 01:11:57,199
+
+
+
+2213
+01:11:57,199 --> 01:11:58,360
+wollen dann wird es vielleicht noch
+
+2214
+01:11:58,360 --> 01:11:58,370
+
+
+
+2215
+01:11:58,370 --> 01:12:01,000
+klarer
+
+2216
+01:12:01,470 --> NaN:NaN:NaN,NaN
+
+
+
+2217
+01:12:01,480 --> 01:12:09,220
+also wir wollen eben gerade zeigen dass
+
+2218
+01:12:09,220 --> 01:12:09,230
+
+
+
+2219
+01:12:09,230 --> 01:12:12,010
+für alle elemente gilt im grad diese
+
+2220
+01:12:12,010 --> 01:12:12,020
+
+
+
+2221
+01:12:12,020 --> 01:12:16,919
+formel die summe ist gleich 1 bis 1 über
+
+2222
+01:12:16,919 --> 01:12:16,929
+
+
+
+2223
+01:12:16,929 --> 01:12:23,200
+ksm grad einmal im plus 1 halbe wir
+
+2224
+01:12:23,200 --> 01:12:23,210
+
+
+
+2225
+01:12:23,210 --> 01:12:24,640
+jetzt alles alles händisch ausreichen
+
+2226
+01:12:24,640 --> 01:12:24,650
+
+
+
+2227
+01:12:24,650 --> 01:12:29,169
+wird also zb für handys 5 1 + 2 3 bis 5
+
+2228
+01:12:29,169 --> 01:12:29,179
+
+
+
+2229
+01:12:29,179 --> 01:12:31,120
+die 15
+
+2230
+01:12:31,120 --> 01:12:31,130
+
+
+
+2231
+01:12:31,130 --> 01:12:33,280
+das kann man das natürlich überprüfen
+
+2232
+01:12:33,280 --> 01:12:33,290
+
+
+
+2233
+01:12:33,290 --> 01:12:36,669
+fünf mal 36 durch zwei halbes ab 15
+
+2234
+01:12:36,669 --> 01:12:36,679
+
+
+
+2235
+01:12:36,679 --> 01:12:38,200
+jetzt wird es natürlich nicht händisch
+
+2236
+01:12:38,200 --> 01:12:38,210
+
+
+
+2237
+01:12:38,210 --> 01:12:41,169
+für jedes äh überprüfen kann wenn man
+
+2238
+01:12:41,169 --> 01:12:41,179
+
+
+
+2239
+01:12:41,179 --> 01:12:42,970
+fan ist es für die ersten 100 überprüfen
+
+2240
+01:12:42,970 --> 01:12:42,980
+
+
+
+2241
+01:12:42,980 --> 01:12:45,669
+aber wer die zu spannend sein deswegen
+
+2242
+01:12:45,669 --> 01:12:45,679
+
+
+
+2243
+01:12:45,679 --> 01:12:47,020
+wollen wir das im mit vollständige
+
+2244
+01:12:47,020 --> 01:12:47,030
+
+
+
+2245
+01:12:47,030 --> 01:12:51,330
+induktion zeigen gut
+
+2246
+01:12:51,330 --> 01:12:51,340
+
+
+
+2247
+01:12:51,340 --> 01:12:55,270
+als erstes macht mir jetzt wiederum
+
+2248
+01:12:55,270 --> 01:12:55,280
+
+
+
+2249
+01:12:55,280 --> 01:12:58,270
+diesen induktions anfangen das heißt mit
+
+2250
+01:12:58,270 --> 01:12:58,280
+
+
+
+2251
+01:12:58,280 --> 01:13:00,090
+zeigen dass für diese für 1 0
+
+2252
+01:13:00,090 --> 01:13:00,100
+
+
+
+2253
+01:13:00,100 --> 01:13:02,740
+jemand eine idee was das 1 0 bei unserem
+
+2254
+01:13:02,740 --> 01:13:02,750
+
+
+
+2255
+01:13:02,750 --> 01:13:05,140
+fall nichts mehr
+
+2256
+01:13:09,480 --> NaN:NaN:NaN,NaN
+
+
+
+2257
+01:13:09,490 --> 01:13:13,260
+ja genau in unserem fall also dieses 1 0
+
+2258
+01:13:13,260 --> 01:13:13,270
+
+
+
+2259
+01:13:13,270 --> 01:13:15,960
+vereins warum sie will es für diese
+
+2260
+01:13:15,960 --> 01:13:15,970
+
+
+
+2261
+01:13:15,970 --> 01:13:17,880
+aussage für alle beliebigen ganzen
+
+2262
+01:13:17,880 --> 01:13:17,890
+
+
+
+2263
+01:13:17,890 --> 01:13:19,590
+zahlen für eine berlin natürlichen
+
+2264
+01:13:19,590 --> 01:13:19,600
+
+
+
+2265
+01:13:19,600 --> 01:13:21,990
+zahlen haben also sagen natürlich
+
+2266
+01:13:21,990 --> 01:13:22,000
+
+
+
+2267
+01:13:22,000 --> 01:13:23,940
+anfangen verein sondern weil sonst der
+
+2268
+01:13:23,940 --> 01:13:23,950
+
+
+
+2269
+01:13:23,950 --> 01:13:26,640
+lehre summe wir wollen das ganze für
+
+2270
+01:13:26,640 --> 01:13:26,650
+
+
+
+2271
+01:13:26,650 --> 01:13:29,370
+alle natürlichen zahlen zeigen also für
+
+2272
+01:13:29,370 --> 01:13:29,380
+
+
+
+2273
+01:13:29,380 --> 01:13:31,020
+alle natürlichen zahlen größe 1 das
+
+2274
+01:13:31,020 --> 01:13:31,030
+
+
+
+2275
+01:13:31,030 --> 01:13:32,790
+heißt wir als anfang nehmen wir mal die
+
+2276
+01:13:32,790 --> 01:13:32,800
+
+
+
+2277
+01:13:32,800 --> 01:13:37,140
+1 gottes schwärmer schauen was da
+
+2278
+01:13:37,140 --> 01:13:37,150
+
+
+
+2279
+01:13:37,150 --> 01:13:40,350
+passiert die summe kam ist gleich 1 bis
+
+2280
+01:13:40,350 --> 01:13:40,360
+
+
+
+2281
+01:13:40,360 --> 01:13:48,540
+1 7 k was gibt es eins ist natürlich
+
+2282
+01:13:48,540 --> 01:13:48,550
+
+
+
+2283
+01:13:48,550 --> 01:13:53,640
+gleiche wie einst mal schreibt einmal
+
+2284
+01:13:53,640 --> 01:13:53,650
+
+
+
+2285
+01:13:53,650 --> 01:13:58,680
+als eins plus eins weiterhin induktions
+
+2286
+01:13:58,680 --> 01:13:58,690
+
+
+
+2287
+01:13:58,690 --> 01:14:00,210
+anfang ist soweit ganz gut gegangen der
+
+2288
+01:14:00,210 --> 01:14:00,220
+
+
+
+2289
+01:14:00,220 --> 01:14:04,230
+werke zu schwierig das heißt wir wissen
+
+2290
+01:14:04,230 --> 01:14:04,240
+
+
+
+2291
+01:14:04,240 --> 01:14:09,450
+noch mal für ein stimmt die aussage
+
+2292
+01:14:09,740 --> NaN:NaN:NaN,NaN
+
+
+
+2293
+01:14:09,750 --> 01:14:13,950
+diesen induktions schluss machen
+
+2294
+01:14:15,140 --> NaN:NaN:NaN,NaN
+
+
+
+2295
+01:14:15,150 --> 01:14:19,440
+das heißt wiederum diesen schritt von fm
+
+2296
+01:14:19,440 --> 01:14:19,450
+
+
+
+2297
+01:14:19,450 --> 01:14:25,170
++1 was ist die voraussetzung die
+
+2298
+01:14:25,170 --> 01:14:25,180
+
+
+
+2299
+01:14:25,180 --> 01:14:32,490
+voraussetzung wiederum für ein fixes
+
+2300
+01:14:32,490 --> 01:14:32,500
+
+
+
+2301
+01:14:32,500 --> 01:14:35,520
+sozusagen ein element enders mit für
+
+2302
+01:14:35,520 --> 01:14:35,530
+
+
+
+2303
+01:14:35,530 --> 01:14:40,200
+alle gilt unsere aussage schon also das
+
+2304
+01:14:40,200 --> 01:14:40,210
+
+
+
+2305
+01:14:40,210 --> 01:14:44,280
+gilt eben schon da ist gleich eins bis
+
+2306
+01:14:44,280 --> 01:14:44,290
+
+
+
+2307
+01:14:44,290 --> 01:14:49,020
+zum etat ist gleich einmal im plus 1
+
+2308
+01:14:49,020 --> 01:14:49,030
+
+
+
+2309
+01:14:49,030 --> 01:14:54,390
+halbe und was müssen jetzt eigentlich
+
+2310
+01:14:54,390 --> 01:14:54,400
+
+
+
+2311
+01:14:54,400 --> 01:14:56,910
+zeigen wir müssen jetzt ich schreibe das
+
+2312
+01:14:56,910 --> 01:14:56,920
+
+
+
+2313
+01:14:56,920 --> 01:14:58,530
+jetzt mal so hin was jetzt eigentlich
+
+2314
+01:14:58,530 --> 01:14:58,540
+
+
+
+2315
+01:14:58,540 --> 01:15:00,330
+unsere aufgabe ist müssen zeigen dass
+
+2316
+01:15:00,330 --> 01:15:00,340
+
+
+
+2317
+01:15:00,340 --> 01:15:03,860
+diese aussage für m + 1 an gilt also
+
+2318
+01:15:03,860 --> 01:15:03,870
+
+
+
+2319
+01:15:03,870 --> 01:15:06,960
+jetzt müssen wir eigentlich zeigen zu
+
+2320
+01:15:06,960 --> 01:15:06,970
+
+
+
+2321
+01:15:06,970 --> 01:15:07,640
+zeigen
+
+2322
+01:15:07,640 --> 01:15:07,650
+
+
+
+2323
+01:15:07,650 --> 01:15:10,350
+er beschreibt sich denn die aussage für
+
+2324
+01:15:10,350 --> 01:15:10,360
+
+
+
+2325
+01:15:10,360 --> 01:15:11,720
+m + 1 hin
+
+2326
+01:15:11,720 --> 01:15:11,730
+
+
+
+2327
+01:15:11,730 --> 01:15:14,400
+wir müssen zeigen wenn ich von k s
+
+2328
+01:15:14,400 --> 01:15:14,410
+
+
+
+2329
+01:15:14,410 --> 01:15:17,549
+gleich eins bis plus 1
+
+2330
+01:15:17,549 --> 01:15:17,559
+
+
+
+2331
+01:15:17,559 --> 01:15:20,699
+die summe dakar zusammenrechne das dann
+
+2332
+01:15:20,699 --> 01:15:20,709
+
+
+
+2333
+01:15:20,709 --> 01:15:22,829
+was dann rauskommt jetzt muss sie durch
+
+2334
+01:15:22,829 --> 01:15:22,839
+
+
+
+2335
+01:15:22,839 --> 01:15:24,389
+and press eins ersetzen in meiner
+
+2336
+01:15:24,389 --> 01:15:24,399
+
+
+
+2337
+01:15:24,399 --> 01:15:27,359
+aussage dass da oben gemacht das heißt
+
+2338
+01:15:27,359 --> 01:15:27,369
+
+
+
+2339
+01:15:27,369 --> 01:15:30,109
+was sollte dann raus kommen im plus 1mal
+
+2340
+01:15:30,109 --> 01:15:30,119
+
+
+
+2341
+01:15:30,119 --> 01:15:35,549
+m plus zwei halbe also das ist das was
+
+2342
+01:15:35,549 --> 01:15:35,559
+
+
+
+2343
+01:15:35,559 --> 01:15:39,059
+mir jetzt erst einmal zeigen müssen und
+
+2344
+01:15:39,059 --> 01:15:39,069
+
+
+
+2345
+01:15:39,069 --> 01:15:41,149
+ihnen sozusagen diesen
+
+2346
+01:15:41,149 --> 01:15:41,159
+
+
+
+2347
+01:15:41,159 --> 01:15:45,020
+induktionsschleife schluss durchzuziehen
+
+2348
+01:15:45,020 --> 01:15:45,030
+
+
+
+2349
+01:15:45,030 --> 01:15:47,699
+also das ist wiederum unsere induktions
+
+2350
+01:15:47,699 --> 01:15:47,709
+
+
+
+2351
+01:15:47,709 --> 01:15:51,959
+voraussetzung gut was du meinst da sind
+
+2352
+01:15:51,959 --> 01:15:51,969
+
+
+
+2353
+01:15:51,969 --> 01:15:52,949
+bevor ich würde mal sagen wir fangen
+
+2354
+01:15:52,949 --> 01:15:52,959
+
+
+
+2355
+01:15:52,959 --> 01:16:03,989
+einfach mal bei dieser summe an gut was
+
+2356
+01:16:03,989 --> 01:16:03,999
+
+
+
+2357
+01:16:03,999 --> 01:16:05,669
+ich dieses schreibe ich vielleicht nur
+
+2358
+01:16:05,669 --> 01:16:05,679
+
+
+
+2359
+01:16:05,679 --> 01:16:06,479
+langsam hin
+
+2360
+01:16:06,479 --> 01:16:06,489
+
+
+
+2361
+01:16:06,489 --> 01:16:09,540
+das ist nichts anderes wie 1+2 plus und
+
+2362
+01:16:09,540 --> 01:16:09,550
+
+
+
+2363
+01:16:09,550 --> 01:16:12,989
+das mache die lang bis sie bei + 1
+
+2364
+01:16:12,989 --> 01:16:12,999
+
+
+
+2365
+01:16:12,999 --> 01:16:17,849
+betritt ich zu mir geht bis 11 kann ich
+
+2366
+01:16:17,849 --> 01:16:17,859
+
+
+
+2367
+01:16:17,859 --> 01:16:19,409
+es aber eigentlich ein bisserl ziel ist
+
+2368
+01:16:19,409 --> 01:16:19,419
+
+
+
+2369
+01:16:19,419 --> 01:16:21,659
+natürlich immer beim induktions schrieb
+
+2370
+01:16:21,659 --> 01:16:21,669
+
+
+
+2371
+01:16:21,669 --> 01:16:23,189
+das sieht es irgendwie so unser form
+
+2372
+01:16:23,189 --> 01:16:23,199
+
+
+
+2373
+01:16:23,199 --> 01:16:24,869
+dass sie die infusions voraussetzung
+
+2374
+01:16:24,869 --> 01:16:24,879
+
+
+
+2375
+01:16:24,879 --> 01:16:28,139
+verwenden kann jetzt die induktion
+
+2376
+01:16:28,139 --> 01:16:28,149
+
+
+
+2377
+01:16:28,149 --> 01:16:31,069
+voraussetzung haben wir für angegeben
+
+2378
+01:16:31,069 --> 01:16:31,079
+
+
+
+2379
+01:16:31,079 --> 01:16:33,359
+heißt was sie eigentlich machen kann ist
+
+2380
+01:16:33,359 --> 01:16:33,369
+
+
+
+2381
+01:16:33,369 --> 01:16:36,299
+kann folgendes sagen wir nehmen einfach
+
+2382
+01:16:36,299 --> 01:16:36,309
+
+
+
+2383
+01:16:36,309 --> 01:16:42,589
+jetzt da die ersten nds vielleicht
+
+2384
+01:16:42,589 --> 01:16:42,599
+
+
+
+2385
+01:16:42,599 --> 01:16:47,639
+geschickten schreiben und zwar schreibe
+
+2386
+01:16:47,639 --> 01:16:47,649
+
+
+
+2387
+01:16:47,649 --> 01:16:49,559
+jetzt das vorletzte also das geht
+
+2388
+01:16:49,559 --> 01:16:49,569
+
+
+
+2389
+01:16:49,569 --> 01:16:52,729
++ 1 und dann ist dieser letzte
+
+2390
+01:16:52,729 --> 01:16:52,739
+
+
+
+2391
+01:16:52,739 --> 01:16:56,399
+formations wertes + m + 1 aber ich
+
+2392
+01:16:56,399 --> 01:16:56,409
+
+
+
+2393
+01:16:56,409 --> 01:16:59,999
+glaube das war denkt ist unklar
+
+2394
+01:17:02,440 --> NaN:NaN:NaN,NaN
+
+
+
+2395
+01:17:02,450 --> 01:17:04,660
+und was macht jetzt was machen jetzt in
+
+2396
+01:17:04,660 --> 01:17:04,670
+
+
+
+2397
+01:17:04,670 --> 01:17:08,170
+ihm sozusagen einfach meine ersten em-
+
+2398
+01:17:08,170 --> 01:17:08,180
+
+
+
+2399
+01:17:08,180 --> 01:17:11,740
+und liter schreibt es wiederum soll
+
+2400
+01:17:11,740 --> 01:17:11,750
+
+
+
+2401
+01:17:11,750 --> 01:17:14,560
+somit hin
+
+2402
+01:17:16,170 --> NaN:NaN:NaN,NaN
+
+
+
+2403
+01:17:16,180 --> 01:17:19,150
+ja und das letzte was muss man mal
+
+2404
+01:17:19,150 --> 01:17:19,160
+
+
+
+2405
+01:17:19,160 --> 01:17:22,510
+derweil um darüber zu schreiben das ist
+
+2406
+01:17:22,510 --> 01:17:22,520
+
+
+
+2407
+01:17:22,520 --> 01:17:30,280
++ m + 1 gut was kann ich jetzt machen
+
+2408
+01:17:30,810 --> NaN:NaN:NaN,NaN
+
+
+
+2409
+01:17:30,820 --> 01:17:33,190
+sie jetzt und deswegen haben das so
+
+2410
+01:17:33,190 --> 01:17:33,200
+
+
+
+2411
+01:17:33,200 --> 01:17:34,900
+ungefähr das meine ich diese induktions
+
+2412
+01:17:34,900 --> 01:17:34,910
+
+
+
+2413
+01:17:34,910 --> 01:17:37,210
+voraussetzung verwenden dürfen wir
+
+2414
+01:17:37,210 --> 01:17:37,220
+
+
+
+2415
+01:17:37,220 --> 01:17:39,130
+müssen jetzt zeigen dass das für die für
+
+2416
+01:17:39,130 --> 01:17:39,140
+
+
+
+2417
+01:17:39,140 --> 01:17:41,590
+m + 1 war es unter der voraussetzung
+
+2418
+01:17:41,590 --> 01:17:41,600
+
+
+
+2419
+01:17:41,600 --> 01:17:45,400
+dass es für einstimmt das heißt mit
+
+2420
+01:17:45,400 --> 01:17:45,410
+
+
+
+2421
+01:17:45,410 --> 01:17:46,780
+durchschnitts annehmen dass es für eine
+
+2422
+01:17:46,780 --> 01:17:46,790
+
+
+
+2423
+01:17:46,790 --> 01:17:49,510
+stimme leiht verwendet welche induktions
+
+2424
+01:17:49,510 --> 01:17:49,520
+
+
+
+2425
+01:17:49,520 --> 01:17:52,060
+voraussetzung und sagen das ist nichts
+
+2426
+01:17:52,060 --> 01:17:52,070
+
+
+
+2427
+01:17:52,070 --> 01:17:59,980
+anderes wie einmal m + 1 halbe jetzt
+
+2428
+01:17:59,980 --> 01:17:59,990
+
+
+
+2429
+01:17:59,990 --> 01:18:03,700
+muss jeder nur das m + 1 von vorher dazu
+
+2430
+01:18:03,700 --> 01:18:03,710
+
+
+
+2431
+01:18:03,710 --> 01:18:07,390
+zählen guter letzt ist eigentlich immer
+
+2432
+01:18:07,390 --> 01:18:07,400
+
+
+
+2433
+01:18:07,400 --> 01:18:09,880
+viel mühe machen jetzt muss ich das
+
+2434
+01:18:09,880 --> 01:18:09,890
+
+
+
+2435
+01:18:09,890 --> 01:18:12,640
+ganze eigentlich nur mehr auf gemeinsame
+
+2436
+01:18:12,640 --> 01:18:12,650
+
+
+
+2437
+01:18:12,650 --> 01:18:15,160
+nenner bringen
+
+2438
+01:18:15,600 --> NaN:NaN:NaN,NaN
+
+
+
+2439
+01:18:15,610 --> 01:18:21,100
+also das heißt ergebnisse zusammenfassen
+
+2440
+01:18:25,140 --> NaN:NaN:NaN,NaN
+
+
+
+2441
+01:18:25,150 --> 01:18:32,380
+das heißt hätte sowas wie plus 2mal 5 1
+
+2442
+01:18:32,490 --> NaN:NaN:NaN,NaN
+
+
+
+2443
+01:18:32,500 --> 01:18:35,860
+und jetzt was tut man es muss ich das
+
+2444
+01:18:35,860 --> 01:18:35,870
+
+
+
+2445
+01:18:35,870 --> 01:18:37,380
+ganze eigentlich nur mehr herausheben
+
+2446
+01:18:37,380 --> 01:18:37,390
+
+
+
+2447
+01:18:37,390 --> 01:18:39,700
+ich kann mir diese cent plus 1
+
+2448
+01:18:39,700 --> 01:18:39,710
+
+
+
+2449
+01:18:39,710 --> 01:18:45,180
+herausheben und dann bleibt ein plus 2
+
+2450
+01:18:45,180 --> 01:18:45,190
+
+
+
+2451
+01:18:45,190 --> 01:18:51,550
+mal im plus 1 halbe übrig das heißt wenn
+
+2452
+01:18:51,550 --> 01:18:51,560
+
+
+
+2453
+01:18:51,560 --> 01:18:55,870
+man es einmal überprüfen was man
+
+2454
+01:18:55,870 --> 01:18:55,880
+
+
+
+2455
+01:18:55,880 --> 01:18:58,150
+eigentlich zeigen wollten war genau das
+
+2456
+01:18:58,150 --> 01:18:58,160
+
+
+
+2457
+01:18:58,160 --> 01:19:00,220
+was wir wollten sie aus diese aussage
+
+2458
+01:19:00,220 --> 01:19:00,230
+
+
+
+2459
+01:19:00,230 --> 01:19:04,930
+für m + 1 zeigen und damit sind wir
+
+2460
+01:19:04,930 --> 01:19:04,940
+
+
+
+2461
+01:19:04,940 --> 01:19:07,260
+gerade fertig und damit ist sozusagen
+
+2462
+01:19:07,260 --> 01:19:07,270
+
+
+
+2463
+01:19:07,270 --> 01:19:09,729
+der induktion schritt ist jetzt eben
+
+2464
+01:19:09,729 --> 01:19:09,739
+
+
+
+2465
+01:19:09,739 --> 01:19:12,370
+durchgeführt
+
+2466
+01:19:18,190 --> NaN:NaN:NaN,NaN
+
+
+
+2467
+01:19:18,200 --> 01:19:28,790
+induktion schritt ist gezeigt damit gut
+
+2468
+01:19:28,790 --> 01:19:28,800
+
+
+
+2469
+01:19:28,800 --> 01:19:31,400
+dass vielleicht mal kurz zu wiederholen
+
+2470
+01:19:31,400 --> 01:19:31,410
+
+
+
+2471
+01:19:31,410 --> 01:19:35,120
+wie das alles geht was haben sie gemacht
+
+2472
+01:19:35,120 --> 01:19:35,130
+
+
+
+2473
+01:19:35,130 --> 01:19:36,890
+als es als erstes zeigt wie man
+
+2474
+01:19:36,890 --> 01:19:36,900
+
+
+
+2475
+01:19:36,900 --> 01:19:38,900
+induktions anfang in unserem fall zeigen
+
+2476
+01:19:38,900 --> 01:19:38,910
+
+
+
+2477
+01:19:38,910 --> 01:19:41,750
+wir die aussage für ende gleich eins gut
+
+2478
+01:19:41,750 --> 01:19:41,760
+
+
+
+2479
+01:19:41,760 --> 01:19:44,780
+summe wenn ihr einst zum über ein sieht
+
+2480
+01:19:44,780 --> 01:19:44,790
+
+
+
+2481
+01:19:44,790 --> 01:19:46,880
+einfach eins ist gleich wie einmal zwei
+
+2482
+01:19:46,880 --> 01:19:46,890
+
+
+
+2483
+01:19:46,890 --> 01:19:49,820
+halbe und dann induktions schritt jetzt
+
+2484
+01:19:49,820 --> 01:19:49,830
+
+
+
+2485
+01:19:49,830 --> 01:19:51,650
+muss ich diese aussage für beliebige
+
+2486
+01:19:51,650 --> 01:19:51,660
+
+
+
+2487
+01:19:51,660 --> 01:19:53,480
+cent also niemals beliebig ist aber fix
+
+2488
+01:19:53,480 --> 01:19:53,490
+
+
+
+2489
+01:19:53,490 --> 01:19:56,570
+sn sagt die kirche geführt es sich das
+
+2490
+01:19:56,570 --> 01:19:56,580
+
+
+
+2491
+01:19:56,580 --> 01:19:58,430
+einmal gemacht haben gesagt 'für die
+
+2492
+01:19:58,430 --> 01:19:58,440
+
+
+
+2493
+01:19:58,440 --> 01:20:00,560
+summe über k s bis endlich gleich einmal
+
+2494
+01:20:00,560 --> 01:20:00,570
+
+
+
+2495
+01:20:00,570 --> 01:20:02,570
+11 halbe nehmen diese induktions
+
+2496
+01:20:02,570 --> 01:20:02,580
+
+
+
+2497
+01:20:02,580 --> 01:20:05,090
+voraussetzung an und zeigen damit den
+
+2498
+01:20:05,090 --> 01:20:05,100
+
+
+
+2499
+01:20:05,100 --> 01:20:06,770
+schritt das heißt wir müssen diese
+
+2500
+01:20:06,770 --> 01:20:06,780
+
+
+
+2501
+01:20:06,780 --> 01:20:10,100
+aussage für ein plus eins zeigen haben
+
+2502
+01:20:10,100 --> 01:20:10,110
+
+
+
+2503
+01:20:10,110 --> 01:20:12,170
+in dem feld machten diese summe haben
+
+2504
+01:20:12,170 --> 01:20:12,180
+
+
+
+2505
+01:20:12,180 --> 01:20:14,150
+einfache prinzip den letzten teil dieser
+
+2506
+01:20:14,150 --> 01:20:14,160
+
+
+
+2507
+01:20:14,160 --> 01:20:16,190
+summe abgezweigt als wir gesagt jetzt
+
+2508
+01:20:16,190 --> 01:20:16,200
+
+
+
+2509
+01:20:16,200 --> 01:20:18,680
+lassen wir die summe bis ende jahr muss
+
+2510
+01:20:18,680 --> 01:20:18,690
+
+
+
+2511
+01:20:18,690 --> 01:20:20,690
+man dafür halten hinten + m + 1
+
+2512
+01:20:20,690 --> 01:20:20,700
+
+
+
+2513
+01:20:20,700 --> 01:20:24,380
+schreiben verwenden dann die induktions
+
+2514
+01:20:24,380 --> 01:20:24,390
+
+
+
+2515
+01:20:24,390 --> 01:20:27,050
+voraussetzung war mir nach voraussetzung
+
+2516
+01:20:27,050 --> 01:20:27,060
+
+
+
+2517
+01:20:27,060 --> 01:20:28,820
+wissen wie man diese summe beim
+
+2518
+01:20:28,820 --> 01:20:28,830
+
+
+
+2519
+01:20:28,830 --> 01:20:31,580
+umschreiben können in einmal 11 halbe
+
+2520
+01:20:31,580 --> 01:20:31,590
+
+
+
+2521
+01:20:31,590 --> 01:20:33,230
+und danach einmal das ganze nur mit
+
+2522
+01:20:33,230 --> 01:20:33,240
+
+
+
+2523
+01:20:33,240 --> 01:20:35,300
+zusammengefasst und sind nicht genau
+
+2524
+01:20:35,300 --> 01:20:35,310
+
+
+
+2525
+01:20:35,310 --> 01:20:38,840
+also auf diese aussage dass wir
+
+2526
+01:20:38,840 --> 01:20:38,850
+
+
+
+2527
+01:20:38,850 --> 01:20:42,050
+sozusagen die aussage 11 kommen die man
+
+2528
+01:20:42,050 --> 01:20:42,060
+
+
+
+2529
+01:20:42,060 --> 01:20:44,540
+dann damit bewiesen hätten am induktions
+
+2530
+01:20:44,540 --> 01:20:44,550
+
+
+
+2531
+01:20:44,550 --> 01:20:48,980
+anfang und schluss gezeigt und damit
+
+2532
+01:20:48,980 --> 01:20:48,990
+
+
+
+2533
+01:20:48,990 --> 01:20:50,060
+haben wir eigentlich bereits mit
+
+2534
+01:20:50,060 --> 01:20:50,070
+
+
+
+2535
+01:20:50,070 --> 01:20:53,930
+vollständige induktion da alles bewiesen
+
+2536
+01:20:55,450 --> NaN:NaN:NaN,NaN
+
+
+
+2537
+01:20:55,460 --> 01:20:58,450
+das prinzip ist eigentlich ja sehr
+
+2538
+01:20:58,450 --> 01:20:58,460
+
+
+
+2539
+01:20:58,460 --> 01:21:02,770
+verbreitet denke das wird sich im
+
+2540
+01:21:02,770 --> 01:21:02,780
+
+
+
+2541
+01:21:02,780 --> 01:21:05,620
+studium öfters im studium läuft es
+
+2542
+01:21:05,620 --> 01:21:05,630
+
+
+
+2543
+01:21:05,630 --> 01:21:07,050
+begegnen
+
+2544
+01:21:07,050 --> 01:21:07,060
+
+
+
+2545
+01:21:07,060 --> 01:21:09,370
+klassisches beispiel nehmen beweis
+
+2546
+01:21:09,370 --> 01:21:09,380
+
+
+
+2547
+01:21:09,380 --> 01:21:11,950
+solche summen formeln man kann man zum
+
+2548
+01:21:11,950 --> 01:21:11,960
+
+
+
+2549
+01:21:11,960 --> 01:21:14,950
+beispiel anstatt kann man quadrat kag
+
+2550
+01:21:14,950 --> 01:21:14,960
+
+
+
+2551
+01:21:14,960 --> 01:21:16,750
+auch für solche situationen sich
+
+2552
+01:21:16,750 --> 01:21:16,760
+
+
+
+2553
+01:21:16,760 --> 01:21:19,300
+anschauen gibt es viele anwendungen von
+
+2554
+01:21:19,300 --> 01:21:19,310
+
+
+
+2555
+01:21:19,310 --> 01:21:22,240
+dieser vollständig zionist wichtiges
+
+2556
+01:21:22,240 --> 01:21:22,250
+
+
+
+2557
+01:21:22,250 --> 01:21:25,690
+prinzip und im nächsten kapitel kommt es
+
+2558
+01:21:25,690 --> 01:21:25,700
+
+
+
+2559
+01:21:25,700 --> 01:21:27,970
+normal vor und zwar beim sogenannten
+
+2560
+01:21:27,970 --> 01:21:27,980
+
+
+
+2561
+01:21:27,980 --> 01:21:35,640
+pino mission lehrsatz glaube das ist
+
+2562
+01:21:35,640 --> 01:21:35,650
+
+
+
+2563
+01:21:35,650 --> 01:21:37,660
+weiß ich gar nicht was das jetzt für
+
+2564
+01:21:37,660 --> 01:21:37,670
+
+
+
+2565
+01:21:37,670 --> 01:21:48,910
+ziffer hat glaub 141 damit vermutlich
+
+2566
+01:21:48,910 --> 01:21:48,920
+
+
+
+2567
+01:21:48,920 --> 01:21:52,300
+heute darf gerade einmal kurz motivieren
+
+2568
+01:21:52,300 --> 01:21:52,310
+
+
+
+2569
+01:21:52,310 --> 01:21:59,050
+wie man das was was da der nächste zeit
+
+2570
+01:21:59,050 --> 01:21:59,060
+
+
+
+2571
+01:21:59,060 --> 01:22:03,670
+passiert vielleicht definition war
+
+2572
+01:22:03,670 --> 01:22:03,680
+
+
+
+2573
+01:22:03,680 --> 01:22:05,770
+schreibweise eigentlich für
+
+2574
+01:22:05,770 --> 01:22:05,780
+
+
+
+2575
+01:22:05,780 --> 01:22:12,940
+experimentell und ein element m.de
+
+2576
+01:22:12,940 --> 01:22:12,950
+
+
+
+2577
+01:22:12,950 --> 01:22:17,080
+phoenix denke dass kennen sich aus der
+
+2578
+01:22:17,080 --> 01:22:17,090
+
+
+
+2579
+01:22:17,090 --> 01:22:20,380
+schule als x-mal ex und das ganze so zu
+
+2580
+01:22:20,380 --> 01:22:20,390
+
+
+
+2581
+01:22:20,390 --> 01:22:25,120
+sagen das haben jetzt einmal als produkt
+
+2582
+01:22:25,120 --> 01:22:25,130
+
+
+
+2583
+01:22:25,130 --> 01:22:26,590
+schreibweise kann ich das ganze ein
+
+2584
+01:22:26,590 --> 01:22:26,600
+
+
+
+2585
+01:22:26,600 --> 01:22:30,670
+schreiben zum beispiel als k ist gleich
+
+2586
+01:22:30,670 --> 01:22:30,680
+
+
+
+2587
+01:22:30,680 --> 01:22:32,400
+1 bis 1
+
+2588
+01:22:32,400 --> 01:22:32,410
+
+
+
+2589
+01:22:32,410 --> 01:22:35,140
+also da kommt sozusagen das kommt gar
+
+2590
+01:22:35,140 --> 01:22:35,150
+
+
+
+2591
+01:22:35,150 --> 01:22:38,200
+nicht in den einzelnen faktoren vor
+
+2592
+01:22:38,200 --> 01:22:38,210
+
+
+
+2593
+01:22:38,210 --> 01:22:46,000
+so lange wollte ich einmal mit sich
+
+2594
+01:22:46,000 --> 01:22:46,010
+
+
+
+2595
+01:22:46,010 --> 01:22:48,850
+selber wiederum die frage wie wir uns
+
+2596
+01:22:48,850 --> 01:22:48,860
+
+
+
+2597
+01:22:48,860 --> 01:22:52,420
+natürlich auch 0 definieren
+
+2598
+01:22:52,900 --> NaN:NaN:NaN,NaN
+
+
+
+2599
+01:22:52,910 --> 01:22:54,850
+kann man natürlich wieder auf leere
+
+2600
+01:22:54,850 --> 01:22:54,860
+
+
+
+2601
+01:22:54,860 --> 01:22:56,290
+produkt zurückführen deswegen kann ich
+
+2602
+01:22:56,290 --> 01:22:56,300
+
+
+
+2603
+01:22:56,300 --> 01:22:57,760
+sagen ich such 0
+
+2604
+01:22:57,760 --> 01:22:57,770
+
+
+
+2605
+01:22:57,770 --> 01:23:00,880
+die vier als einst als man es ihr sitz
+
+2606
+01:23:00,880 --> 01:23:00,890
+
+
+
+2607
+01:23:00,890 --> 01:23:03,760
+in der definition natürlich zahlen drin
+
+2608
+01:23:03,760 --> 01:23:03,770
+
+
+
+2609
+01:23:03,770 --> 01:23:07,450
+aber geradezu zur definition
+
+2610
+01:23:22,980 --> NaN:NaN:NaN,NaN
+
+
+
+2611
+01:23:22,990 --> 01:23:32,550
+bitte wo nach weil ich aber ist gleich
+
+2612
+01:23:32,550 --> 01:23:32,560
+
+
+
+2613
+01:23:32,560 --> 01:23:35,320
+xrx x iks müsste sie eigentlich das
+
+2614
+01:23:35,320 --> 01:23:35,330
+
+
+
+2615
+01:23:35,330 --> 01:23:41,580
+ändert sich nichts sie könnten auch
+
+2616
+01:23:41,580 --> 01:23:41,590
+
+
+
+2617
+01:23:41,590 --> 01:23:44,680
+alpha ist ein schreiben das ist es kommt
+
+2618
+01:23:44,680 --> 01:23:44,690
+
+
+
+2619
+01:23:44,690 --> 01:23:46,420
+es kommt sozusagen da in dem in den
+
+2620
+01:23:46,420 --> 01:23:46,430
+
+
+
+2621
+01:23:46,430 --> 01:23:49,030
+faktoren kommt es kann immer vor weil
+
+2622
+01:23:49,030 --> 01:23:49,040
+
+
+
+2623
+01:23:49,040 --> 01:23:56,050
+das immer gleiche faktor ist oder ok ok
+
+2624
+01:23:56,050 --> 01:23:56,060
+
+
+
+2625
+01:23:56,060 --> 01:23:57,490
+dann darf ich gerade kurz mit der
+
+2626
+01:23:57,490 --> 01:23:57,500
+
+
+
+2627
+01:23:57,500 --> 01:23:59,590
+motivation für pino mission lehrsatz
+
+2628
+01:23:59,590 --> 01:23:59,600
+
+
+
+2629
+01:23:59,600 --> 01:24:03,090
+staaten zwar wenn wir jetzt zwei zahlen
+
+2630
+01:24:03,090 --> 01:24:03,100
+
+
+
+2631
+01:24:03,100 --> 01:24:09,220
+xy lh dann ja man kennt das vielleicht
+
+2632
+01:24:09,220 --> 01:24:09,230
+
+
+
+2633
+01:24:09,230 --> 01:24:11,440
+aus der schule dass man immer so zur
+
+2634
+01:24:11,440 --> 01:24:11,450
+
+
+
+2635
+01:24:11,450 --> 01:24:14,410
+klammer ausdrücke hat also ein klassiker
+
+2636
+01:24:14,410 --> 01:24:14,420
+
+
+
+2637
+01:24:14,420 --> 01:24:17,170
+wie so dass ich so was wie xy zum
+
+2638
+01:24:17,170 --> 01:24:17,180
+
+
+
+2639
+01:24:17,180 --> 01:24:19,660
+quadrat hat haben uns mal anders dabei
+
+2640
+01:24:19,660 --> 01:24:19,670
+
+
+
+2641
+01:24:19,670 --> 01:24:24,280
+hoch 0 hoch 12 passiert 70 80 auf
+
+2642
+01:24:24,280 --> 01:24:24,290
+
+
+
+2643
+01:24:24,290 --> 01:24:31,450
+unserer definition ist es 117 hoch 1 ist
+
+2644
+01:24:31,450 --> 01:24:31,460
+
+
+
+2645
+01:24:31,460 --> 01:24:34,830
+einfach xy
+
+2646
+01:24:34,830 --> 01:24:34,840
+
+
+
+2647
+01:24:34,840 --> 01:24:37,270
+und ich schreibe das jetzt gleich hin
+
+2648
+01:24:37,270 --> 01:24:37,280
+
+
+
+2649
+01:24:37,280 --> 01:24:43,380
+also einmalig plus 1 x y y zum quadrat
+
+2650
+01:24:43,380 --> 01:24:43,390
+
+
+
+2651
+01:24:43,390 --> 01:24:45,700
+kennen sich die meisten an oder euch
+
+2652
+01:24:45,700 --> 01:24:45,710
+
+
+
+2653
+01:24:45,710 --> 01:24:48,220
+alle
+
+2654
+01:24:48,450 --> NaN:NaN:NaN,NaN
+
+
+
+2655
+01:24:48,460 --> 01:24:54,070
+das ist das quadrat plus zweimal xy + y
+
+2656
+01:24:54,070 --> 01:24:54,080
+
+
+
+2657
+01:24:54,080 --> 01:24:56,860
+quadrat schreibt es wieder mal so mit
+
+2658
+01:24:56,860 --> 01:24:56,870
+
+
+
+2659
+01:24:56,870 --> 01:24:59,280
+dem einsatz
+
+2660
+01:24:59,280 --> 01:24:59,290
+
+
+
+2661
+01:24:59,290 --> 01:25:01,030
+das kann nicht in gewisser weise
+
+2662
+01:25:01,030 --> 01:25:01,040
+
+
+
+2663
+01:25:01,040 --> 01:25:02,160
+fortführen
+
+2664
+01:25:02,160 --> 01:25:02,170
+
+
+
+2665
+01:25:02,170 --> 01:25:06,520
+wer weiß wie es für drei ausschaut
+
+2666
+01:25:10,400 --> NaN:NaN:NaN,NaN
+
+
+
+2667
+01:25:10,410 --> 01:25:17,810
+links hoch 3 plus drei quadrate psion +3
+
+2668
+01:25:17,810 --> 01:25:17,820
+
+
+
+2669
+01:25:17,820 --> 01:25:22,290
+xy quadrat + y noch drei wiederum kann
+
+2670
+01:25:22,290 --> 01:25:22,300
+
+
+
+2671
+01:25:22,300 --> 01:25:24,120
+man sich da vorstellen da steht so ein
+
+2672
+01:25:24,120 --> 01:25:24,130
+
+
+
+2673
+01:25:24,130 --> 01:25:24,750
+sie davor
+
+2674
+01:25:24,750 --> 01:25:24,760
+
+
+
+2675
+01:25:24,760 --> 01:25:26,970
+dort steht hat drei er davor durch den 1
+
+2676
+01:25:26,970 --> 01:25:26,980
+
+
+
+2677
+01:25:26,980 --> 01:25:39,770
+davor habe ich zu hässlich also das sei
+
+2678
+01:25:39,770 --> 01:25:39,780
+
+
+
+2679
+01:25:39,780 --> 01:25:43,110
+einmal ins noch drei +3 exil plus 3 17
+
+2680
+01:25:43,110 --> 01:25:43,120
+
+
+
+2681
+01:25:43,120 --> 01:25:48,210
+uhr kurs ii lawn hoch drei heißen und
+
+2682
+01:25:48,210 --> 01:25:48,220
+
+
+
+2683
+01:25:48,220 --> 01:25:49,500
+die frage ist jetzt natürlich nur
+
+2684
+01:25:49,500 --> 01:25:49,510
+
+
+
+2685
+01:25:49,510 --> 01:25:53,250
+weitermachen also bei explosion noch 4,9
+
+2686
+01:25:53,250 --> 01:25:53,260
+
+
+
+2687
+01:25:53,260 --> 01:25:56,700
+1 4641 als zahlen vor und die frage wird
+
+2688
+01:25:56,700 --> 01:25:56,710
+
+
+
+2689
+01:25:56,710 --> 01:25:57,770
+jetzt sein jetzt dann im nächsten
+
+2690
+01:25:57,770 --> 01:25:57,780
+
+
+
+2691
+01:25:57,780 --> 01:26:00,860
+vorlesung stunden abgehandelt wird
+
+2692
+01:26:00,860 --> 01:26:00,870
+
+
+
+2693
+01:26:00,870 --> 01:26:03,980
+wie kommen eigentlich auf diese zahlen
+
+2694
+01:26:03,980 --> 01:26:03,990
+
+
+
+2695
+01:26:03,990 --> 01:26:06,720
+und wie kann jetzt vielleicht das ganze
+
+2696
+01:26:06,720 --> 01:26:06,730
+
+
+
+2697
+01:26:06,730 --> 01:26:07,370
+bestimmen
+
+2698
+01:26:07,370 --> 01:26:07,380
+
+
+
+2699
+01:26:07,380 --> 01:26:11,940
+wenn da exil on hoch entsteht und an
+
+2700
+01:26:11,940 --> 01:26:11,950
+
+
+
+2701
+01:26:11,950 --> 01:26:13,560
+deren stelle sieht man schon dass wird
+
+2702
+01:26:13,560 --> 01:26:13,570
+
+
+
+2703
+01:26:13,570 --> 01:26:14,970
+wieder auf vollständig induktion
+
+2704
+01:26:14,970 --> 01:26:14,980
+
+
+
+2705
+01:26:14,980 --> 01:26:18,000
+zurückführen mit dem man es dann zu
+
+2706
+01:26:18,000 --> 01:26:18,010
+
+
+
+2707
+01:26:18,010 --> 01:26:19,130
+beweisen kann
+
+2708
+01:26:19,130 --> 01:26:19,140
+
+
+
+2709
+01:26:19,140 --> 01:26:22,140
+dankeschön

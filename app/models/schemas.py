@@ -21,9 +21,14 @@ class SingleWordSegmentSchema(TypedDict):
 class IngestRequest(BaseModel):
     lesson_id: str
 
+class SearchFilters(BaseModel):
+    whitelist_lecture_ids: Optional[List[int]] = None
+    whitelist_lesson_ids: Optional[List[int]] = None
+    exclude_lesson_ids: Optional[List[int]] = None
+
 class SearchRequest(BaseModel):
     query: str
-    filters: Optional[dict] = None
+    filters: SearchFilters
 
 class Chunk(SQLModel):
     text: str

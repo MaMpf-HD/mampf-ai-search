@@ -1,11 +1,11 @@
 import logging
-from typing import List, Tuple
+from typing import List, Tuple, Optional
 import langdetect
-from sqlalchemy import select, func, CTE
+from sqlalchemy import select, func, CTE, or_
 from sqlmodel import Session
 from openai import OpenAI
 
-from app.models.schemas import ChunkDB, ChunkSearchResult, ChunkSearchResult, Lesson
+from app.models.schemas import ChunkDB, ChunkSearchResult, Lesson, Lecture, SearchFilters
 from app.services.reranking import score_relevance
 from app.core.config import get_settings
 
@@ -38,29 +38,57 @@ def _get_embedding(client: OpenAI, text: str) -> List[float]:
     return response.data[0].embedding
 
 
-def _build_vector_search_cte(query_vector: List[float], limit: int) -> CTE:
+def _apply_db_filters(query, filters: SearchFilters):
+    query = query.join(Lesson, Lesson.id == ChunkDB.lesson_id)
+    
+    if filters.whitelist_lecture_ids:
+        query = query.join(Lecture, Lecture.id == Lesson.lecture_id)
+        
+    inclusions = []
+    if filters.whitelist_lecture_ids:
+        inclusions.append(Lecture.rails_id.in_(filters.whitelist_lecture_ids))
+    if filters.whitelist_lesson_ids:
+        inclusions.append(Lesson.rails_id.in_(filters.whitelist_lesson_ids))
+        
+    if inclusions:
+        query = query.where(or_(*inclusions))
+        
+    if filters.exclude_lesson_ids:
+        query = query.where(Lesson.rails_id.not_in(filters.exclude_lesson_ids))
+        
+    return query
+
+
+def _build_vector_search_cte(query_vector: List[float], limit: int, filters: SearchFilters) -> CTE:
     vector_distance = ChunkDB.vector.cosine_distance(query_vector)
+    query = select(
+        ChunkDB.id, 
+        func.rank().over(order_by=vector_distance).label("rank")
+    )
+    
+    query = _apply_db_filters(query, filters)
+        
     return (
-        select(
-            ChunkDB.id, 
-            func.rank().over(order_by=vector_distance).label("rank")
-        )
+        query
         .order_by(vector_distance)
         .limit(limit)
         .cte("vector_search")
     )
 
 
-def _build_fts_search_cte(query_text: str, language: str, limit: int) -> CTE:
+def _build_fts_search_cte(query_text: str, language: str, limit: int, filters: SearchFilters) -> CTE:
     query_text_ts = func.websearch_to_tsquery(language, query_text)
     fts_rank = func.ts_rank_cd(ChunkDB.text_searchable, query_text_ts)
     
+    query = select(
+        ChunkDB.id,
+        func.rank().over(order_by=fts_rank.desc()).label("rank")
+    ).where(ChunkDB.text_searchable.op('@@')(query_text_ts))
+    
+    query = _apply_db_filters(query, filters)
+        
     return (
-        select(
-            ChunkDB.id,
-            func.rank().over(order_by=fts_rank.desc()).label("rank")
-        )
-        .where(ChunkDB.text_searchable.op('@@')(query_text_ts))
+        query
         .order_by(fts_rank.desc())
         .limit(limit)
         .cte("fts_search")
@@ -94,10 +122,15 @@ def hybrid_search(
     session: Session,
     query_text: str,
     embedding_client: OpenAI,
+    filters: SearchFilters,
     top_k: int = 10,
     rrf_k: int = 60
 ) -> List[ChunkSearchResult]:
     
+    if not filters.whitelist_lecture_ids and not filters.whitelist_lesson_ids:
+        logger.warning("Search request blocked, because no filters were provided.")
+        return []
+        
     language = detect_pg_language(query_text)
     logger.info(f"Detected language for search: {language}")
     query_vector = _get_embedding(embedding_client, query_text)
@@ -107,8 +140,8 @@ def hybrid_search(
     # If we would have only retrieved k chunks for each individual step this match would have been lost.
     limit = top_k * 2 
 
-    vector_cte = _build_vector_search_cte(query_vector, limit)
-    fts_cte = _build_fts_search_cte(query_text, language, limit)
+    vector_cte = _build_vector_search_cte(query_vector, limit, filters)
+    fts_cte = _build_fts_search_cte(query_text, language, limit, filters)
     rrf_cte = _build_rrf_cte(vector_cte, fts_cte, rrf_k, top_k)
 
     final_query = (
