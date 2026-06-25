@@ -132,8 +132,8 @@ def hybrid_search(
     rrf_k: int = 60
 ) -> List[ChunkSearchResult]:
     
-    if not filters.whitelist_lecture_ids and not filters.whitelist_lesson_ids and not filters.whitelist_media_ids:
-        logger.warning("Search request blocked, because no filters were provided.")
+    if not (filters.whitelist_lecture_ids or filters.whitelist_lesson_ids):
+        logger.warning("Search request blocked, because no whitelist was provided.")
         return []
         
     language = detect_pg_language(query_text)
@@ -155,7 +155,9 @@ def hybrid_search(
             ChunkDB.id,
             ChunkDB.index.label("chunk_index"), 
             ChunkDB.text, 
-            Media.rails_id.label("media_rails_id")
+            Media.rails_id.label("media_rails_id"),
+            ChunkDB.start,
+            ChunkDB.end,
         )
         .join(ChunkDB, ChunkDB.id == rrf_cte.c.id)
         .join(Media, Media.id == ChunkDB.media_id)
@@ -168,6 +170,8 @@ def hybrid_search(
         ChunkSearchResult(
             chunk_id=r.id,
             media_rails_id=r.media_rails_id,
+            start_time=r.start,
+            end_time=r.end,
             chunk_index=r.chunk_index,
             text=r.text,
             rrf_score=r.rrf_score

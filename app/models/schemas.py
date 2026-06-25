@@ -62,6 +62,8 @@ class ChunkDB(ChunkWithEmbedding, table=True):
 class ChunkSearchResult(BaseModel):
     chunk_id: int
     media_rails_id: int
+    start_time: float
+    end_time: float
     chunk_index: int
     text: str
     rrf_score: float
