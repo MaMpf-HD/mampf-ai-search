@@ -37,7 +37,7 @@ def get_whisper_model() -> FasterWhisperPipeline:
 
 
 @cache_during_dev(cache_dir= "./data/cache/")
-def transcribe_lesson(video_url: str, audio_path: Path, srt_path: Path) -> Tuple[List[SingleWordSegment], str]:
+def transcribe_lesson(video_url: str, audio_path: Path, vtt_path: Path) -> Tuple[List[SingleWordSegment], str]:
     logger.info(f"Starting transcription pipeline for video: {video_url}")
 
     _download_audio(video_url, audio_path)
@@ -47,7 +47,7 @@ def transcribe_lesson(video_url: str, audio_path: Path, srt_path: Path) -> Tuple
     
     aligned_result = _align_transcription(result, audio)
     
-    _save_srt_file(aligned_result, audio_path, srt_path)
+    _save_vtt_file(aligned_result, audio_path, vtt_path)
     
     all_words = _ensure_all_files_have_timestamps(aligned_result)
 
@@ -134,13 +134,13 @@ def _load_alignment_model(language: str):
 
 
 
-def _save_srt_file(aligned_result: AlignedTranscriptionResult, audio_path: Path, srt_path: Path) -> None:
-    logger.info(f"Saving transcription to SRT file: {srt_path}")
+def _save_vtt_file(aligned_result: AlignedTranscriptionResult, audio_path: Path, vtt_path: Path) -> None:
+    logger.info(f"Saving transcription to SRT file: {vtt_path}")
     
     audio_path = Path(audio_path)
-    srt_path = Path(srt_path)
+    vtt_path = Path(vtt_path)
     
-    writer = get_writer("srt", str(srt_path.parent))
+    writer = get_writer("vtt", str(vtt_path.parent))
     
     writer_options = {
         "max_line_width": None,

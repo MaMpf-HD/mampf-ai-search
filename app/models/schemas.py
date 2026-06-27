@@ -1,3 +1,5 @@
+import json
+
 from app.core.config import get_settings
 from typing import Optional, List
 from typing_extensions import TypedDict # for python < 3.12, otherwise can be imported from typing
@@ -26,6 +28,9 @@ class SearchFilters(BaseModel):
     whitelist_lesson_ids: Optional[List[int]] = None
     whitelist_media_ids: Optional[List[int]] = None
     exclude_media_ids: Optional[List[int]] = None
+
+    def __str__(self) -> str:
+            return json.dumps(self.model_dump(), indent=2)
 
 class SearchRequest(BaseModel):
     query: str

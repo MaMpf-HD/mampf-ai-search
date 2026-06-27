@@ -37,7 +37,7 @@ class Settings(BaseSettings):
     RERANKING_BATCH_SIZE: int = 16
     RERANKING_SINGLE_TIMEOUT: float = 10
     RERANKING_BATCH_TIMEOUT: float = 25
-    SEARCH_RERANKING: bool = False
+    SEARCH_RERANKING: bool = True
     SEARCH_RERANKING_K: int = 50
     
     # Smoothing factor for Reciprocal Rank Fusion (RRF) to balance vector and full-text search ranks.

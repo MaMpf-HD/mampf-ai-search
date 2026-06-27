@@ -26,12 +26,12 @@ def test_transcribe_lesson():
     )
     
     audio_path = "/workspace/tests/data/test_audio.wav"
-    srt_path = "/workspace/tests/data/test_audio.srt"
+    vtt_path = "/workspace/tests/data/test_audio.vtt"
     
     word_segments = transcribe_lesson(
         video_url=video_url,
         audio_path=audio_path,
-        srt_path=srt_path,
+        vtt_path=vtt_path,
         model=whisper_model,
         device=settings.WHISPER_DEVICE
     )
@@ -43,5 +43,5 @@ def test_transcribe_lesson():
         
     if os.path.exists(audio_path):
         os.remove(audio_path)
-    if os.path.exists(srt_path):
-        os.remove(srt_path)
+    if os.path.exists(vtt_path):
+        os.remove(vtt_path)

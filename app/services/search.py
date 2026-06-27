@@ -150,7 +150,7 @@ def hybrid_search(
     reranking: bool
 ) -> List[ChunkSearchResult]:
     
-    if not (filters.whitelist_lecture_ids or filters.whitelist_lesson_ids):
+    if not (filters.whitelist_lecture_ids or filters.whitelist_lesson_ids or filters.whitelist_media_ids):
         logger.warning("Search request blocked, because no whitelist was provided.")
         return []
         

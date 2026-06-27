@@ -29,10 +29,10 @@ def ingest_media_pipeline(media_rails_id: int,
                            lesson_rails_id: int | None = None):
 
     audio_path = f"/workspace/data/{media_rails_id}.wav"
-    srt_path = f"/workspace/data/{media_rails_id}.srt"
+    vtt_path = f"/workspace/data/{media_rails_id}.vtt"
     
     try:
-        word_segments, language = transcribe_lesson(video_url, audio_path, srt_path)
+        word_segments, language = transcribe_lesson(video_url, audio_path, vtt_path)
         
         chunks: List[Chunk] = chunk_lesson(word_segments, language)
         

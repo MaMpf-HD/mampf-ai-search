@@ -25,6 +25,7 @@ def search_endpoint(
 
 
     logger.info(f"Received search request: {request.query}")
+    logger.debug(f"Received seach request has filters: {request.filters}")
     
     results = hybrid_search(
         session=db_session,
