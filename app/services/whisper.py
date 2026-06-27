@@ -3,6 +3,7 @@ import logging
 import subprocess
 import torch
 import whisperx
+import requests
 
 from pathlib import Path
 from contextlib import contextmanager
@@ -17,7 +18,7 @@ from whisperx.schema import (
 
 from app.utils.caching import cache_during_dev
 from app.core.config import get_settings
-from app.core.exceptions import TranscriptionError
+from app.core.exceptions import TranscriptionError, TranscriptUploadError
 
 logger = logging.getLogger(__name__)
 
@@ -37,7 +38,7 @@ def get_whisper_model() -> FasterWhisperPipeline:
 
 
 @cache_during_dev(cache_dir= "./data/cache/")
-def transcribe_lesson(video_url: str, audio_path: Path, vtt_path: Path) -> Tuple[List[SingleWordSegment], str]:
+def transcribe_lesson(video_url: str, audio_path: Path, vtt_path: Path, transcript_upload_url: str) -> Tuple[List[SingleWordSegment], str]:
     logger.info(f"Starting transcription pipeline for video: {video_url}")
 
     _download_audio(video_url, audio_path)
@@ -48,6 +49,8 @@ def transcribe_lesson(video_url: str, audio_path: Path, vtt_path: Path) -> Tuple
     aligned_result = _align_transcription(result, audio)
     
     _save_vtt_file(aligned_result, audio_path, vtt_path)
+    
+    _upload_vtt_file(vtt_path=vtt_path, upload_url=transcript_upload_url)
     
     all_words = _ensure_all_files_have_timestamps(aligned_result)
 
@@ -149,6 +152,26 @@ def _save_vtt_file(aligned_result: AlignedTranscriptionResult, audio_path: Path,
     }
     
     writer(aligned_result, str(audio_path.stem), writer_options)
+    
+def _upload_vtt_file(vtt_path: Path, upload_url: str) -> None:
+
+    try:
+        with open(vtt_path, 'rb') as f:
+            file = {
+                'transcript': ('transcript.vtt', f, 'text/vtt')
+            }
+            response = requests.post(
+                upload_url, 
+                files=file,
+                timeout=10
+            )
+            
+            response.raise_for_status()
+    except requests.exceptions.RequestException as e:
+        raise TranscriptUploadError(f"Failed to upload transcript to {upload_url}: {str(e)}") from e
+        
+    except OSError as e:
+        raise TranscriptUploadError(f"Failed to read VTT file at {vtt_path}: {str(e)}") from e
     
 
 

@@ -1,5 +1,6 @@
 tests/data/*.json
 data/
+alembic/versions/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

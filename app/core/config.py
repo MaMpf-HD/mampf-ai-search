@@ -1,3 +1,4 @@
+from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from functools import lru_cache
 
@@ -39,7 +40,6 @@ class Settings(BaseSettings):
     RERANKING_BATCH_TIMEOUT: float = 25
     SEARCH_RERANKING: bool = True
     SEARCH_RERANKING_K: int = 50
-    
     # Smoothing factor for Reciprocal Rank Fusion (RRF) to balance vector and full-text search ranks.
     # Higher K = Rewards items that appear in BOTH searches (consensus).
     # Lower K = Rewards items that are ranked very highly in AT LEAST ONE search (peak rank).
@@ -52,6 +52,9 @@ class Settings(BaseSettings):
 
     TRANSCRIPTION_QUEUE_NAME: str = "transcription"
     JOB_TIMEOUT_SECONDS: int = 3500
+    
+    AUDIO_DIR: Path = "/workspace/data"
+    TRANSCRIPT_DIR: Path = "/workspace/data"
     
     TARGET_CHUNK_SIZE: int = 400
     MAX_CHUNK_SIZE: int = 600

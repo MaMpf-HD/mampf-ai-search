@@ -24,8 +24,9 @@ def ingest_media_job(
         lecture_rails_id: int,
         course_rails_id: int,
         video_url: str,
-        lesson_rails_id: int | None,
-        metadata: dict
+        transcript_upload_url: str,
+        metadata: dict,
+        lesson_rails_id: int | None = None
 ):
     
     return ingest_media_pipeline(
@@ -34,6 +35,7 @@ def ingest_media_job(
         course_rails_id=course_rails_id,
         video_url=video_url,
         lesson_rails_id=lesson_rails_id,
+        transcript_upload_url=transcript_upload_url,
         metadata=metadata
     )
 

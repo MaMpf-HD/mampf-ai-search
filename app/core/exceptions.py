@@ -4,6 +4,9 @@ class IngestionPipelineError(Exception):
 class TranscriptionError(IngestionPipelineError):
     pass
 
+class TranscriptUploadError(IngestionPipelineError):
+    pass
+
 class ChunkingError(IngestionPipelineError):
     pass
 

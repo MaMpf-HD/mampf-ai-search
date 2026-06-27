@@ -16,6 +16,7 @@ def ingest_media(
     lecture_rails_id: int,
     course_rails_id: int,
     video_url: str,
+    transcript_upload_url: str,
     lesson_rails_id: int | None = None,
     q: Queue = Depends(deps.get_transcription_queue),
 
@@ -26,15 +27,19 @@ def ingest_media(
         f"lesson_id={lesson_rails_id}, "
         f"lecture_rails_id={lecture_rails_id}, "
         f"course_rails_id={course_rails_id}, "
-        f"video_url={video_url}"
+        f"video_url={video_url},"
+        f"transcript_upload_url={transcript_upload_url}"
     )
     
     # TODO: Find a way to remove development code from production: Maybe just use host.docker.internal in MaMpf for local development?
     if settings.DEVELOPMENT:
         dev_host = "host.docker.internal" 
         
-        video_url = video_url.replace("http://localhost", f"http://{dev_host}") \
-                             .replace("http://127.0.0.1", f"http://{dev_host}")
+        video_url = video_url.replace("localhost", f"{dev_host}") \
+                             .replace("127.0.0.1", f"{dev_host}")
+        
+        transcript_upload_url = transcript_upload_url.replace("localhost", f"{dev_host}")
+
         
         logger.debug(f"Adjusted video_url in development mode: {video_url}")
     
@@ -44,8 +49,9 @@ def ingest_media(
         lecture_rails_id,
         course_rails_id,
         video_url,
-        lesson_rails_id,
+        transcript_upload_url,
         {}, # other metadata
+        lesson_rails_id,
         job_timeout=settings.JOB_TIMEOUT_SECONDS
     )
     
