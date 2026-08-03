@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends
 from app.core import deps
 from app.core.config import get_settings
 from app.services.ingest_worker import ingest_media_job
+from app.utils.urls import to_container_url
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -31,17 +32,8 @@ def ingest_media(
         f"transcript_upload_url={transcript_upload_url}"
     )
     
-    # TODO: Find a way to remove development code from production: Maybe just use host.docker.internal in MaMpf for local development?
-    if settings.DEVELOPMENT:
-        dev_host = "host.docker.internal" 
-        
-        video_url = video_url.replace("localhost", f"{dev_host}") \
-                             .replace("127.0.0.1", f"{dev_host}")
-        
-        transcript_upload_url = transcript_upload_url.replace("localhost", f"{dev_host}")
-
-        
-        logger.debug(f"Adjusted video_url in development mode: {video_url}")
+    video_url = to_container_url(video_url)
+    transcript_upload_url = to_container_url(transcript_upload_url)
     
     job = q.enqueue(
         ingest_media_job, 

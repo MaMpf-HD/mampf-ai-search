@@ -4,7 +4,6 @@ import sys
 from app.services.ingest import ingest_media_pipeline
 from app.core.config import get_settings
 
-from openai import OpenAI
 from redis import Redis
 from rq import Worker, Queue
 
@@ -17,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 settings = get_settings()
 
-# Worker script running on the whisper docker container
+# Worker script running in the local CPU-only worker container.
 
 def ingest_media_job(
         media_rails_id: int,
@@ -40,6 +39,9 @@ def ingest_media_job(
     )
 
 if __name__ == '__main__':
-    redis_conn = Redis(host='redis', port=6379)
-    worker = Worker([Queue('transcription', connection=redis_conn)], connection=redis_conn)
+    redis_conn = Redis(host=settings.REDIS_HOST, port=settings.REDIS_PORT)
+    worker = Worker(
+        [Queue(settings.TRANSCRIPTION_QUEUE_NAME, connection=redis_conn)],
+        connection=redis_conn,
+    )
     worker.work()

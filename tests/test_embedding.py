@@ -1,8 +1,6 @@
 import os
 import json
 import pytest
-from openai import OpenAI
-
 from app.core.config import get_settings
 from app.services.chunking import chunk_lesson
 from app.services.embedding import embed_lesson
@@ -13,18 +11,14 @@ settings = get_settings()
 # docker compose exec whisper bash -c 'RUN_EMBEDDING_REAL=1 pytest tests/test_embedding.py -s -v
 
 @pytest.mark.skipif(not os.environ.get("RUN_EMBEDDING_REAL"), reason="Need RUN_EMBEDDING_REAL env var to run expensive embedding test.")
-def test_embed_lesson(cached_transcript):
+@pytest.mark.real
+def test_embed_lesson(cached_word_segments, cached_language):
     # Runs embedding and caches output
-    chunks = chunk_lesson(cached_transcript)
+    chunks = chunk_lesson(cached_word_segments, cached_language)
     
     assert len(chunks) > 0, "No chunks generated to embed!"
     
-    real_client = OpenAI(
-        base_url=settings.EMBEDDING_BASE_URL,
-        api_key="local"
-    )
-    
-    embedded_chunks = embed_lesson(chunks, real_client)
+    embedded_chunks = embed_lesson(chunks)
     
     assert len(embedded_chunks) == len(chunks)
     assert len(embedded_chunks[0].vector) > 0, "Vector generation failed"

@@ -1,111 +1,138 @@
-# Development Environment Network Architecture
+# Development Setup
 
-## Config Requirements:
+## Architecture
 
-### A. Remote Server SSH Config:
-The remote server must allow the SSH daemon to bind reverse tunnels to specific internal network interfaces (rather than just 127.0.0.1).
+Development deliberately separates the application from GPU hardware:
 
-    File: /etc/ssh/sshd_config
+```
+Local pc runs: 
+MaMpf, API, worker, redis & postgres.
 
-    Setting: GatewayPorts clientspecified
+GPU server runs:
+whisper-server :8003,
+reranker :8002
+embedder: 8001
+```
 
-    (Requires sudo systemctl restart ssh after modification).
+The local worker downloads media from local MaMpf, sends audio to the remote
+Whisper service, receives the transcription, and performs chunking, embedding,
+and database insertion. The GPU host never needs to call back into the laptop.
+Only forward SSH tunnels are required. There is no reverse tunnel, dynamic
+Docker bridge lookup, `GatewayPorts` setting, or remote worker dependency on
+local Rails URLs.
 
-### B. Local MaMpf Container:
+## WhisperX Is An HTTP Service
 
-The MaMpf container needs a DNS entry to route to the hosts interface.
+WhisperX remains in-process on the GPU server. The GPU service exposes an async
+`/submit` and `/result/{job_id}` endpoint. A worker waits for the background
+job through short polling requests rather than holding one multi-minute HTTP
+connection open. If a tunnel briefly drops, the transcription continues on the
+GPU host and polling can resume.
 
-    File: docker/development/compose.yml
+This is an intentional architectural choice. WhisperX, embeddings, and
+reranking are treated as pluggable GPU services so the raw application logic
+has no CUDA or model dependency. GPU capacity can therefore be outsourced to a
+different workstation, lab server, or cloud provider by changing service URLs,
+without moving the API, worker, database, or MaMpf. In production, the same
+interfaces can use Docker DNS or loopback; the model inference itself remains
+unchanged and the transport overhead is negligible beside transcription.
 
-    extra_hosts:
-        - "host.docker.internal:host-gateway"
+## Prerequisites
 
-### C. MaMpfSearch Remote Docker compose
+- Docker Compose on the laptop
+- An SSH account on the GPU host
+- The MaMpf Rails repository available locally
+- `just` (optional, but recommended)
 
-The API container needs a DNS entry to route to the hosts interface.
+Copy `.env.example` to `.env` and adjust credentials or hostnames as needed.
 
-    File: docker/docker-compose.yml
+## Start The Local Stack
 
-    extra_hosts:
-        - "host.docker.internal:host-gateway"
-        
-## Automated Connection Script:
-Developers use the following connection script to automatically map the tunnel. This script dynamically queries the remote server for its active Docker Bridge IP. This removes the need to hardcode the -R bind ip addresse, which may change after docker restarts.
+Start the API, CPU-only worker, Redis, and PostgreSQL:
 
 ```bash
-#!/bin/bash
-
-REMOTE_USER="user"
-REMOTE_HOST="server"
-REMOTE_NETWORK_NAME="mampfsearch_network"
-
-REMOTE_IP=$(ssh $REMOTE_USER@$REMOTE_HOST "docker network inspect $REMOTE_NETWORK_NAME --format '{{(index .IPAM.Config 0).Gateway}}'")
-
-echo "Remote Docker IP is: $REMOTE_IP"
-echo "Starting tunnel..."
-
-ssh \
-  -L 0.0.0.0:8000:127.0.0.1:8000 \
-  -R $REMOTE_IP:3001:127.0.0.1:3001 \
-  $REMOTE_USER@$REMOTE_HOST
+just dev
 ```
 
-## Example packet trace:
-To understand the lifecycle of a request, below is the exact hop-by-hop trace of network packets traveling in both directions:
+The API is available at `http://localhost:8000`. The MaMpf development
+container should publish port `3001` on the laptop.
 
-Trace 1: Local MaMpf container calling Remote API (Forward Tunnel -L)
+## Start The GPU Services
 
-Scenario: MaMpf sends a search query to the remote FastAPI service.
+On the GPU host, clone this repository and create its own `.env`. Start:
 
-    Local Container Routing: Rails makes a request to http://host.docker.internal:8000/lesson/search. The container checks its internal /etc/hosts file (injected by host-gateway), translates the hostname to the dynamic host bridge IP (e.g., 172.21.0.1), and routes the packet out of the container.
-
-    Local Host Intercept: The packet arrives on the local laptop's host OS. Because the connection script utilized -L 0.0.0.0:8000..., the local SSH client is actively listening on all local interfaces on port 8000. SSH intercepts the packet.
-
-    Tunnel Transport: The SSH client encrypts the packet and sends it across the internet to the remote server.
-
-    Remote Delivery: The remote SSH daemon (sshd) receives the packet, decrypts it, and fulfills the -L rule's destination argument (...:127.0.0.1:8000). It drops the packet onto the remote server's private localhost on port 8000.
-
-    Container Ingestion: The remote Docker daemon, configured via docker-compose.yml to bind 8000:8000, captures the packet from localhost and delivers it to the FastAPI server.
-
-Trace 2: Remote MaMpfsearch calling local MaMpf (Reverse Tunnel -R)
-
-Scenario: The remote AI Container (Whisper) downloads a video file stored locally on the developer's machine.
-
-    Remote Container Routing: The Python code requests http://host.docker.internal:3001/video.mp4. The container translates host.docker.internal to the remote server's active Docker bridge IP (e.g., 172.18.0.1) and routes the packet to the remote host OS.
-
-    Remote Host Intercept: Thanks to GatewayPorts clientspecified and the dynamic connection script (-R $REMOTE_IP:3001...), the remote sshd process is explicitly allowed to listen on the Docker bridge interface. It intercepts the HTTP request on port 3001.
-
-    Tunnel Transport: The SSH daemon encrypts the packet and fires it back down the reverse tunnel to the developer's laptop.
-
-    Local Delivery: The local laptop's SSH client receives the packet, decrypts it, and fulfills the -R destination argument (...:127.0.0.1:3001), dropping it safely onto the local loopback interface.
-
-    MaMpf response: Docker intercepts the request on 127.0.0.1:8000 since we bound port 8000. MaMpf receives the request and immediately serves the requested video file back through the reverse tunnel.
-    
-
-## Application-Level URL Translation (Development Mode)
-
-Because the local MaMpf app and the remote API exist in completely isolated environments, they have fundamentally different definitions of localhost.
-
-When MaMpf runs locally in development, it creates urls like this: http://localhost:3001/uploads/video.mp4 and passes this URL to the API.
-
-If the remote AI services attempt to download a file from localhost, the request will loop back into the AI container itself and fail.
-
-Therefore we currently intercept those requests when running in development and replace them with the host.docker.internal record to force the api to route the download request to the containers gateway. From there, the SSH daemon catches the request and routes it safely down the reverse tunnel (-R) back to the developer's local machine:
-
-```py
-# File: app/endpoints/ingest.py
-if settings.DEVELOPMENT:
-    dev_host = "host.docker.internal" 
-    video_url = video_url.replace("http://localhost", f"http://{dev_host}") \
-                         .replace("http://127.0.0.1", f"http://{dev_host}")
+```bash
+docker compose -f docker/docker-compose.gpu.yml up --build
 ```
 
-This is not very pretty and should not be there in production. To fix the root cause maybe change the MaMpf Rails config to serve files on host.docker.internal instead of localhost during development.
+This starts only WhisperX, the embedder, and the reranker. It does not need
+the local database, Redis, Rails application, or main API.
 
-Because of this, host.docker.internal also has to be added as an allowed host in the rails config so rails allows requests from the external api:
+## Open The SSH Tunnel
 
+From the laptop, replace the remote argument with your SSH destination:
+
+```bash
+just tunnel user@gpu-host
 ```
-  # File: config/environments/development.rb
-  # In development, the remote api communicates with local MaMpf using its host.docker.internal gateway which is routed to the local app using an ssh-tunnel. Therfore wel need to allow that host to make requests.
-  config.hosts << "host.docker.internal"
+
+The tunnel forwards ports 8001, 8002, and 8003. It binds on the host gateway
+so Docker containers can reach it through `host.docker.internal`. No SSH daemon
+configuration changes are required on the GPU server.
+
+## MaMpf Configuration
+
+The MaMpf repository remains a separate project. Its development compose file
+should include:
+
+```yaml
+extra_hosts:
+  - "host.docker.internal:host-gateway"
+```
+
+It should publish MaMpf's development port, for example `3001:3001`, and its
+Rails development environment should allow `host.docker.internal`:
+
+```ruby
+config.hosts << "host.docker.internal"
+```
+
+Ideally MaMpf generates media and transcript URLs using
+`host.docker.internal:3001`. MampfSearch also contains a small unconditional
+safety-net conversion from `localhost` or `127.0.0.1` to
+`host.docker.internal` for URLs consumed by Docker containers. Public URLs are
+left unchanged.
+
+## Offline Development And Tests
+
+Set `OFFLINE_MODE=true` to prevent model requests. Cached transcription,
+embedding, and reranking responses are used when present; a missing entry
+raises a clear cache-miss error instead of attempting a network request.
+
+```bash
+OFFLINE_MODE=true pytest -q
+```
+
+Normal development (`DEVELOPMENT=true`, `OFFLINE_MODE=false`) reads existing
+cache entries and stores successful remote responses under `data/cache/`.
+Production (`DEVELOPMENT=false`) bypasses this disk cache entirely.
+
+To populate model caches, keep the tunnel open and run the real test recipes:
+
+```bash
+just test-real-whisper https://example/video.mp4
+just test-real-embedding
+```
+
+The generated test fixtures are ignored by Git.
+
+## Useful Commands
+
+```bash
+just dev           # start local services
+just dev-down     # stop local services
+just dev-logs     # follow API logs
+just tunnel user@gpu-host
+just test          # offline test suite
+just database-migrate
 ```

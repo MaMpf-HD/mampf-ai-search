@@ -1,0 +1,12 @@
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPATH=/workspace
+WORKDIR /workspace
+
+RUN apt-get update && apt-get install -y ffmpeg curl && rm -rf /var/lib/apt/lists/*
+RUN addgroup --gid 1000 app && adduser --uid 1000 --gid 1000 --disabled-password --gecos "" app
+COPY app/requirements.worker.txt /workspace/requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+RUN chown -R app:app /workspace
+USER app
+CMD ["python", "app/services/ingest_worker.py"]

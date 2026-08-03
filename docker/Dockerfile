@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
-COPY app/requirements.txt /workspace/
+COPY app/requirements.api.txt /workspace/requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
 RUN chown -R app:app /workspace

@@ -19,3 +19,5 @@ class EmbeddingError(Exception):
 class RerankingError(Exception):
     pass
 
+class CacheMissError(Exception):
+    pass

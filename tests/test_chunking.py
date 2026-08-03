@@ -7,9 +7,9 @@ from tests.conftest import CHUNKING_OUTPUT
 
 settings = get_settings()
 
-def test_chunk_lesson_logic(cached_transcript):
+def test_chunk_lesson_logic(cached_word_segments, cached_language):
     # test chunking based on cached transcript
-    chunks = chunk_lesson(cached_transcript)
+    chunks = chunk_lesson(cached_word_segments, cached_language)
     
     with open(CHUNKING_OUTPUT, "w", encoding="utf-8") as f:
         json.dump([chunk.model_dump() for chunk in chunks], f, indent=4)

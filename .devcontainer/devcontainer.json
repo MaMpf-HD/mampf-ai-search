@@ -15,5 +15,5 @@
     }
   },
   "forwardPorts": [8000, 5432],
-  "postCreateCommand": "pip install -r app/requirements.txt"
+  "postCreateCommand": "pip install -r app/requirements.api.txt"
 }

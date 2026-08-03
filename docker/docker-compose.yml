@@ -1,6 +1,6 @@
 services:
   api:
-    build: 
+    build:
       context: ..
       dockerfile: docker/Dockerfile
     extra_hosts:
@@ -8,13 +8,12 @@ services:
     env_file:
       - ../.env
     environment:
-      - POSTGRES_HOST=db
+      POSTGRES_HOST: db
     volumes:
       - ..:/workspace
     user: "1000:1000"
     security_opt:
       - no-new-privileges:true
-    #command: bash -c "alembic upgrade head && fastapi run app/main.py"
     command: bash -c "alembic upgrade head && fastapi dev app/main.py --host 0.0.0.0"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
@@ -23,50 +22,41 @@ services:
     ports:
       - "8000:8000"
     depends_on:
-      - db
-      - embedder
-      - reranker
-      - redis
-    networks:
-      - default
-  
-  whisper:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
     build:
       context: ..
-      dockerfile: docker/Dockerfile.whisper
+      dockerfile: docker/Dockerfile.worker
     extra_hosts:
       - "host.docker.internal:host-gateway"
     env_file:
       - ../.env
     environment:
-      - POSTGRES_HOST=db
+      POSTGRES_HOST: db
     volumes:
       - ..:/workspace
     user: "1000:1000"
     security_opt:
       - no-new-privileges:true
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: 1
-              capabilities: [gpu]
     depends_on:
       api:
-        # Necessary to prevent worker to interact with database while API container is running database migrations
-        condition: "service_healthy"
+        condition: service_healthy
       redis:
-        condition: "service_started"
-    networks:
-      - default
-      
+        condition: service_healthy
+
   redis:
     image: redis:alpine
     ports:
       - "6379:6379"
-    networks:
-      - default
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   db:
     image: ankane/pgvector:latest
@@ -77,69 +67,15 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./init.sql:/docker-entrypoint-initdb.d/init.sql
-    networks:
-      - default
-  
-  embedder:
-    image: nvcr.io/nvidia/vllm:25.09-py3 
-    command: >
-          python3 -m vllm.entrypoints.openai.api_server
-          --model BAAI/bge-m3 
-          --host 0.0.0.0
-          --port 8001
-          --gpu-memory-utilization 0.1
-          --max-model-len 1024
-    ports:
-      - "8001:8001"
-    shm_size: '4gb'
-    cap_add:
-      - SYS_NICE
-    volumes:
-      - huggingface_cache:/root/.cache/huggingface
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: 1
-              capabilities: [gpu]
-    networks:
-      - default
-
-  reranker:
-    image: nvcr.io/nvidia/vllm:25.09-py3
-    command: >
-          python3 -m vllm.entrypoints.openai.api_server
-          --model BAAI/bge-reranker-v2-m3 
-          --host 0.0.0.0
-          --port 8002
-          --gpu-memory-utilization 0.1
-          --max-model-len 1024
-    ports:
-      - "8002:8002"
-    shm_size: '4gb'
-    cap_add:
-      - SYS_NICE
-    volumes:
-      - huggingface_cache:/root/.cache/huggingface
-    user: "1000:1000"
-    security_opt:
-      - no-new-privileges:true
-    depends_on:
-      - embedder
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: 1
-              capabilities: [gpu]
-    networks:
-      - default
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
 
 volumes:
   postgres_data:
-  huggingface_cache:
 
 networks:
   default:

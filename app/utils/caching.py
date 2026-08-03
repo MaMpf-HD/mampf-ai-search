@@ -1,55 +1,66 @@
-import logging
-import json
+from __future__ import annotations
+
+import functools
 import hashlib
 import inspect
+import json
+from typing import Any
 from pathlib import Path
-from functools import wraps
-from typing import Callable, Any
 
 from app.core.config import get_settings
-
-logger = logging.getLogger(__name__)
+from app.core.exceptions import CacheMissError
 
 settings = get_settings()
 
-def cache_during_dev(cache_dir: str | Path):
+
+def cached(cache_namespace: str):
+    """Cache JSON-compatible results using a function's bound arguments.
+
+    ``cache_namespace`` groups the cache files within ``CACHE_DIR``. The
+    arguments of the decorated function are serialized and hashed, so each
+    distinct set of inputs maps to its own cached value.
     """
-    Saves output of function as file and uses precomputed that cache in future.
-    """
-    cache_path = Path(cache_dir)
-    cache_path.mkdir(parents=True, exist_ok=True)
+    def decorator(func):
+        signature = inspect.signature(func)
 
-    def decorator(func: Callable) -> Callable:
-        @wraps(func)
-        def wrapper(*args, **kwargs) -> Any:
-            
-            if not settings.DEVELOPMENT:
-                return func(*args, **kwargs)
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            arguments_of_function = signature.bind(*args, **kwargs).arguments
+            value = read_cache(cache_namespace, arguments_of_function)
+            if value is not None:
+                return value
+            if settings.DEVELOPMENT and settings.OFFLINE_MODE:
+                raise CacheMissError(f"No offline cache entry for {cache_namespace}")
 
-            bound_args = inspect.signature(func).bind(*args, **kwargs)
-            bound_args.apply_defaults()
+            value = func(*args, **kwargs)
+            write_cache(cache_namespace, arguments_of_function, value)
+            return value
 
-            args_json = json.dumps(bound_args.arguments, sort_keys=True, default=str)
-            param_hash = hashlib.md5(args_json.encode('utf-8')).hexdigest()
-
-            cache_file = cache_path / f"{func.__name__}_{param_hash}.json"
-
-            if cache_file.exists():
-                logger.info(f"[CACHE HIT] {func.__name__}")
-                with open(cache_file, 'r', encoding='utf-8') as f:
-                    return json.load(f)
-
-            logger.info(f"[CACHE MISS] Executing {func.__name__}...")
-            result = func(*args, **kwargs)
-
-            with open(cache_file, 'w', encoding='utf-8') as f:
-                json.dump(
-                    result, 
-                    f, 
-                    indent=4, 
-                    default=lambda x: x.model_dump() if hasattr(x, "model_dump") else str(x)
-                )
-
-            return result
         return wrapper
     return decorator
+
+
+def read_cache(cache_namespace: str, cache_arguments: Any) -> Any | None:
+    if not settings.DEVELOPMENT:
+        return None
+    cache_file = _cache_file(cache_namespace, cache_arguments)
+    if not cache_file.exists():
+        return None
+    with cache_file.open(encoding="utf-8") as file:
+        return json.load(file)
+
+
+def write_cache(cache_namespace: str, cache_arguments: Any, value: Any) -> None:
+    if not settings.DEVELOPMENT:
+        return
+    cache_file = _cache_file(cache_namespace, cache_arguments)
+    with cache_file.open("w", encoding="utf-8") as file:
+        json.dump(value, file, indent=2)
+
+
+def _cache_file(cache_namespace: str, cache_arguments: Any) -> Path:
+    encoded = json.dumps(cache_arguments, sort_keys=True, default=str)
+    digest = hashlib.sha256(encoded.encode()).hexdigest()
+    cache_dir = Path(settings.CACHE_DIR)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    return cache_dir / f"{cache_namespace}_{digest}.json"

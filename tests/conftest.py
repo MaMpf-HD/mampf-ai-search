@@ -17,7 +17,20 @@ def cached_transcript():
         pytest.skip(f"No cached transcript found at {TRANSCRIPT_CACHE}. Run the whisper test first to generate it.")
     
     with open(TRANSCRIPT_CACHE, "r", encoding="utf-8") as f:
-        return json.load(f)
+        data = json.load(f)
+        if isinstance(data, list):
+            return {"word_segments": data, "language": "de"}
+        return data
+
+
+@pytest.fixture
+def cached_word_segments(cached_transcript):
+    return cached_transcript["word_segments"]
+
+
+@pytest.fixture
+def cached_language(cached_transcript):
+    return cached_transcript["language"]
 
 @pytest.fixture
 def cached_embeddings():

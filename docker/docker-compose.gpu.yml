@@ -1,0 +1,61 @@
+services:
+  whisper-server:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.whisper-server
+    env_file:
+      - ../.env
+    ports:
+      - "8003:8003"
+    volumes:
+      - ..:/workspace
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  embedder:
+    image: nvcr.io/nvidia/vllm:25.09-py3
+    command: >
+      python3 -m vllm.entrypoints.openai.api_server
+      --model BAAI/bge-m3 --host 0.0.0.0 --port 8001
+      --gpu-memory-utilization 0.1 --max-model-len 1024
+    ports:
+      - "8001:8001"
+    shm_size: "4gb"
+    volumes:
+      - huggingface_cache:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  reranker:
+    image: nvcr.io/nvidia/vllm:25.09-py3
+    command: >
+      python3 -m vllm.entrypoints.openai.api_server
+      --model BAAI/bge-reranker-v2-m3 --host 0.0.0.0 --port 8002
+      --gpu-memory-utilization 0.1 --max-model-len 1024
+    ports:
+      - "8002:8002"
+    shm_size: "4gb"
+    volumes:
+      - huggingface_cache:/root/.cache/huggingface
+    depends_on:
+      - embedder
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  huggingface_cache:

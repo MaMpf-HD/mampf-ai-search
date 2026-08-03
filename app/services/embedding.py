@@ -6,6 +6,7 @@ from app.core.config import get_settings
 from app.core.exceptions import EmbeddingError
 
 from openai import OpenAI
+from app.utils.caching import cached
 
 logger = logging.getLogger(__name__)
 
@@ -14,7 +15,7 @@ settings = get_settings()
 _embedding_client: OpenAI = None
 
 def get_embedding_client() -> OpenAI:
-    
+
     global _embedding_client
     
     if _embedding_client is None:
@@ -30,8 +31,6 @@ def embed_lesson(chunks: List[Chunk]) -> List[ChunkWithEmbedding]:
     
     logger.info(f"Embedding {len(chunks)} chunks")
     
-    embedding_client = get_embedding_client()
-    
     chunk_texts = [chunk.text for chunk in chunks]
     chunks_with_embedding: List[ChunkWithEmbedding] = []
 
@@ -39,24 +38,27 @@ def embed_lesson(chunks: List[Chunk]) -> List[ChunkWithEmbedding]:
         batch_texts = chunk_texts[i: i + settings.EMBEDDING_BATCH_SIZE]
         batch_chunks = chunks[i: i + settings.EMBEDDING_BATCH_SIZE]
 
-        try:
-            response = embedding_client.embeddings.create(
-                model=settings.EMBEDDING_MODEL_NAME,
-                input=batch_texts,
-                timeout=settings.EMBEDDING_BATCH_TIMEOUT
-            )
-        except Exception as e:
-            raise EmbeddingError(f"Failed to generate embeddings: {e}") from e
-        
-        # sort after index just in case batching confused order
-        sorted_embeddings = sorted(response.data, key=lambda x: x.index)
-        
+        sorted_embeddings = _embed_texts(tuple(batch_texts))
+
         for embedding, chunk in zip(sorted_embeddings, batch_chunks):
             chunk_with_embedding = ChunkWithEmbedding(
                 **chunk.model_dump(),
-                vector=embedding.embedding
+                vector=embedding
             )
             chunks_with_embedding.append(chunk_with_embedding)
-    
+
     return chunks_with_embedding
-    
+
+
+@cached("embeddings")
+def _embed_texts(batch_texts: tuple[str, ...]) -> list[list[float]]:
+    try:
+        response = get_embedding_client().embeddings.create(
+            model=settings.EMBEDDING_MODEL_NAME,
+            input=list(batch_texts),
+            timeout=settings.EMBEDDING_BATCH_TIMEOUT,
+        )
+    except Exception as e:
+        raise EmbeddingError(f"Failed to generate embeddings: {e}") from e
+
+    return [item.embedding for item in sorted(response.data, key=lambda item: item.index)]

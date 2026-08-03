@@ -4,6 +4,7 @@ from typing import List
 from app.core.config import get_settings
 from app.core.exceptions import RerankingError 
 from app.models.schemas import SentenceMatch, ChunkDB, ChunkSentenceScores
+from app.utils.caching import cached
 
 logger = logging.getLogger(__name__)
 settings = get_settings()
@@ -24,40 +25,35 @@ def get_reranking_client() -> httpx.Client:
 def score_relevance(query: str, sentences: List[str]) -> List[float]:
     logger.info(f"Computing score for {len(sentences)} sentences")
     
-    client = get_reranking_client()
     scores: List[float] = []
 
     for i in range(0, len(sentences), settings.RERANKING_BATCH_SIZE):
         batch_sentences = sentences[i: i + settings.RERANKING_BATCH_SIZE]
 
-        try:
-            response = client.post(
-                url="/score",
-                json={
-                    "model": settings.RERANKING_MODEL_NAME,
-                    "encoding_format": "float",
-                    "text_1": query,
-                    "text_2": batch_sentences,
-                }
-            )
-            if response.status_code != 200:
-                logger.error(f"vLLM rejected request: {response.text}")
-
-            response.raise_for_status() 
-            
-        except httpx.HTTPError as e:
-            logger.error(f"Failed to generate relevance scores: {e}")
-            raise RerankingError(f"Failed to score relevance: {e}") from e
-        
-        vllm_data = response.json()
-        score_data_list = vllm_data.get("data", [])
-        
-        sorted_scores = sorted(score_data_list, key=lambda x: x["index"])
-        
-        for score_data in sorted_scores:
-            scores.append(score_data["score"])
+        scores.extend(_score_batch(query, tuple(batch_sentences)))
 
     return scores
+
+
+@cached("reranking")
+def _score_batch(query: str, batch_sentences: tuple[str, ...]) -> list[float]:
+    try:
+        response = get_reranking_client().post(
+            url="/score",
+            json={
+                "model": settings.RERANKING_MODEL_NAME,
+                "encoding_format": "float",
+                "text_1": query,
+                "text_2": list(batch_sentences),
+            },
+        )
+        response.raise_for_status()
+    except httpx.HTTPError as e:
+        logger.error(f"Failed to generate relevance scores: {e}")
+        raise RerankingError(f"Failed to score relevance: {e}") from e
+
+    values = response.json().get("data", [])
+    return [item["score"] for item in sorted(values, key=lambda item: item["index"])]
 
 def rerank_sentences(
         chunks: List[ChunkDB],

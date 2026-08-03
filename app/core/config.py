@@ -10,6 +10,7 @@ def get_settings():
 class Settings(BaseSettings):
     
     DEVELOPMENT: bool = True
+    OFFLINE_MODE: bool = False
     
     REDIS_HOST: str = "redis"
     REDIS_PORT: int = 6379
@@ -26,14 +27,14 @@ class Settings(BaseSettings):
         # only load string after env file is loaded
         return f"postgresql+psycopg://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
     
-    EMBEDDING_BASE_URL: str = "http://embedder:8001/v1"
+    EMBEDDING_BASE_URL: str = "http://localhost:8001/v1"
     EMBEDDING_MODEL_NAME: str = "BAAI/bge-m3"
     EMBEDDING_DIM: int = 1024
     EMBEDDING_BATCH_SIZE: int = 250
     EMBEDDING_SINGLE_TIMEOUT: float = 10
     EMBEDDING_BATCH_TIMEOUT: float = 25
     
-    RERANKING_BASE_URL: str = "http://reranker:8002/v1"
+    RERANKING_BASE_URL: str = "http://localhost:8002/v1"
     RERANKING_MODEL_NAME: str = "BAAI/bge-reranker-v2-m3"
     RERANKING_BATCH_SIZE: int = 16
     RERANKING_SINGLE_TIMEOUT: float = 10
@@ -49,12 +50,17 @@ class Settings(BaseSettings):
     WHISPER_DEVICE: str = "cuda"
     WHISPER_BATCH_SIZE: int = 16 
     WHISPER_COMPUTE_TYPE: str = "float16"
+    WHISPER_BASE_URL: str = "http://localhost:8003"
+    WHISPER_POLL_INTERVAL: float = 2.0
+    WHISPER_REQUEST_TIMEOUT: float = 60.0
+    WHISPER_RESULT_TIMEOUT: float = 3600.0
 
     TRANSCRIPTION_QUEUE_NAME: str = "transcription"
     JOB_TIMEOUT_SECONDS: int = 3500
     
     AUDIO_DIR: Path = "/workspace/data"
     TRANSCRIPT_DIR: Path = "/workspace/data"
+    CACHE_DIR: Path = "data/cache"
     
     TARGET_CHUNK_SIZE: int = 150
     MAX_CHUNK_SIZE: int = 350
