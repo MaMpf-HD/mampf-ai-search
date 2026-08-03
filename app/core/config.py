@@ -56,8 +56,8 @@ class Settings(BaseSettings):
     AUDIO_DIR: Path = "/workspace/data"
     TRANSCRIPT_DIR: Path = "/workspace/data"
     
-    TARGET_CHUNK_SIZE: int = 400
-    MAX_CHUNK_SIZE: int = 600
-    OVERLAP_CHUNK_SIZE: int = 50
+    TARGET_CHUNK_SIZE: int = 150
+    MAX_CHUNK_SIZE: int = 350
+    OVERLAP_CHUNK_SIZE: int = 150
 
     model_config = SettingsConfigDict(env_file="../.env")
