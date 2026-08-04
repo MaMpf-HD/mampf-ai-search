@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends
 from app.core import deps
 from app.core.config import get_settings
 from app.services.ingest_worker import ingest_media_job
+from app.utils.urls import to_container_url
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -31,6 +32,9 @@ def ingest_media(
         f"transcript_upload_url={transcript_upload_url}"
     )
     
+    video_url = to_container_url(video_url)
+    transcript_upload_url = to_container_url(transcript_upload_url)
+
     job = q.enqueue(
         ingest_media_job, 
         media_rails_id, 

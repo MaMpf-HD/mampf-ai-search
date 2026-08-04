@@ -72,15 +72,11 @@ automatically by each devcontainer's `initializeCommand`.
    the `app` service joins `mampf_dev` with alias `mampf`.
 
 2. **Devcontainer env** (`.devcontainer/compose.devcontainer.yml`):
-   sets `MAMPFSEARCH_BASE_URL=http://api:8000` and
-   `MAMPF_INTERNAL_BASE_URL=http://mampf:3000` automatically.
+   sets `MAMPFSEARCH_BASE_URL=http://api:8000`. MampfSearch rewrites
+   localhost URLs using `MAMPF_CONTAINER_BASE_URL`.
 
 3. **Rails host allowlist** (`config/environments/development.rb`):
-   derives the allowed host from `MAMPF_INTERNAL_BASE_URL`. Defaults to `localhost:3000` in case MaMpfSearch is not needed.
-
-4. **Media controller** (`app/controllers/media_controller.rb`):
-   builds video and transcript upload URLs from `MAMPF_INTERNAL_BASE_URL`
-   (falling back to `request.base_url`) so the worker receives URLs that he can access (mampf:3000/... instead of localhost:3001/...).
+   allows the `mampf` hostname used by the shared Docker network.
 
 
 ## Offline Development And Tests
