@@ -2,137 +2,121 @@
 
 ## Architecture
 
-Development deliberately separates the application from GPU hardware:
-
 ```
-Local pc runs: 
-MaMpf, API, worker, redis & postgres.
-
-GPU server runs:
-whisper-server :8003,
-reranker :8002
-embedder: 8001
+Local PC:  MaMpf +  MampfSearch (API, worker, db, redis)
+GPU host:  whisper :8003, embedder :8001, reranker :8002
 ```
 
-The local worker downloads media from local MaMpf, sends audio to the remote
-Whisper service, receives the transcription, and performs chunking, embedding,
-and database insertion. The GPU host never needs to call back into the laptop.
-Only forward SSH tunnels are required. There is no reverse tunnel, dynamic
-Docker bridge lookup, `GatewayPorts` setting, or remote worker dependency on
-local Rails URLs.
-
-## WhisperX Is An HTTP Service
-
-WhisperX remains in-process on the GPU server. The GPU service exposes an async
-`/submit` and `/result/{job_id}` endpoint. A worker waits for the background
-job through short polling requests rather than holding one multi-minute HTTP
-connection open. If a tunnel briefly drops, the transcription continues on the
-GPU host and polling can resume.
-
-This is an intentional architectural choice. WhisperX, embeddings, and
-reranking are treated as pluggable GPU services so the raw application logic
-has no CUDA or model dependency. GPU capacity can therefore be outsourced to a
-different workstation, lab server, or cloud provider by changing service URLs,
-without moving the API, worker, database, or MaMpf. In production, the same
-interfaces can use Docker DNS or loopback; the model inference itself remains
-unchanged and the transport overhead is negligible beside transcription.
+The worker downloads media from MaMpf, sends audio to the remote Whisper
+service, and performs chunking, embedding, and database insertion.
 
 ## Prerequisites
 
-- Docker Compose on the laptop
-- An SSH account on the GPU host
-- The MaMpf Rails repository available locally
-- `just` (optional, but recommended)
+- The [MaMpf](https://github.com/MaMpf-HD/mampf) repository cloned locally
+- An SSH account on the GPU host (only for transcription/embedding)
 
-Copy `.env.example` to `.env` and adjust credentials or hostnames as needed.
+Copy `.env.example` to `.env` in the MampfSearch repo.
 
-## Start The Local Stack
+## Quick Start: Both Devcontainers
 
-Start the API, CPU-only worker, Redis, and PostgreSQL:
+1. **Open MampfSearch in a devcontainer.**
+   VS Code → *Reopen in Container*. The `mampf_dev` Docker network is created
+   automatically. The API starts on `http://localhost:8000`.
+
+2. **Open MaMpf in a devcontainer.**
+   VS Code → *Reopen in Container* (separate window). The same `mampf_dev`
+   network is reused.
+
+3. **Start MaMpf.**
+   Run the **Start MaMpf app** task
+
+4. **Start the GPU tunnel** (only if you need transcription/embedding):
+
+   ```bash
+   just tunnel user@gpu-host
+   ```
+
+   Forwards ports 8001–8003 to `host.docker.internal` inside the
+   MampfSearch containers.
+
+## GPU Host Setup
+
+On the GPU server, clone MampfSearch and run:
 
 ```bash
-just dev
-```
-
-The API is available at `http://localhost:8000`. The MaMpf development
-container should publish port `3001` on the laptop.
-
-## Start The GPU Services
-
-On the GPU host, clone this repository and create its own `.env`. Start:
-
-```bash
+cp .env.gpu.example .env
 docker compose -f docker/docker-compose.gpu.yml up --build
 ```
 
-This starts only WhisperX, the embedder, and the reranker. It does not need
-the local database, Redis, Rails application, or main API.
+This starts Whisper on port 8003, the embedder on port 8001, and the reranker
+on port 8002. The GPU `.env` is separate from the laptop `.env`.
 
-## Open The SSH Tunnel
+## How The Devcontainers Communicate
 
-From the laptop, replace the remote argument with your SSH destination:
+Both devcontainers attach their app services to a single shared external
+Docker network called `mampf_dev`:
 
-```bash
-just tunnel user@gpu-host
+```
+MaMpf app       →  mampf_dev  (alias: mampf)   →  http://mampf:3000
+MampfSearch api →  mampf_dev  (service: api)   →  http://api:8000
+MampfSearch worker → mampf_dev                 →  reaches mampf & api
 ```
 
-The tunnel forwards ports 8001, 8002, and 8003. It binds on the host gateway
-so Docker containers can reach it through `host.docker.internal`. No SSH daemon
-configuration changes are required on the GPU server.
+Docker DNS resolves `mampf` and `api` to the respective containers. No host
+ports are published for this traffic. The `mampf_dev` network is created
+automatically by each devcontainer's `initializeCommand`.
 
-## MaMpf Configuration
+## What Changed In The MaMpf Repo
 
-The MaMpf repository remains a separate project. Its development compose file
-should include:
+1. **Network attachment** (`docker/development/compose.yml`):
+   the `app` service joins `mampf_dev` with alias `mampf`.
 
-```yaml
-extra_hosts:
-  - "host.docker.internal:host-gateway"
-```
+2. **Devcontainer env** (`.devcontainer/compose.devcontainer.yml`):
+   sets `MAMPFSEARCH_BASE_URL=http://api:8000` and
+   `MAMPF_INTERNAL_BASE_URL=http://mampf:3000` automatically.
 
-It should publish MaMpf's development port, for example `3001:3001`, and its
-Rails development environment should allow `host.docker.internal`:
+3. **Rails host allowlist** (`config/environments/development.rb`):
+   derives the allowed host from `MAMPF_INTERNAL_BASE_URL`. Defaults to `localhost:3000` in case MaMpfSearch is not needed.
 
-```ruby
-config.hosts << "host.docker.internal"
-```
+4. **Media controller** (`app/controllers/media_controller.rb`):
+   builds video and transcript upload URLs from `MAMPF_INTERNAL_BASE_URL`
+   (falling back to `request.base_url`) so the worker receives URLs that he can access (mampf:3000/... instead of localhost:3001/...).
 
-Ideally MaMpf generates media and transcript URLs using
-`host.docker.internal:3001`. MampfSearch also contains a small unconditional
-safety-net conversion from `localhost` or `127.0.0.1` to
-`host.docker.internal` for URLs consumed by Docker containers. Public URLs are
-left unchanged.
 
 ## Offline Development And Tests
 
-Set `OFFLINE_MODE=true` to prevent model requests. Cached transcription,
-embedding, and reranking responses are used when present; a missing entry
-raises a clear cache-miss error instead of attempting a network request.
-
 ```bash
-OFFLINE_MODE=true pytest -q
+OFFLINE_MODE=true pytest -q          # use cached model responses
+just test-real-whisper <mp4-url>     # populate Whisper cache (needs tunnel)
+just test-real-embedding             # populate embedding cache (needs embedder)
 ```
-
-Normal development (`DEVELOPMENT=true`, `OFFLINE_MODE=false`) reads existing
-cache entries and stores successful remote responses under `data/cache/`.
-Production (`DEVELOPMENT=false`) bypasses this disk cache entirely.
-
-To populate model caches, keep the tunnel open and run the real test recipes:
-
-```bash
-just test-real-whisper https://example/video.mp4
-just test-real-embedding
-```
-
-The generated test fixtures are ignored by Git.
 
 ## Useful Commands
 
 ```bash
-just dev           # start local services
-just dev-down     # stop local services
-just dev-logs     # follow API logs
-just tunnel user@gpu-host
-just test          # offline test suite
-just database-migrate
+just dev                # start MampfSearch without devcontainer
+just dev-down           # stop
+just dev-logs           # follow API logs
+just tunnel user@gpu    # GPU SSH tunnel
+just test               # offline test suite
+just database-migrate   # apply Alembic migrations
 ```
+
+## Troubleshooting
+
+- **Ingestion fails with `Connection refused` for `mampf:3000`**: ensure both
+  devcontainers are running. Test from the worker:
+
+  ```bash
+  docker compose -f docker/docker-compose.yml exec worker curl -I http://mampf:3000/
+  ```
+
+- **Search client reports `Name or service not known` for `api`**: recreate
+  the MampfSearch containers so they join `mampf_dev`:
+
+  ```bash
+  docker compose -f docker/docker-compose.yml up -d --force-recreate api worker
+  ```
+
+- **Model requests fail**: the GPU tunnel is down. `host.docker.internal` is
+  used only for the SSH-forwarded GPU services (ports 8001–8003).

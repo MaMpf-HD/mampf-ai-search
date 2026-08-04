@@ -6,8 +6,9 @@
 - The API is used by a webapp that runs on a different server in production and during development in a local docker container. The other webapp called MaMpf is a ruby on rails application that uses the api to upload video which get transcribed and ingested to enable a hybrid search over the content.
 - The normal runtime is `docker/docker-compose.yml`: API, PostgreSQL with pgvector, Redis, GPU-backed embedding/reranking vLLM servers, and the Whisper worker run as separate services.
 - Compose requires a root `.env` because the database and API services load it with `env_file`; do not commit it.
+- The API and worker also require the shared external `mampf_dev` network; `just dev` and both devcontainers create it automatically.
 - The API container runs `alembic upgrade head` before starting `fastapi dev`, so schema changes must be compatible with startup migrations.
-- Development networking and SSH tunnel assumptions are documented in `documentation/dev-setup.md`; preserve the `host.docker.internal` behavior in `docker/docker-compose.yml` and `app/endpoints/ingest.py` when working on remote development flows.
+- Development networking and SSH tunnel assumptions are documented in `documentation/dev-setup.md`; MaMpf is reached through the shared `mampf_dev` Docker network, while `host.docker.internal` is retained only for SSH-tunneled GPU services.
 
 ## Commands
 

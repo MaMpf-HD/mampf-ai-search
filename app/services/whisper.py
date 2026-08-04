@@ -24,6 +24,9 @@ def transcribe_lesson(
 ) -> tuple[list[dict], str]:
     """Download local media, submit it to the GPU service, and upload VTT."""
 
+    audio_path = Path(audio_path)
+    vtt_path = Path(vtt_path)
+
     # TODO: Unhappy that we currently have to handle caching here seperatly compared to embeddings and so on due to side effects.
     # TODO: Revisit once, we refactored transcribing to use register pattern and also store transcripts on the server to be used
     # in case the lecture was already ingested at one point but we want to redo the ingestion without retranscribing it.
@@ -91,7 +94,11 @@ def _download_audio(video_url: str, audio_path: Path) -> None:
     try:
         subprocess.run(command, check=True, capture_output=True, text=True)
     except subprocess.CalledProcessError as exc:
-        raise TranscriptionError(f"Failed to extract audio from video: {video_url}") from exc
+        details = exc.stderr.strip() or exc.stdout.strip() or "no FFmpeg output"
+        logger.error("FFmpeg failed for %s: %s", video_url, details)
+        raise TranscriptionError(
+            f"Failed to extract audio from video: {video_url}: {details}"
+        ) from exc
 
 
 def _upload_vtt_file(vtt_path: Path, upload_url: str) -> None:

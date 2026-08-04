@@ -2,6 +2,7 @@ default:
     @just --list
 
 dev:
+    docker network inspect mampf_dev >/dev/null 2>&1 || docker network create mampf_dev
     docker compose -f docker/docker-compose.yml up --build
 
 dev-down:

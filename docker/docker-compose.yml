@@ -4,6 +4,7 @@ services:
       context: ..
       dockerfile: docker/Dockerfile
     extra_hosts:
+      # Required for the SSH-tunneled GPU services on the Docker host.
       - "host.docker.internal:host-gateway"
     env_file:
       - ../.env
@@ -21,6 +22,9 @@ services:
       retries: 5
     ports:
       - "8000:8000"
+    networks:
+      - default
+      - mampf_dev
     depends_on:
       db:
         condition: service_healthy
@@ -32,6 +36,7 @@ services:
       context: ..
       dockerfile: docker/Dockerfile.worker
     extra_hosts:
+      # Required for the SSH-tunneled GPU services on the Docker host.
       - "host.docker.internal:host-gateway"
     env_file:
       - ../.env
@@ -47,6 +52,9 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+    networks:
+      - default
+      - mampf_dev
 
   redis:
     image: redis:alpine
@@ -80,3 +88,5 @@ volumes:
 networks:
   default:
     name: mampfsearch_network
+  mampf_dev:
+    external: true
