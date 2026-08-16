@@ -5,11 +5,21 @@ from redis import Redis
 from rq import Queue
 from sqlmodel import create_engine
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 from contextlib import asynccontextmanager
 
-from app.endpoints import database, ingest, search
+from app.endpoints import database, health, ingest, search
 from app.core.config import get_settings
+from app.core.exceptions import (
+    ChunkingError,
+    DatabaseError,
+    EmbeddingError,
+    IngestionPipelineError,
+    RerankingError,
+    TranscriptUploadError,
+    TranscriptionError,
+)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -22,7 +32,6 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Initialize the AsyncOpenAI client
     app.state.openai_client = OpenAI(
         base_url=settings.EMBEDDING_BASE_URL,
         api_key="local"  # Dummy key for local embedder
@@ -48,10 +57,44 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="MaMpfsearch API", lifespan=lifespan)
 
-@app.get("/health")
-def health_check():
-    return {"status": "ok"}
+_UPSTREAM_ERRORS = (
+    EmbeddingError,
+    RerankingError,
+    IngestionPipelineError,
+    TranscriptionError,
+    TranscriptUploadError,
+    ChunkingError,
+    DatabaseError,
+)
 
+
+async def upstream_error_handler(request: Request, exc: Exception):
+    # Ensure to always return JSON response and never raw stack trace.
+    return JSONResponse(
+        status_code=503,
+        content={"detail": str(exc)},
+    )
+
+
+for _error in _UPSTREAM_ERRORS:
+    app.add_exception_handler(_error, upstream_error_handler)
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    logger.error(
+        "Unhandled exception while handling %s %s: %s",
+        request.method,
+        request.url.path,
+        exc,
+    )
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Internal server error"},
+    )
+
+
+app.include_router(health.router, tags=["health"])
 app.include_router(search.router, prefix="/lesson", tags=["search"])
 app.include_router(ingest.router, prefix="/lesson", tags=["ingest"])
 app.include_router(database.router, prefix="/lesson", tags=["database"])

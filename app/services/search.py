@@ -8,6 +8,7 @@ from openai import OpenAI
 from app.models.schemas import ChunkDB, ChunkSearchResult, Lesson, Lecture, Media, SearchFilters
 from app.services.reranking import score_relevance
 from app.core.config import get_settings
+from app.core.exceptions import EmbeddingError
 
 logger = logging.getLogger(__name__)
 
@@ -30,12 +31,15 @@ def detect_pg_language(query_text: str) -> str:
 
 
 def _get_embedding(client: OpenAI, text: str) -> List[float]:
-    response = client.embeddings.create(
-        model=settings.EMBEDDING_MODEL_NAME,
-        input=text,
-        timeout=settings.EMBEDDING_SINGLE_TIMEOUT
-    )
-    return response.data[0].embedding
+    try:
+        response = client.embeddings.create(
+            model=settings.EMBEDDING_MODEL_NAME,
+            input=text,
+            timeout=settings.EMBEDDING_SINGLE_TIMEOUT
+        )
+        return response.data[0].embedding
+    except Exception as e:
+        raise EmbeddingError(f"Failed to generate query embedding: {e}") from e
 
 
 def _apply_db_filters(query, filters: SearchFilters):

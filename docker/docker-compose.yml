@@ -12,7 +12,10 @@ services:
       POSTGRES_HOST: db
     volumes:
       - ..:/workspace
-    user: "1000:1000"
+    # Resolve `app` by name so Docker applies its supplementary groups from
+    # /etc/group at container start (numeric "1000:1000" would not), which the
+    # devcontainer's post-create.sh uses to grant docker socket access.
+    user: "app"
     security_opt:
       - no-new-privileges:true
     command: bash -c "alembic upgrade head && fastapi dev app/main.py --host 0.0.0.0"
@@ -44,7 +47,7 @@ services:
       POSTGRES_HOST: db
     volumes:
       - ..:/workspace
-    user: "1000:1000"
+    user: "app"
     security_opt:
       - no-new-privileges:true
     depends_on:

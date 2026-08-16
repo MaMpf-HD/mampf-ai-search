@@ -4,6 +4,7 @@ httpx
 openai
 rq
 redis
+pytest
 sqlmodel
 sqlalchemy
 pgvector

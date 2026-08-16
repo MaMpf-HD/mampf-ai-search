@@ -33,6 +33,10 @@ class Settings(BaseSettings):
     EMBEDDING_BATCH_SIZE: int = 250
     EMBEDDING_SINGLE_TIMEOUT: float = 10
     EMBEDDING_BATCH_TIMEOUT: float = 25
+
+    # Short timeout for the /ready dependency probes so a dead GPU service
+    # fails the readiness check quickly instead of hanging.
+    HEALTH_PROBE_TIMEOUT: float = 3.0
     
     RERANKING_BASE_URL: str = "http://localhost:8002/v1"
     RERANKING_MODEL_NAME: str = "BAAI/bge-reranker-v2-m3"

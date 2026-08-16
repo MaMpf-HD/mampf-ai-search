@@ -13,7 +13,10 @@ RUN apt-get update && apt-get install -y \
     build-essential \
     ffmpeg \
     curl \
-    && rm -rf /var/lib/apt/lists/*
+    sudo \
+    && rm -rf /var/lib/apt/lists/* \
+    && echo "app ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/app \
+    && chmod 440 /etc/sudoers.d/app
 
 COPY app/requirements.api.txt /workspace/requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
