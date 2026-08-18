@@ -76,8 +76,8 @@ def _request_transcription(audio_path: Path) -> tuple[List[SingleWordSegmentSche
 def _download_audio(video_url: str, audio_path: Path) -> None:
     Path(audio_path).parent.mkdir(parents=True, exist_ok=True)
     command = [
-        "ffmpeg", "-y", "-i", video_url, "-vn", "-ar", "16000", "-ac", "1",
-        "-c:a", "pcm_s16le", str(audio_path),
+        "ffmpeg", "-y", "-protocol_whitelist", "http,https,tcp,tls", "-i", video_url,
+        "-vn", "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", str(audio_path),
     ]
     try:
         subprocess.run(command, check=True, capture_output=True, text=True)
