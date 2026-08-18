@@ -4,12 +4,13 @@ from redis import Redis
 from rq import Queue
 from sqlmodel import create_engine
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Depends
 from fastapi.responses import JSONResponse
 from contextlib import asynccontextmanager
 
 from app.endpoints import database, health, ingest, search
 from app.core.config import get_settings
+from app.core.security import require_api_token
 from app.core.exceptions import (
     ChunkingError,
     DatabaseError,
@@ -91,6 +92,21 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
 
 
 app.include_router(health.router, tags=["health"])
-app.include_router(search.router, prefix="/lesson", tags=["search"])
-app.include_router(ingest.router, prefix="/lesson", tags=["ingest"])
-app.include_router(database.router, prefix="/lesson", tags=["database"])
+app.include_router(
+    search.router,
+    prefix="/lesson",
+    tags=["search"],
+    dependencies=[Depends(require_api_token)],
+)
+app.include_router(
+    ingest.router,
+    prefix="/lesson",
+    tags=["ingest"],
+    dependencies=[Depends(require_api_token)],
+)
+app.include_router(
+    database.router,
+    prefix="/lesson",
+    tags=["database"],
+    dependencies=[Depends(require_api_token)],
+)
