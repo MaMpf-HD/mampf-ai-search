@@ -13,12 +13,16 @@ settings = get_settings()
 class SingleWordSegmentSchema(TypedDict):
     """
     Mirror of whisperx SingleWordSegment.
-    So that we can use it without importing whisperx (sadly using TYPE_CHECKING does not work in that case)
+    So that we can use it without importing whisperx (sadly using TYPE_CHECKING does not work in that case, because pydantic needs to validate it.)
     """
     word: str
     start: float
     end: float
     score: float
+
+class TranscriptStoreData(BaseModel):
+    word_segments: List[SingleWordSegmentSchema]
+    language: str
 
 class IngestRequest(BaseModel):
     media_id: str

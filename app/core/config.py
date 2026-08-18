@@ -63,7 +63,7 @@ class Settings(BaseSettings):
     JOB_TIMEOUT_SECONDS: int = 3500
     
     AUDIO_DIR: Path = "/workspace/data"
-    TRANSCRIPT_DIR: Path = "/workspace/data"
+    TRANSCRIPT_STORE_DIR: Path = "/workspace/data/transcripts"
     CACHE_DIR: Path = "data/cache"
     
     TARGET_CHUNK_SIZE: int = 150

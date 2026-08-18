@@ -4,51 +4,36 @@ import logging
 import subprocess
 import time
 from pathlib import Path
+from typing import List
 
 import httpx
 import requests
+from pydantic import TypeAdapter
 
 from app.core.config import get_settings
 from app.core.exceptions import CacheMissError, TranscriptUploadError, TranscriptionError
-from app.utils.caching import read_cache, write_cache
+from app.models.schemas import SingleWordSegmentSchema
 
 logger = logging.getLogger(__name__)
 settings = get_settings()
+
+_words_validator = TypeAdapter(List[SingleWordSegmentSchema])
 
 
 def transcribe_lesson(
     video_url: str,
     audio_path: Path,
-    vtt_path: Path,
-    transcript_upload_url: str,
-) -> tuple[list[dict], str]:
-    """Download local media, submit it to the GPU service, and upload VTT."""
+) -> tuple[List[SingleWordSegmentSchema], str, str]:
 
-    audio_path = Path(audio_path)
-    vtt_path = Path(vtt_path)
+    if settings.DEVELOPMENT and settings.OFFLINE_MODE:
+        raise CacheMissError(f"No offline cache entry for transcription: {video_url}")
 
-    # TODO: Unhappy that we currently have to handle caching here seperatly compared to embeddings and so on due to side effects.
-    # TODO: Revisit once, we refactored transcribing to use register pattern and also store transcripts on the server to be used
-    # in case the lecture was already ingested at one point but we want to redo the ingestion without retranscribing it.
-    cache_key = {"video_url": video_url}
-    cached_result = read_cache("transcription", cache_key)
-    if cached_result is not None:
-        words, language, vtt = cached_result
-    else:
-        if settings.DEVELOPMENT and settings.OFFLINE_MODE:
-            raise CacheMissError(f"No offline cache entry for transcription: {video_url}")
-        _download_audio(video_url, audio_path)
-        words, language, vtt = _request_transcription(video_url, audio_path)
-        write_cache("transcription", cache_key, (words, language, vtt))
-
-    Path(vtt_path).parent.mkdir(parents=True, exist_ok=True)
-    Path(vtt_path).write_text(vtt, encoding="utf-8")
-    _upload_vtt_file(vtt_path, transcript_upload_url)
-    return words, language
+    _download_audio(video_url, audio_path)
+    words, language, vtt = _request_transcription(audio_path)
+    return words, language, vtt
 
 
-def _request_transcription(video_url: str, audio_path: Path) -> tuple[list[dict], str, str]:
-    """Call the remote service using short, retryable polling requests."""
+def _request_transcription(audio_path: Path) -> tuple[List[SingleWordSegmentSchema], str, str]:
     base_url = settings.WHISPER_BASE_URL.rstrip("/")
     try:
         with audio_path.open("rb") as audio_file:
@@ -77,7 +62,8 @@ def _request_transcription(video_url: str, audio_path: Path) -> tuple[list[dict]
             continue
 
         if result.get("status") == "done":
-            return result["word_segments"], result["language"], result["vtt"]
+            words = _words_validator.validate_python(result["word_segments"])
+            return words, result["language"], result["vtt"]
         if result.get("status") == "error":
             raise TranscriptionError(result.get("error", "Remote transcription failed"))
         time.sleep(settings.WHISPER_POLL_INTERVAL)
@@ -101,7 +87,7 @@ def _download_audio(video_url: str, audio_path: Path) -> None:
         ) from exc
 
 
-def _upload_vtt_file(vtt_path: Path, upload_url: str) -> None:
+def upload_vtt_file(vtt_path: Path, upload_url: str) -> None:
     try:
         with Path(vtt_path).open("rb") as file:
             response = requests.post(

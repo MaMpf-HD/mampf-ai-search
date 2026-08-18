@@ -4,6 +4,7 @@ from app.core.config import get_settings
 from app.core.exceptions import CacheMissError
 from app.utils.caching import cached
 from app.services.chunking import chunk_lesson
+from app.services.transcript_store import load_transcript, save_transcript, vtt_path
 
 
 def _words(count=4):
@@ -42,3 +43,26 @@ def test_offline_cache_hit_and_miss(monkeypatch, tmp_path):
     assert remote("cached") == {"value": "cached"}
     with pytest.raises(CacheMissError):
         remote("missing")
+
+
+@pytest.mark.offline
+def test_transcript_store_roundtrip(monkeypatch, tmp_path):
+    monkeypatch.setattr(get_settings(), "TRANSCRIPT_STORE_DIR", str(tmp_path))
+
+    media_id = 42
+    words = _words(10)
+    language = "en"
+    vtt_content = "WEBVTT\n\n00:00:00.000 --> 00:00:01.000\nword-0\n"
+
+    assert load_transcript(media_id) is None
+
+    save_transcript(media_id, words, language, vtt_content)
+
+    loaded = load_transcript(media_id)
+    assert loaded is not None
+    loaded_words, loaded_lang, loaded_vtt = loaded
+    assert loaded_words == words
+    assert loaded_lang == language
+    assert loaded_vtt == vtt_content
+
+    assert vtt_path(media_id).exists()
