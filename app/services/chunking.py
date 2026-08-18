@@ -4,18 +4,15 @@ import logging
 
 from app.core.config import get_settings
 from app.core.exceptions import ChunkingError
-from app.models.schemas import Chunk
-from typing import TypedDict, List, TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from whisperx.schema import SingleWordSegment
+from app.models.schemas import Chunk, SingleWordSegmentSchema
+from typing import List
 
     
 logger = logging.getLogger(__name__)
 
 settings = get_settings()
 
-def chunk_lesson(word_segments: List[SingleWordSegment],
+def chunk_lesson(word_segments: List[SingleWordSegmentSchema],
                   language: str,
                   target_chunk_size: int =settings.TARGET_CHUNK_SIZE,
                   max_chunk_size: int =settings.MAX_CHUNK_SIZE,
@@ -25,7 +22,7 @@ def chunk_lesson(word_segments: List[SingleWordSegment],
         raise ChunkingError("No word segments provided for chunking.")
         
     chunks = []
-    current_words: List[SingleWordSegment] = [] 
+    current_words: List[SingleWordSegmentSchema] = [] 
     
     for i, word_data in enumerate(word_segments):
         current_words.append(word_data)
