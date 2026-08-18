@@ -21,7 +21,8 @@ def get_embedding_client() -> OpenAI:
     if _embedding_client is None:
         _embedding_client = OpenAI(
             base_url=settings.EMBEDDING_BASE_URL,
-            api_key="local"  # Dummy key for local embedder
+            api_key="local",  # Dummy key for local embedder
+            max_retries=1,
         )
     
     return _embedding_client

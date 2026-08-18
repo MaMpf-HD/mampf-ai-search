@@ -1,6 +1,5 @@
 import logging
 
-from openai import OpenAI
 from redis import Redis
 from rq import Queue
 from sqlmodel import create_engine
@@ -27,16 +26,14 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+for _lib in ("openai", "httpcore", "httpcore2", "httpx"):
+    logging.getLogger(_lib).setLevel(logging.WARNING)
+
 settings = get_settings()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    app.state.openai_client = OpenAI(
-        base_url=settings.EMBEDDING_BASE_URL,
-        api_key="local"  # Dummy key for local embedder
-    )
-    
     app.state.redis_conn = Redis(host=settings.REDIS_HOST, port=settings.REDIS_PORT)
     
     app.state.transcription_queue = Queue(
@@ -53,7 +50,6 @@ async def lifespan(app: FastAPI):
     yield
     
     app.state.redis_conn.close()
-    app.state.openai_client.close()
 
 app = FastAPI(title="MaMpfsearch API", lifespan=lifespan)
 

@@ -4,13 +4,15 @@ from fastapi import Depends
 
 from sqlalchemy.engine.base import Engine
 from rq import Queue
-from openai import OpenAI
 from fastapi import Request
 
 from sqlmodel import Session
 
-def get_openai_client(request: Request) -> OpenAI:
-    return request.app.state.openai_client
+from app.services.embedding import get_embedding_client
+
+
+def get_openai_client():
+    return get_embedding_client()
 
 def get_redis_connection(request: Request):
     return request.app.state.redis_conn
