@@ -8,7 +8,7 @@ dev:
 dev-down:
     docker compose -f docker/docker-compose.yml down
 
-dev-logs service="api":
+dev-logs service="api worker":
     docker compose -f docker/docker-compose.yml logs -f {{service}}
 
 tunnel remote:
