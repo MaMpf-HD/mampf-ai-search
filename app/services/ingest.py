@@ -30,13 +30,15 @@ def ingest_media_pipeline(media_rails_id: int,
                            metadata: Dict,
                            lesson_rails_id: int | None = None):
 
-    audio_path = f"{settings.AUDIO_DIR}/{media_rails_id}.wav"
+    audio_path = Path(f"{settings.AUDIO_DIR}/{media_rails_id}.wav")
 
     try:
         stored = load_transcript(media_rails_id)
         if stored is not None:
+            logger.info("[%d] Using cached transcript.", media_rails_id)
             word_segments, language, vtt = stored
         else:
+            logger.info("[%d] No cached transcript, requesting transcription...", media_rails_id)
             word_segments, language, vtt = transcribe_lesson(video_url, audio_path)
             save_transcript(media_rails_id, word_segments, language, vtt)
 

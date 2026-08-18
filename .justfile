@@ -1,14 +1,14 @@
 default:
     @just --list
 
-dev:
+up:
     docker network inspect mampf_dev >/dev/null 2>&1 || docker network create mampf_dev
     docker compose -f docker/docker-compose.yml up --build
 
-dev-down:
+down:
     docker compose -f docker/docker-compose.yml down
 
-dev-logs service="api worker":
+logs service="api worker":
     docker compose -f docker/docker-compose.yml logs -f {{service}}
 
 tunnel remote:
@@ -46,3 +46,9 @@ database-update message="update":
 
 database-migrate:
     cd ./docker && docker compose run --rm api alembic upgrade head
+
+rebuild service="worker":
+    docker compose -f docker/docker-compose.yml up -d --build --force-recreate --no-deps {{service}}
+
+rebuild-all:
+    docker compose -f docker/docker-compose.yml up -d --build --force-recreate

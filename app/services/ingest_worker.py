@@ -14,6 +14,11 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+for _lib in ("openai", "httpcore", "httpcore2", "httpx", "urllib3", "sqlalchemy", "sqlalchemy.engine"):
+    logging.getLogger(_lib).setLevel(logging.WARNING)
+
+logging.getLogger('sqlalchemy.engine.Engine').disabled = True
+
 settings = get_settings()
 
 # Worker script running in the local CPU-only worker container.
@@ -27,6 +32,8 @@ def ingest_media_job(
         metadata: dict,
         lesson_rails_id: int | None = None
 ):
+
+    logger.info(f"Starting ingest_media_job for media_rails_id={media_rails_id}, lecture_rails_id={lecture_rails_id}, course_rails_id={course_rails_id}, lesson_rails_id={lesson_rails_id}")
     
     return ingest_media_pipeline(
         media_rails_id=media_rails_id,

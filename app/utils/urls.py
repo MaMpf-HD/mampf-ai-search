@@ -4,7 +4,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 LOCAL_HOSTS = {"localhost", "127.0.0.1"}
 MAMPF_CONTAINER_BASE_URL = os.getenv(
-    "MAMPF_CONTAINER_BASE_URL", "http://mampf:3000"
+    "MAMPF_CONTAINER_BASE_URL"
 )
 
 

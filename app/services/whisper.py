@@ -34,6 +34,8 @@ def transcribe_lesson(
 
 
 def _request_transcription(audio_path: Path) -> tuple[List[SingleWordSegmentSchema], str, str]:
+    audio_path = Path(audio_path)
+
     base_url = settings.WHISPER_BASE_URL.rstrip("/")
     try:
         with audio_path.open("rb") as audio_file:
