@@ -1,6 +1,10 @@
+from typing import Self
 from pathlib import Path
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from functools import lru_cache
+
+DEFAULT_DEV_SECRET = "development-secret-for-mampf-search-authentication-32chars"
 
 @lru_cache
 def get_settings():
@@ -11,6 +15,12 @@ class Settings(BaseSettings):
     
     DEVELOPMENT: bool = True
     OFFLINE_MODE: bool = False
+
+    # Authentication shared secret (with MaMpf MAMPFSEARCH_API_SECRET)
+    # Supports comma-separated secrets ("new_key,old_key") for zero-downtime rotation.
+    MAMPF_API_SECRET: str = DEFAULT_DEV_SECRET
+    MAMPF_API_TOKEN_TTL: int = 60
+    MAMPF_API_SKEW: int = 10
     
     REDIS_HOST: str = "redis"
     REDIS_PORT: int = 6379
@@ -70,4 +80,29 @@ class Settings(BaseSettings):
     MAX_CHUNK_SIZE: int = 350
     OVERLAP_CHUNK_SIZE: int = 150
 
-    model_config = SettingsConfigDict(env_file="../.env")
+    model_config = SettingsConfigDict(env_file="../.env", extra="ignore")
+
+    @model_validator(mode="after")
+    def validate_security(self) -> Self:
+        raw_secret = self.MAMPF_API_SECRET.strip() if self.MAMPF_API_SECRET else ""
+
+        if not self.DEVELOPMENT:
+            if not raw_secret:
+                raise ValueError("MAMPF_API_SECRET must be set in production (DEVELOPMENT=False).")
+            if raw_secret == DEFAULT_DEV_SECRET:
+                raise ValueError(
+                    "MAMPF_API_SECRET cannot use the default development secret in production (DEVELOPMENT=False). "
+                    "Generate a secure random key using `openssl rand -hex 32`."
+                )
+
+        secrets = [s.strip() for s in raw_secret.split(",") if s.strip()]
+        if not secrets:
+            raise ValueError("MAMPF_API_SECRET must contain at least one valid secret.")
+
+        for s in secrets:
+            if len(s) < 32:
+                raise ValueError(
+                    f"Each secret in MAMPF_API_SECRET must be at least 32 characters long (found length {len(s)})."
+                )
+
+        return self
