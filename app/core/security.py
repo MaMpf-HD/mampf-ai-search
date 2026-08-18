@@ -4,11 +4,14 @@ import hmac
 import json
 import secrets
 import time
+import logging
 from typing import Any, Dict
 
 from fastapi import Depends, HTTPException, Request, status
 
 from app.core.config import Settings, get_settings
+
+logger = logging.getLogger(__name__)
 
 
 def create_api_token(
@@ -55,16 +58,28 @@ def require_api_token(
     )
 
     if not auth_header or not auth_header.startswith("Bearer "):
+        logger.warning(
+            "API auth rejected on %s: missing or invalid Authorization header",
+            request.url.path,
+        )
         raise unauthorized_exc
 
     token = auth_header[7:].strip()
     parts = token.split(".")
     if len(parts) != 2:
+        logger.warning(
+            "API auth rejected on %s: malformed token structure (expected 2 parts)",
+            request.url.path,
+        )
         raise unauthorized_exc
 
     payload_b64, signature = parts
     configured_secrets = [s.strip() for s in settings.MAMPF_API_SECRET.split(",") if s.strip()]
     if not configured_secrets:
+        logger.error(
+            "API auth rejected on %s: no secrets configured in MAMPF_API_SECRET",
+            request.url.path,
+        )
         raise unauthorized_exc
 
     # Check signature against configured secrets (supports zero-downtime key rotation)
@@ -80,6 +95,10 @@ def require_api_token(
             break
 
     if not valid_signature:
+        logger.warning(
+            "API auth rejected on %s: signature verification failed",
+            request.url.path,
+        )
         raise unauthorized_exc
 
     # Restore base64url padding and parse JSON payload
@@ -88,26 +107,61 @@ def require_api_token(
         payload_b64_padded = payload_b64 + ("=" * padding_needed)
         payload_bytes = base64.urlsafe_b64decode(payload_b64_padded.encode("ascii"))
         payload = json.loads(payload_bytes.decode("utf-8"))
-    except Exception:
+    except Exception as exc:
+        logger.warning(
+            "API auth rejected on %s: failed to decode/parse token payload: %s",
+            request.url.path,
+            exc,
+        )
         raise unauthorized_exc
 
     if not isinstance(payload, dict):
+        logger.warning(
+            "API auth rejected on %s: token payload is not a JSON object",
+            request.url.path,
+        )
         raise unauthorized_exc
 
     # Verify purpose
     if payload.get("purpose") != "mampfsearch_api":
+        logger.warning(
+            "API auth rejected on %s: invalid purpose '%s'",
+            request.url.path,
+            payload.get("purpose"),
+        )
         raise unauthorized_exc
 
     # Verify scope (binds token to the targeted endpoint path)
     if payload.get("scope") != request.url.path:
+        logger.warning(
+            "API auth rejected on %s: scope mismatch (token scope: '%s')",
+            request.url.path,
+            payload.get("scope"),
+        )
         raise unauthorized_exc
 
     # Verify expiration (accounting for clock-skew tolerance)
     expires_at = payload.get("expires_at")
     if not isinstance(expires_at, (int, float)):
+        logger.warning(
+            "API auth rejected on %s: missing or invalid expires_at field",
+            request.url.path,
+        )
         raise unauthorized_exc
 
     if expires_at <= (time.time() - settings.MAMPF_API_SKEW):
+        logger.warning(
+            "API auth rejected on %s: token expired at %s (current time: %s, skew: %ds)",
+            request.url.path,
+            expires_at,
+            int(time.time()),
+            settings.MAMPF_API_SKEW,
+        )
         raise unauthorized_exc
 
+    logger.info(
+        "API auth validated for %s (nonce: %s)",
+        request.url.path,
+        payload.get("nonce"),
+    )
     return payload
