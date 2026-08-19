@@ -1,4 +1,8 @@
+import json
 import logging
+import math
+import random
+from pathlib import Path
 from typing import List, Tuple, Optional
 import langdetect
 from sqlalchemy import select, func, CTE, or_
@@ -7,8 +11,10 @@ from openai import OpenAI
 
 from app.models.schemas import ChunkDB, ChunkSearchResult, Lesson, Lecture, Media, SearchFilters
 from app.services.reranking import score_relevance
+from app.services.embedding import get_embedding_client
 from app.core.config import get_settings
-from app.core.exceptions import EmbeddingError
+from app.core.exceptions import CacheMissError, EmbeddingError
+from app.utils.caching import cached
 
 logger = logging.getLogger(__name__)
 
@@ -30,15 +36,39 @@ def detect_pg_language(query_text: str) -> str:
     return mapping.get(lang_code, "simple")
 
 
-def _get_embedding(client: OpenAI, text: str) -> List[float]:
+def _get_fallback_embedding() -> List[float]:
+    cache_dir = Path(settings.CACHE_DIR)
+    if cache_dir.exists():
+        cache_files = list(cache_dir.glob("embeddings_*.json"))
+        if cache_files:
+            chosen_file = random.choice(cache_files)
+            try:
+                with chosen_file.open("r", encoding="utf-8") as f:
+                    embeddings = json.load(f)
+                    if embeddings and isinstance(embeddings, list):
+                        return random.choice(embeddings)
+            except Exception as exc:
+                logger.warning("Failed to load fallback embedding from %s: %s", chosen_file, exc)
+
+    vec = [random.uniform(-1.0, 1.0) for _ in range(settings.EMBEDDING_DIM)]
+    norm = math.sqrt(sum(x * x for x in vec)) or 1.0
+    return [x / norm for x in vec]
+
+
+@cached("query_embeddings")
+def _get_embedding(text: str) -> List[float]:
+    client = get_embedding_client()
     try:
         response = client.embeddings.create(
             model=settings.EMBEDDING_MODEL_NAME,
             input=text,
-            timeout=settings.EMBEDDING_SINGLE_TIMEOUT
+            timeout=settings.EMBEDDING_SINGLE_TIMEOUT,
         )
         return response.data[0].embedding
     except Exception as e:
+        if settings.DEVELOPMENT:
+            logger.warning("Query embedding failed offline for '%s', using random cached fallback: %s", text, e)
+            return _get_fallback_embedding()
         raise EmbeddingError(f"Failed to generate query embedding: {e}") from e
 
 
@@ -147,7 +177,6 @@ def _rerank_search_results(
 def hybrid_search(
     session: Session,
     query_text: str,
-    embedding_client: OpenAI,
     filters: SearchFilters,
     top_k: int,
     rrf_k: int,
@@ -160,7 +189,7 @@ def hybrid_search(
         
     language = detect_pg_language(query_text)
     logger.info(f"Detected language for search: {language}")
-    query_vector = _get_embedding(embedding_client, query_text)
+    query_vector = _get_embedding(query_text)
     
     # retrieve more matches from full text search and vector search for more precision in rrf.
     # for example, say k = 5 and take chunk i which is place 6 in fts and place 1 in vector search. 

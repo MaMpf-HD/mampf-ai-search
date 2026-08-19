@@ -1,8 +1,9 @@
 import logging
+import random
 import httpx
 from typing import List
 from app.core.config import get_settings
-from app.core.exceptions import RerankingError 
+from app.core.exceptions import CacheMissError, RerankingError 
 from app.models.schemas import SentenceMatch, ChunkDB, ChunkSentenceScores
 from app.utils.caching import cached
 
@@ -30,7 +31,15 @@ def score_relevance(query: str, sentences: List[str]) -> List[float]:
     for i in range(0, len(sentences), settings.RERANKING_BATCH_SIZE):
         batch_sentences = sentences[i: i + settings.RERANKING_BATCH_SIZE]
 
-        scores.extend(_score_batch(query, tuple(batch_sentences)))
+        try:
+            batch_scores = _score_batch(query, tuple(batch_sentences))
+        except CacheMissError:
+            if settings.DEVELOPMENT:
+                batch_scores = [round(random.uniform(0.15, 0.95), 3) for _ in batch_sentences]
+            else:
+                raise
+
+        scores.extend(batch_scores)
 
     return scores
 
@@ -49,6 +58,9 @@ def _score_batch(query: str, batch_sentences: tuple[str, ...]) -> list[float]:
         )
         response.raise_for_status()
     except httpx.HTTPError as e:
+        if settings.DEVELOPMENT:
+            logger.warning("Reranker offline, returning random scores for UI color grading: %s", e)
+            return [round(random.uniform(0.15, 0.95), 3) for _ in batch_sentences]
         logger.error(f"Failed to generate relevance scores: {e}")
         raise RerankingError(f"Failed to score relevance: {e}") from e
 

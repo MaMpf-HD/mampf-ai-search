@@ -10,6 +10,8 @@ DEFAULT_DEV_SECRET = "development-secret-for-mampf-search-authentication-32chars
 def get_settings():
     return Settings()
 
+ROOT_DIR = Path(__file__).resolve().parents[2]
+
 # All settings are overridden by .env file
 class Settings(BaseSettings):
     
@@ -72,9 +74,9 @@ class Settings(BaseSettings):
     TRANSCRIPTION_QUEUE_NAME: str = "transcription"
     JOB_TIMEOUT_SECONDS: int = 3500
     
-    AUDIO_DIR: Path = "/workspace/data"
-    TRANSCRIPT_STORE_DIR: Path = "/workspace/data/transcripts"
-    CACHE_DIR: Path = "data/cache"
+    AUDIO_DIR: Path = ROOT_DIR / "data" / "audio"
+    TRANSCRIPT_STORE_DIR: Path = ROOT_DIR / "data" / "transcripts"
+    CACHE_DIR: Path = ROOT_DIR / "data" / "cache"
     
     TARGET_CHUNK_SIZE: int = 150
     MAX_CHUNK_SIZE: int = 350

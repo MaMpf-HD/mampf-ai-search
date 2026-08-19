@@ -117,10 +117,16 @@ def build_readiness(
         "whisper": _check_whisper(),
     }
 
-    capabilities = {
-        "search": all(components[name]["ok"] for name in SEARCH_COMPONENTS),
-        "ingest": all(components[name]["ok"] for name in INGEST_COMPONENTS),
-    }
+    if settings.DEVELOPMENT:
+        capabilities = {
+            "search": components["database"]["ok"] and components["redis"]["ok"],
+            "ingest": components["database"]["ok"] and components["redis"]["ok"] and components["queue"]["ok"],
+        }
+    else:
+        capabilities = {
+            "search": all(components[name]["ok"] for name in SEARCH_COMPONENTS),
+            "ingest": all(components[name]["ok"] for name in INGEST_COMPONENTS),
+        }
 
     if capabilities["search"] and capabilities["ingest"]:
         status = "ok"

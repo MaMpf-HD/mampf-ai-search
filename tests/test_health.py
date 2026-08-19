@@ -39,8 +39,41 @@ def test_build_readiness_ok(monkeypatch):
 
 
 @pytest.mark.offline
-def test_build_readiness_reranker_down_disables_search(monkeypatch):
+def test_build_readiness_dev_mode_gpu_down_keeps_capabilities(monkeypatch):
     _stub_components(monkeypatch)
+    monkeypatch.setattr(health.settings, "DEVELOPMENT", True)
+    monkeypatch.setattr(health, "_check_reranker", lambda: {"ok": False, "error": "offline"})
+    monkeypatch.setattr(health, "_check_whisper", lambda: {"ok": False, "error": "offline"})
+    monkeypatch.setattr(health, "_check_embedder", lambda client: {"ok": False, "error": "offline"})
+
+    result = health.build_readiness(
+        openai_client=None,
+        redis_connection=None,
+        database_engine=None,
+    )
+
+    assert result["capabilities"] == {"search": True, "ingest": True}
+
+
+@pytest.mark.offline
+def test_build_readiness_dev_mode_db_down_disables_capabilities(monkeypatch):
+    _stub_components(monkeypatch)
+    monkeypatch.setattr(health.settings, "DEVELOPMENT", True)
+    monkeypatch.setattr(health, "_check_database", lambda engine: {"ok": False, "error": "db down"})
+
+    result = health.build_readiness(
+        openai_client=None,
+        redis_connection=None,
+        database_engine=None,
+    )
+
+    assert result["capabilities"] == {"search": False, "ingest": False}
+
+
+@pytest.mark.offline
+def test_build_readiness_prod_reranker_down_disables_search(monkeypatch):
+    _stub_components(monkeypatch)
+    monkeypatch.setattr(health.settings, "DEVELOPMENT", False)
     monkeypatch.setattr(health, "_check_reranker", lambda: {"ok": False})
 
     result = health.build_readiness(
@@ -54,8 +87,9 @@ def test_build_readiness_reranker_down_disables_search(monkeypatch):
 
 
 @pytest.mark.offline
-def test_build_readiness_whisper_down_disables_ingest(monkeypatch):
+def test_build_readiness_prod_whisper_down_disables_ingest(monkeypatch):
     _stub_components(monkeypatch)
+    monkeypatch.setattr(health.settings, "DEVELOPMENT", False)
     monkeypatch.setattr(health, "_check_whisper", lambda: {"ok": False})
 
     result = health.build_readiness(
@@ -69,8 +103,9 @@ def test_build_readiness_whisper_down_disables_ingest(monkeypatch):
 
 
 @pytest.mark.offline
-def test_build_readiness_all_down(monkeypatch):
+def test_build_readiness_prod_all_down(monkeypatch):
     _stub_components(monkeypatch)
+    monkeypatch.setattr(health.settings, "DEVELOPMENT", False)
     monkeypatch.setattr(health, "_check_reranker", lambda: {"ok": False})
     monkeypatch.setattr(health, "_check_whisper", lambda: {"ok": False})
     monkeypatch.setattr(health, "_check_queue", lambda conn: {"ok": False})
@@ -107,17 +142,18 @@ def test_ready_endpoint_reports_capabilities(monkeypatch):
 
 
 @pytest.mark.offline
-def test_upstream_error_returns_503_json():
+def test_upstream_error_returns_503_json(monkeypatch):
+    from app.endpoints import search
     from app.core.config import get_settings
-    from app.core.deps import get_database_session, get_openai_client
+    from app.core.deps import get_database_session
     from app.core.exceptions import EmbeddingError
     from app.core.security import create_api_token
 
-    def raise_embedding_error():
+    def raise_embedding_error(*args, **kwargs):
         raise EmbeddingError("embedder down")
 
+    monkeypatch.setattr(search, "hybrid_search", raise_embedding_error)
     token = create_api_token(get_settings().MAMPF_API_SECRET, "/lesson/search")
-    app.dependency_overrides[get_openai_client] = raise_embedding_error
     app.dependency_overrides[get_database_session] = lambda: None
     try:
         response = TestClient(app).post(
@@ -133,16 +169,17 @@ def test_upstream_error_returns_503_json():
 
 
 @pytest.mark.offline
-def test_unhandled_exception_returns_500_json():
+def test_unhandled_exception_returns_500_json(monkeypatch):
+    from app.endpoints import search
     from app.core.config import get_settings
-    from app.core.deps import get_database_session, get_openai_client
+    from app.core.deps import get_database_session
     from app.core.security import create_api_token
 
-    def raise_runtime_error():
+    def raise_runtime_error(*args, **kwargs):
         raise RuntimeError("boom")
 
+    monkeypatch.setattr(search, "hybrid_search", raise_runtime_error)
     token = create_api_token(get_settings().MAMPF_API_SECRET, "/lesson/search")
-    app.dependency_overrides[get_openai_client] = raise_runtime_error
     app.dependency_overrides[get_database_session] = lambda: None
     try:
         response = TestClient(app, raise_server_exceptions=False).post(

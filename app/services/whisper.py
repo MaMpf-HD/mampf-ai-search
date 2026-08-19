@@ -49,6 +49,11 @@ def _request_transcription(audio_path: Path) -> tuple[List[SingleWordSegmentSche
         response.raise_for_status()
         job_id = response.json()["job_id"]
     except (OSError, httpx.HTTPError, KeyError, ValueError) as exc:
+        if settings.DEVELOPMENT:
+            raise TranscriptionError(
+                f"Whisper service is unreachable at {base_url} and no cached transcript exists for this media. "
+                "In offline development, use preseeded media IDs (8, 9, 10) or connect to the GPU service."
+            ) from exc
         raise TranscriptionError(f"Could not submit audio to whisper service: {exc}") from exc
 
     deadline = time.monotonic() + settings.WHISPER_RESULT_TIMEOUT

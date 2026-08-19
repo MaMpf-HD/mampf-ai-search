@@ -66,3 +66,54 @@ def test_transcript_store_roundtrip(monkeypatch, tmp_path):
     assert loaded_vtt == vtt_content
 
     assert vtt_path(media_id).exists()
+
+
+@pytest.mark.offline
+def test_query_embedding_offline_fallback(monkeypatch, tmp_path):
+    settings = get_settings()
+    monkeypatch.setattr(settings, "DEVELOPMENT", True)
+    monkeypatch.setattr(settings, "OFFLINE_MODE", False)
+    monkeypatch.setattr(settings, "CACHE_DIR", tmp_path)
+
+    from app.services.search import _get_embedding
+
+    vector = _get_embedding("Vektorraum")
+    assert isinstance(vector, list)
+    assert len(vector) == settings.EMBEDDING_DIM
+    # Verify non-zero vector to ensure pgvector cosine distance safety
+    assert any(x != 0.0 for x in vector)
+
+
+@pytest.mark.offline
+def test_reranking_offline_random_scores(monkeypatch, tmp_path):
+    settings = get_settings()
+    monkeypatch.setattr(settings, "DEVELOPMENT", True)
+    monkeypatch.setattr(settings, "OFFLINE_MODE", False)
+    monkeypatch.setattr(settings, "CACHE_DIR", tmp_path)
+
+    from app.services.reranking import score_relevance
+
+    sentences = ["Satz 1 über Vektoren.", "Satz 2 über Matrizen.", "Satz 3 über Determinanten."]
+    scores = score_relevance("Vektoren", sentences)
+
+    assert len(scores) == len(sentences)
+    assert all(0.15 <= s <= 0.95 for s in scores)
+
+
+@pytest.mark.offline
+def test_whisper_offline_explicit_error(monkeypatch, tmp_path):
+    settings = get_settings()
+    monkeypatch.setattr(settings, "DEVELOPMENT", True)
+    monkeypatch.setattr(settings, "OFFLINE_MODE", False)
+    monkeypatch.setattr(settings, "WHISPER_BASE_URL", "http://127.0.0.1:59999")
+
+    from app.services import whisper
+    from app.core.exceptions import TranscriptionError
+
+    dummy_audio = tmp_path / "test.wav"
+    dummy_audio.write_bytes(b"dummy")
+    monkeypatch.setattr(whisper, "_download_audio", lambda url, path: None)
+
+    with pytest.raises(TranscriptionError, match="preseeded media IDs"):
+        whisper.transcribe_lesson("http://example.com/video.mp4", dummy_audio)
+
