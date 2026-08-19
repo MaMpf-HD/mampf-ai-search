@@ -5,6 +5,7 @@ import subprocess
 import time
 from pathlib import Path
 from typing import List
+from urllib.parse import urlsplit
 
 import httpx
 import requests
@@ -12,6 +13,7 @@ from pydantic import TypeAdapter
 
 from app.core.config import get_settings
 from app.core.exceptions import CacheMissError, TranscriptUploadError, TranscriptionError
+from app.core.security import create_api_token
 from app.models.schemas import SingleWordSegmentSchema
 
 logger = logging.getLogger(__name__)
@@ -73,10 +75,27 @@ def _request_transcription(audio_path: Path) -> tuple[List[SingleWordSegmentSche
     raise TranscriptionError("Timed out waiting for remote whisper transcription")
 
 
+def _generate_bearer_token(target_url: str) -> str:
+    configured_secrets = [s.strip() for s in settings.MAMPF_API_SECRET.split(",") if s.strip()]
+    if not configured_secrets:
+        raise ValueError("MAMPF_API_SECRET is not configured")
+    scope = urlsplit(target_url).path
+    return create_api_token(secret=configured_secrets[0], scope=scope)
+
+
 def _download_audio(video_url: str, audio_path: Path) -> None:
     Path(audio_path).parent.mkdir(parents=True, exist_ok=True)
+    try:
+        token = _generate_bearer_token(video_url)
+    except ValueError as exc:
+        logger.error("Failed to generate API token for audio download from %s: %s", video_url, exc)
+        raise TranscriptionError(f"Cannot download audio: {exc}") from exc
+
     command = [
-        "ffmpeg", "-y", "-protocol_whitelist", "http,https,tcp,tls", "-i", video_url,
+        "ffmpeg", "-y",
+        "-protocol_whitelist", "http,https,tcp,tls",
+        "-headers", f"Authorization: Bearer {token}\r\n",
+        "-i", video_url,
         "-vn", "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", str(audio_path),
     ]
     try:
@@ -91,9 +110,16 @@ def _download_audio(video_url: str, audio_path: Path) -> None:
 
 def upload_vtt_file(vtt_path: Path, upload_url: str) -> None:
     try:
+        token = _generate_bearer_token(upload_url)
+    except ValueError as exc:
+        logger.error("Failed to generate API token for VTT upload to %s: %s", upload_url, exc)
+        raise TranscriptUploadError(f"Cannot upload VTT: {exc}") from exc
+
+    try:
         with Path(vtt_path).open("rb") as file:
             response = requests.post(
                 upload_url,
+                headers={"Authorization": f"Bearer {token}"},
                 files={"transcript": ("transcript.vtt", file, "text/vtt")},
                 timeout=10,
             )
