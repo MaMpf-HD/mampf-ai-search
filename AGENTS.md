@@ -15,9 +15,8 @@
 - Start or rebuild the full stack with `docker compose -f docker/docker-compose.yml up --build`.
 - Use `just database-update "message"` to autogenerate a migration and `just database-migrate` to apply migrations; both recipes execute Alembic inside the API container.
 - `just database-reset` is destructive: it drops and recreates the `mampfsearch` database, removes local migration files, then recreates and applies the initial schema.
-- Run tests with `just test`. Inside the devcontainer, `pytest` can also be run directly (e.g. `pytest tests/test_config.py -q`).
-- Tests use ignored files under `tests/data/`. Run the real Whisper test first with `just test-real-whisper <url>` (or `RUN_WHISPER_REAL=1` and `MP4_TEST_URL=...` in the Whisper container) to create the transcript cache; the chunking and embedding tests consume that cache.
-- The embedding integration test is opt-in with `just test-real-embedding` (or `RUN_EMBEDDING_REAL=1`) and needs the embedder service; it writes the embedding cache used by later work.
+- Run tests with `just test`. Inside the devcontainer, `pytest` can also be run directly (e.g. `pytest tests/test_config.py -q`). Tests automatically detect GPU service readiness and skip live integration tests cleanly when offline.
+- While the API container auto-reloads via `fastapi dev`, the background worker runs a persistent RQ process (`app/services/ingest_worker.py`) without file watching. Any code changes affecting ingestion, chunking, or background jobs require rebuilding the worker (`just rebuild worker` or `docker compose -f docker/docker-compose.yml up -d --build worker`).
 - No repository lint, formatter, typecheck, CI workflow, or codegen command is configured; do not assume one exists.
 
 ## Data And Migrations

@@ -19,16 +19,26 @@ test:
     set -euo pipefail
     if [ -f /.dockerenv ]; then
         # In case it runs inside the devcontainer
-        OFFLINE_MODE=true python -m pytest -q
+        python -m pytest -q
     else
-        docker compose -f docker/docker-compose.yml run --rm -e OFFLINE_MODE=true api sh -c "pip install -q pytest && python -m pytest -q"
+        docker compose -f docker/docker-compose.yml run --rm api sh -c "pip install -q pytest && python -m pytest -q"
     fi
 
-test-real-whisper url:
-    docker compose -f docker/docker-compose.yml run --rm -e RUN_WHISPER_REAL=1 -e MP4_TEST_URL="{{url}}" worker pytest tests/test_whisper.py -s -v
+# Preseeds transcript store, cache, and database from repository release
+seed:
+    rm -rf {{justfile_directory()}}/data/transcripts {{justfile_directory()}}/data/cache
+    mkdir -p {{justfile_directory()}}/data
+    curl -fSL "https://github.com/f-buerckel/mampf-init-data/releases/download/mampfsearch-data/data.zip" -o {{justfile_directory()}}/data/data.zip
+    python3 -m zipfile -e {{justfile_directory()}}/data/data.zip {{justfile_directory()}}/data
+    rm -f {{justfile_directory()}}/data/data.zip
+    curl -fSL "https://github.com/f-buerckel/mampf-init-data/releases/download/mampfsearch-data/mampfsearch.sql" | docker compose -f docker/docker-compose.yml exec -T db psql -U mampf -d mampfsearch
 
-test-real-embedding:
-    docker compose -f docker/docker-compose.yml run --rm -e RUN_EMBEDDING_REAL=1 worker pytest tests/test_embedding.py -s -v
+# Packages local transcripts, cache, and database dump into dist/
+export-seed:
+    mkdir -p {{justfile_directory()}}/dist
+    docker compose -f docker/docker-compose.yml exec -T db pg_dump -U mampf -d mampfsearch --clean --if-exists > {{justfile_directory()}}/dist/mampfsearch.sql
+    (cd {{justfile_directory()}}/data && zip -r {{justfile_directory()}}/dist/data.zip transcripts cache)
+    @echo "Exported {{justfile_directory()}}/dist/mampfsearch.sql and {{justfile_directory()}}/dist/data.zip"
 
 api-shell:
     docker compose -f docker/docker-compose.yml exec api bash

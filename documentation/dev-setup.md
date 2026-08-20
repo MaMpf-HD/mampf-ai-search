@@ -79,26 +79,35 @@ automatically by each devcontainer's `initializeCommand`.
    allows the `mampf` hostname used by the shared Docker network.
 
 
-## Offline Development And Tests
+## Testing
 
 ```bash
-OFFLINE_MODE=true pytest -q          # use cached model responses
-just test-real-whisper <mp4-url>     # populate Whisper cache (needs tunnel)
-just test-real-embedding             # populate embedding cache (needs embedder)
+pytest -q                # runs test suite (auto-detects GPU services)
+just test                # run test suite in container
 ```
 
 ## Useful Commands
 
 ```bash
-just dev                # start MampfSearch without devcontainer
-just dev-down           # stop
-just dev-logs           # follow API logs
-just tunnel user@gpu    # GPU SSH tunnel
-just test               # offline test suite
-just database-migrate   # apply Alembic migrations
+just dev                 # start MampfSearch without devcontainer
+just dev-down            # stop
+just dev-logs            # follow API logs
+just seed                # download preseed data (transcripts, cache, DB dump)
+just export-seed         # package local transcripts, cache, and DB dump into dist/
+just tunnel user@gpu     # GPU SSH tunnel
+just test                # test suite
+just database-migrate    # apply Alembic migrations
 ```
 
+## Note On Worker Code Reloads
+
+Unlike the `api` service (which runs with `fastapi dev` and auto-reloads Python files on change using `watchfiles`), the `worker` service runs a persistent RQ process loop (`app/services/ingest_worker.py`) in memory. 
+
+Code edits affecting background jobs, ingestion, chunking, or embeddings require rebuilding the worker container (`docker compose -f docker/docker-compose.yml up -d --build worker` or recreating the container) so the worker process picks up the changes.
+
 ## Troubleshooting
+
+- **Worker does not execute new code**: The worker process does not auto-reload. Rebuild the worker container (`docker compose -f docker/docker-compose.yml up -d --build worker`).
 
 - **Ingestion fails with `Connection refused` for `mampf:3000`**: ensure both
   devcontainers are running. Test from the worker:
