@@ -3,6 +3,7 @@ import sys
 
 from app.services.ingest import ingest_media_pipeline
 from app.core.config import get_settings
+from app.core.exceptions import IngestionPipelineError, EmbeddingError
 
 from redis import Redis
 from rq import Worker, Queue
@@ -35,15 +36,21 @@ def ingest_media_job(
 
     logger.info(f"Starting ingest_media_job for media_rails_id={media_rails_id}, lecture_rails_id={lecture_rails_id}, course_rails_id={course_rails_id}, lesson_rails_id={lesson_rails_id}")
     
-    return ingest_media_pipeline(
-        media_rails_id=media_rails_id,
-        lecture_rails_id=lecture_rails_id,
-        course_rails_id=course_rails_id,
-        video_url=video_url,
-        lesson_rails_id=lesson_rails_id,
-        transcript_upload_url=transcript_upload_url,
-        metadata=metadata
-    )
+    try:
+        return ingest_media_pipeline(
+            media_rails_id=media_rails_id,
+            lecture_rails_id=lecture_rails_id,
+            course_rails_id=course_rails_id,
+            video_url=video_url,
+            lesson_rails_id=lesson_rails_id,
+            transcript_upload_url=transcript_upload_url,
+            metadata=metadata
+        )
+    except (IngestionPipelineError, EmbeddingError) as exc:
+        if settings.DEVELOPMENT:
+            logger.warning(f"[{media_rails_id}] Ingestion halted in development: {exc}")
+            return {"status": "failed", "media_id": media_rails_id, "error": str(exc)}
+        raise
 
 if __name__ == '__main__':
     redis_conn = Redis(host=settings.REDIS_HOST, port=settings.REDIS_PORT)

@@ -12,7 +12,7 @@ import requests
 from pydantic import TypeAdapter
 
 from app.core.config import get_settings
-from app.core.exceptions import CacheMissError, TranscriptUploadError, TranscriptionError
+from app.core.exceptions import TranscriptUploadError, TranscriptionError
 from app.core.security import create_api_token
 from app.models.schemas import SingleWordSegmentSchema
 
@@ -26,10 +26,6 @@ def transcribe_lesson(
     video_url: str,
     audio_path: Path,
 ) -> tuple[List[SingleWordSegmentSchema], str, str]:
-
-    if settings.DEVELOPMENT and settings.OFFLINE_MODE:
-        raise CacheMissError(f"No offline cache entry for transcription: {video_url}")
-
     _download_audio(video_url, audio_path)
     words, language, vtt = _request_transcription(audio_path)
     return words, language, vtt
@@ -51,9 +47,9 @@ def _request_transcription(audio_path: Path) -> tuple[List[SingleWordSegmentSche
     except (OSError, httpx.HTTPError, KeyError, ValueError) as exc:
         if settings.DEVELOPMENT:
             raise TranscriptionError(
-                f"Whisper service is unreachable at {base_url} and no cached transcript exists for this media. "
-                "In offline development, use preseeded media IDs (8, 9, 10) or connect to the GPU service."
-            ) from exc
+                f"Whisper service is unreachable at {base_url} and no cached transcript exists for media {audio_path.stem}. "
+                "In offline development, place cached transcripts under data/transcripts/<media_id>/ or connect to the GPU service."
+            ) from None
         raise TranscriptionError(f"Could not submit audio to whisper service: {exc}") from exc
 
     deadline = time.monotonic() + settings.WHISPER_RESULT_TIMEOUT

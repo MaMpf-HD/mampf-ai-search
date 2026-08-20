@@ -13,7 +13,7 @@ from app.models.schemas import ChunkDB, ChunkSearchResult, Lesson, Lecture, Medi
 from app.services.reranking import score_relevance
 from app.services.embedding import get_embedding_client
 from app.core.config import get_settings
-from app.core.exceptions import CacheMissError, EmbeddingError
+from app.core.exceptions import EmbeddingError
 from app.utils.caching import cached
 
 logger = logging.getLogger(__name__)

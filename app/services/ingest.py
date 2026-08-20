@@ -12,7 +12,7 @@ from app.services.transcript_store import load_transcript, save_transcript, vtt_
 from app.services.chunking import chunk_lesson
 from app.services.embedding import embed_lesson
 from app.services.database import insert_db
-from app.core.exceptions import TranscriptionError, TranscriptUploadError, ChunkingError, EmbeddingError, DatabaseError
+from app.core.exceptions import IngestionPipelineError, EmbeddingError
 
 # Only import for type checking, not imported on actual execution
 if TYPE_CHECKING:
@@ -50,24 +50,11 @@ def ingest_media_pipeline(media_rails_id: int,
 
         return {"status": "complete", "media_id": media_rails_id}
 
-    except TranscriptionError as e:
-        logger.exception(f"[{media_rails_id}] Transcription failed: {e}")
-        raise
-
-    except TranscriptUploadError as e:
-        logger.exception(f"[{media_rails_id}] Transcription upload failed: {e}")
-        raise
-
-    except ChunkingError as e:
-        logger.exception(f"[{media_rails_id}] Chunking failed: {e}")
-        raise
-
-    except EmbeddingError as e:
-        logger.exception(f"[{media_rails_id}] Embedding failed: {e}")
-        raise
-
-    except DatabaseError as e:
-        logger.exception(f"[{media_rails_id}] Database insertion failed: {e}")
+    except (IngestionPipelineError, EmbeddingError) as e:
+        if settings.DEVELOPMENT:
+            logger.error(f"[{media_rails_id}] Ingestion pipeline error: {e}")
+        else:
+            logger.exception(f"[{media_rails_id}] Ingestion pipeline error: {e}")
         raise
 
     except Exception as e:
