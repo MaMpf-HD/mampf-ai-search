@@ -1,7 +1,6 @@
 import pytest
 
 from app.core.config import get_settings
-from app.core.exceptions import CacheMissError
 from app.utils.caching import cached
 from app.services.chunking import chunk_lesson
 from app.services.transcript_store import load_transcript, save_transcript, vtt_path
@@ -22,10 +21,9 @@ def test_chunking_runs_without_model_services():
 
 
 @pytest.mark.offline
-def test_offline_cache_hit_and_miss(monkeypatch, tmp_path):
+def test_cache_hit_in_dev_and_bypass_in_prod(monkeypatch, tmp_path):
     settings = get_settings()
     monkeypatch.setattr(settings, "DEVELOPMENT", True)
-    monkeypatch.setattr(settings, "OFFLINE_MODE", False)
     monkeypatch.setattr(settings, "CACHE_DIR", tmp_path)
 
     calls = []
@@ -35,14 +33,15 @@ def test_offline_cache_hit_and_miss(monkeypatch, tmp_path):
         calls.append(value)
         return {"value": value}
 
+    # In development mode: first call executes, second call is cached
     assert remote("cached") == {"value": "cached"}
     assert remote("cached") == {"value": "cached"}
     assert calls == ["cached"]
 
-    monkeypatch.setattr(settings, "OFFLINE_MODE", True)
+    # In production mode (DEVELOPMENT=False): cache is bypassed entirely
+    monkeypatch.setattr(settings, "DEVELOPMENT", False)
     assert remote("cached") == {"value": "cached"}
-    with pytest.raises(CacheMissError):
-        remote("missing")
+    assert calls == ["cached", "cached"]
 
 
 @pytest.mark.offline
@@ -72,8 +71,16 @@ def test_transcript_store_roundtrip(monkeypatch, tmp_path):
 def test_query_embedding_offline_fallback(monkeypatch, tmp_path):
     settings = get_settings()
     monkeypatch.setattr(settings, "DEVELOPMENT", True)
-    monkeypatch.setattr(settings, "OFFLINE_MODE", False)
     monkeypatch.setattr(settings, "CACHE_DIR", tmp_path)
+
+    import app.services.embedding as embedding_module
+    from openai import OpenAI
+    # Force client to point to unreachable mock so it deterministically tests offline fallback
+    monkeypatch.setattr(
+        embedding_module,
+        "_embedding_client",
+        OpenAI(base_url="http://127.0.0.1:59999/v1", api_key="local", max_retries=0, timeout=0.5)
+    )
 
     from app.services.search import _get_embedding
 
@@ -88,13 +95,19 @@ def test_query_embedding_offline_fallback(monkeypatch, tmp_path):
 def test_reranking_offline_random_scores(monkeypatch, tmp_path):
     settings = get_settings()
     monkeypatch.setattr(settings, "DEVELOPMENT", True)
-    monkeypatch.setattr(settings, "OFFLINE_MODE", False)
     monkeypatch.setattr(settings, "CACHE_DIR", tmp_path)
 
-    from app.services.reranking import score_relevance
+    import app.services.reranking as reranking_module
+    import httpx
+    # Force client to point to unreachable mock so it deterministically tests offline fallback
+    monkeypatch.setattr(
+        reranking_module,
+        "_reranking_client",
+        httpx.Client(base_url="http://127.0.0.1:59999", timeout=0.5)
+    )
 
     sentences = ["Satz 1 über Vektoren.", "Satz 2 über Matrizen.", "Satz 3 über Determinanten."]
-    scores = score_relevance("Vektoren", sentences)
+    scores = reranking_module.score_relevance("Vektoren", sentences)
 
     assert len(scores) == len(sentences)
     assert all(0.15 <= s <= 0.95 for s in scores)
@@ -104,7 +117,6 @@ def test_reranking_offline_random_scores(monkeypatch, tmp_path):
 def test_whisper_offline_explicit_error(monkeypatch, tmp_path):
     settings = get_settings()
     monkeypatch.setattr(settings, "DEVELOPMENT", True)
-    monkeypatch.setattr(settings, "OFFLINE_MODE", False)
     monkeypatch.setattr(settings, "WHISPER_BASE_URL", "http://127.0.0.1:59999")
 
     from app.services import whisper
@@ -114,6 +126,6 @@ def test_whisper_offline_explicit_error(monkeypatch, tmp_path):
     dummy_audio.write_bytes(b"dummy")
     monkeypatch.setattr(whisper, "_download_audio", lambda url, path: None)
 
-    with pytest.raises(TranscriptionError, match="preseeded media IDs"):
+    with pytest.raises(TranscriptionError, match="no cached transcript exists"):
         whisper.transcribe_lesson("http://example.com/video.mp4", dummy_audio)
 
