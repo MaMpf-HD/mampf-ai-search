@@ -62,3 +62,6 @@ rebuild service="worker":
 
 rebuild-all:
     docker compose -f docker/docker-compose.yml up -d --build --force-recreate
+
+database-shell:
+    docker compose -f docker/docker-compose.yml exec db psql -U mampf -d mampfsearch

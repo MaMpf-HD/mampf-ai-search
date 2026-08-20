@@ -202,3 +202,37 @@ def get_chunks(chunk_ids: int | List[int]) -> List[ChunkDB]:
         logger.warning(f"Could not find the following chunk IDs in the database: {missing_ids}")
     
     return list(chunks)
+
+
+def delete_media(media_rails_id: int, redis_connection: Redis) -> bool:
+    engine = get_database_engine()
+    deleted = False
+
+    try:
+        with Session(engine) as session:
+            statement = select(Media).where(Media.rails_id == media_rails_id)
+            media = session.exec(statement).first()
+            if media:
+                delete_chunks_statement = delete(ChunkDB).where(ChunkDB.media_id == media.id)
+                session.exec(delete_chunks_statement)
+                session.delete(media)
+                session.commit()
+                deleted = True
+                logger.info(f"Deleted media record and chunks for rails_id {media_rails_id}.")
+            else:
+                logger.warning(f"Media with rails_id {media_rails_id} not found for deletion.")
+    except SQLAlchemyError as e:
+        raise DatabaseError(f"Failed to delete media {media_rails_id}: {e}") from e
+
+    # Invalidate Redis cache
+    try:
+        cache_key = f"media_exists:{media_rails_id}"
+        redis_connection.delete(cache_key)
+    except RedisError as e:
+        logger.exception(f"Redis delete error for {cache_key}: {e}")
+
+    # Delete transcript store files
+    from app.services.transcript_store import delete_transcript
+    delete_transcript(media_rails_id)
+
+    return deleted
