@@ -16,7 +16,6 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 class Settings(BaseSettings):
     
     DEVELOPMENT: bool = True
-    OFFLINE_MODE: bool = False
 
     # Authentication shared secret (with MaMpf MAMPFSEARCH_API_SECRET)
     # Supports comma-separated secrets ("new_key,old_key") for zero-downtime rotation.

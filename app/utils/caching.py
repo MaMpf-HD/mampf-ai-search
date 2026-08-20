@@ -8,7 +8,6 @@ from typing import Any
 from pathlib import Path
 
 from app.core.config import get_settings
-from app.core.exceptions import CacheMissError
 
 settings = get_settings()
 
@@ -29,8 +28,6 @@ def cached(cache_namespace: str):
             value = read_cache(cache_namespace, arguments_of_function)
             if value is not None:
                 return value
-            if settings.DEVELOPMENT and settings.OFFLINE_MODE:
-                raise CacheMissError(f"No offline cache entry for {cache_namespace}")
 
             value = func(*args, **kwargs)
             write_cache(cache_namespace, arguments_of_function, value)
