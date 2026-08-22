@@ -5,7 +5,7 @@ import random
 from pathlib import Path
 from typing import List, Tuple, Optional
 import langdetect
-from sqlalchemy import select, func, CTE, or_
+from sqlalchemy import select, func, CTE, or_, and_, false
 from sqlmodel import Session
 from openai import OpenAI
 
@@ -75,24 +75,24 @@ def _get_embedding(text: str) -> List[float]:
 def _apply_db_filters(query, filters: SearchFilters):
     query = query.join(Media, Media.id == ChunkDB.media_id)
     
-    if filters.whitelist_lecture_ids:
-        query = query.join(Lecture, Lecture.id == Media.lecture_id)
+    if filters.whitelist_lecture_ids is not None:
+        if len(filters.whitelist_lecture_ids) == 0:
+            return query.where(false())
+        query = query.join(Lecture, Lecture.id == Media.lecture_id, isouter=True)
+        query = query.where(Lecture.rails_id.in_(filters.whitelist_lecture_ids))
         
-    if filters.whitelist_lesson_ids:
+    if filters.whitelist_lesson_ids is not None:
+        if len(filters.whitelist_lesson_ids) == 0:
+            return query.where(false())
         query = query.join(Lesson, Lesson.id == Media.lesson_id, isouter=True)
+        query = query.where(Lesson.rails_id.in_(filters.whitelist_lesson_ids))
         
-    inclusions = []
-    if filters.whitelist_lecture_ids:
-        inclusions.append(Lecture.rails_id.in_(filters.whitelist_lecture_ids))
-    if filters.whitelist_lesson_ids:
-        inclusions.append(Lesson.rails_id.in_(filters.whitelist_lesson_ids))
-    if filters.whitelist_media_ids:
-        inclusions.append(Media.rails_id.in_(filters.whitelist_media_ids))
+    if filters.whitelist_media_ids is not None:
+        if len(filters.whitelist_media_ids) == 0:
+            return query.where(false())
+        query = query.where(Media.rails_id.in_(filters.whitelist_media_ids))
         
-    if inclusions:
-        query = query.where(or_(*inclusions))
-        
-    if filters.exclude_media_ids:
+    if filters.exclude_media_ids is not None and len(filters.exclude_media_ids) > 0:
         query = query.where(Media.rails_id.not_in(filters.exclude_media_ids))
         
     return query
@@ -183,8 +183,20 @@ def hybrid_search(
     reranking: bool
 ) -> List[ChunkSearchResult]:
     
-    if not (filters.whitelist_lecture_ids or filters.whitelist_lesson_ids or filters.whitelist_media_ids):
+    whitelists = [
+        filters.whitelist_lecture_ids,
+        filters.whitelist_lesson_ids,
+        filters.whitelist_media_ids,
+    ]
+
+    # Block search if no whitelist was provided at all (all are None)
+    if all(wl is None for wl in whitelists):
         logger.warning("Search request blocked, because no whitelist was provided.")
+        return []
+        
+    # If any specified whitelist is explicitly empty ([]), nothing can match -> return empty results
+    if any(wl is not None and len(wl) == 0 for wl in whitelists):
+        logger.info("Search request returned empty because an empty whitelist was provided.")
         return []
         
     language = detect_pg_language(query_text)

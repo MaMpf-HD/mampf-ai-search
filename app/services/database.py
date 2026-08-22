@@ -31,7 +31,7 @@ def get_database_engine() -> Engine:
     
 def insert_db(
     media_rails_id: int, 
-    lecture_rails_id: int, 
+    lecture_rails_id: Optional[int], 
     course_rails_id: int,
     vectors: List[ChunkWithEmbedding], 
     lesson_rails_id: Optional[int] = None
@@ -41,10 +41,10 @@ def insert_db(
     try:
         with Session(engine) as session:
             course = get_course_or_create(course_rails_id, session)
-            lecture = get_lecture_or_create(lecture_rails_id, course.id, session)
+            lecture = get_lecture_or_create(lecture_rails_id, course.id, session) if lecture_rails_id is not None else None
             
             lesson = None
-            if lesson_rails_id is not None:
+            if lesson_rails_id is not None and lecture is not None:
                 lesson = get_lesson_or_create(lesson_rails_id, lecture.id, session)
             
             statement = select(Media).where(Media.rails_id == media_rails_id)
@@ -53,24 +53,28 @@ def insert_db(
             if existing_media:
                 logger.warning(
                     f"Media with rails_id {media_rails_id} already exists. "
-                    f"Clearing existing chunks to perform an idempotent overwrite."
+                    f"Clearing existing chunks and updating hierarchy to perform an idempotent overwrite."
                 )
                 media = existing_media
+                media.course_id = course.id
+                media.lecture_id = lecture.id if lecture else None
+                media.lesson_id = lesson.id if lesson else None
+                session.add(media)
                 
                 delete_statement = delete(ChunkDB).where(ChunkDB.media_id == media.id)
                 session.exec(delete_statement)
                 session.flush()
             else:
                 logger.info(f"Creating fresh media record for rails_id {media_rails_id}.")
-                media = create_media(media_rails_id, lecture.id, lesson.id if lesson else None, session)
+                media = create_media(media_rails_id, course.id, lecture.id if lecture else None, lesson.id if lesson else None, session)
             
             insert_chunks(vectors, media, session)
 
     except SQLAlchemyError as e:
         raise DatabaseError(f"Database operation failed: {e}") from e
 
-def create_media(media_rails_id: int, lecture_id: int, lesson_id: Optional[int], session: Session) -> Media:
-    media = Media(rails_id=media_rails_id, name="", lecture_id=lecture_id, lesson_id=lesson_id)
+def create_media(media_rails_id: int, course_id: int, lecture_id: Optional[int], lesson_id: Optional[int], session: Session) -> Media:
+    media = Media(rails_id=media_rails_id, name="", course_id=course_id, lecture_id=lecture_id, lesson_id=lesson_id)
 
     session.add(media)
     session.flush()
