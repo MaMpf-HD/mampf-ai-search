@@ -26,11 +26,11 @@ settings = get_settings()
 
 def ingest_media_job(
         media_rails_id: int,
-        lecture_rails_id: int,
         course_rails_id: int,
         video_url: str,
         transcript_upload_url: str,
         metadata: dict,
+        lecture_rails_id: int | None = None,
         lesson_rails_id: int | None = None
 ):
 

@@ -98,8 +98,10 @@ class Media(SQLModel, table=True):
     chunks: List[ChunkDB] = Relationship(back_populates="media")
     lesson_id: Optional[int] = Field(default=None, foreign_key="lessons.id")
     lesson: Optional["Lesson"] = Relationship(back_populates="media")
-    lecture_id: int = Field(foreign_key="lectures.id")
+    lecture_id: Optional[int] = Field(default=None, foreign_key="lectures.id")
     lecture: Optional["Lecture"] = Relationship(back_populates="media")
+    course_id: Optional[int] = Field(default=None, foreign_key="courses.id")
+    course: Optional["Course"] = Relationship(back_populates="media")
 
 class Lesson(SQLModel, table=True):
     __tablename__ = "lessons"
@@ -128,3 +130,4 @@ class Course(SQLModel, table=True):
     name: str
     description: Optional[str] = None
     lectures: List[Lecture] = Relationship(back_populates="course")
+    media: List[Media] = Relationship(back_populates="course")

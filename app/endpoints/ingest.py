@@ -1,5 +1,5 @@
 import logging
-from rq import Queue
+from rq import Queue, Retry
 
 from fastapi import APIRouter, Depends
 from app.core import deps
@@ -14,13 +14,12 @@ settings = get_settings()
 @router.post("/ingest")
 def ingest_media(
     media_rails_id: int, 
-    lecture_rails_id: int,
     course_rails_id: int,
     video_url: str,
     transcript_upload_url: str,
+    lecture_rails_id: int | None = None,
     lesson_rails_id: int | None = None,
     q: Queue = Depends(deps.get_transcription_queue),
-
 ):
     
     logger.info(
@@ -38,13 +37,14 @@ def ingest_media(
     job = q.enqueue(
         ingest_media_job, 
         media_rails_id, 
-        lecture_rails_id,
         course_rails_id,
         video_url,
         transcript_upload_url,
         {}, # other metadata
+        lecture_rails_id,
         lesson_rails_id,
-        job_timeout=settings.JOB_TIMEOUT_SECONDS
+        job_timeout=settings.JOB_TIMEOUT_SECONDS,
+        retry=Retry(max=2, interval=[30, 120])
     )
     
     return {

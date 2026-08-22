@@ -23,11 +23,11 @@ settings = get_settings()
 
 
 def ingest_media_pipeline(media_rails_id: int,
-                           lecture_rails_id: int,
                            course_rails_id: int,
                            video_url: Path,
                            transcript_upload_url: str,
                            metadata: Dict,
+                           lecture_rails_id: int | None = None,
                            lesson_rails_id: int | None = None):
 
     audio_path = Path(f"{settings.AUDIO_DIR}/{media_rails_id}.wav")
