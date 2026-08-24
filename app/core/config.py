@@ -79,7 +79,7 @@ class Settings(BaseSettings):
     
     TARGET_CHUNK_SIZE: int = 150
     MAX_CHUNK_SIZE: int = 350
-    OVERLAP_CHUNK_SIZE: int = 150
+    OVERLAP_CHUNK_SIZE: int = 50
 
     model_config = SettingsConfigDict(env_file="../.env", extra="ignore")
 
