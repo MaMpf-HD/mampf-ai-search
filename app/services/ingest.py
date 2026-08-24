@@ -24,7 +24,7 @@ settings = get_settings()
 
 def ingest_media_pipeline(media_rails_id: int,
                            course_rails_id: int,
-                           video_url: Path,
+                           video_url: str,
                            transcript_upload_url: str,
                            metadata: Dict,
                            lecture_rails_id: int | None = None,
