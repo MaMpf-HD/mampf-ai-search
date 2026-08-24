@@ -28,10 +28,10 @@ test:
 seed:
     rm -rf {{justfile_directory()}}/data/transcripts {{justfile_directory()}}/data/cache
     mkdir -p {{justfile_directory()}}/data
-    curl -fSL "https://github.com/f-buerckel/mampf-init-data/releases/download/mampfsearch-data/data.zip" -o {{justfile_directory()}}/data/data.zip
+    curl -fSL "https://github.com/f-buerckel/mampf-init-data/releases/download/mampfsearch-data-pr/data.zip" -o {{justfile_directory()}}/data/data.zip
     python3 -m zipfile -e {{justfile_directory()}}/data/data.zip {{justfile_directory()}}/data
     rm -f {{justfile_directory()}}/data/data.zip
-    curl -fSL "https://github.com/f-buerckel/mampf-init-data/releases/download/mampfsearch-data/mampfsearch.sql" | docker compose -f docker/docker-compose.yml exec -T db psql -U mampf -d mampfsearch
+    curl -fSL "https://github.com/f-buerckel/mampf-init-data/releases/download/mampfsearch-data-pr/mampfsearch.sql" | docker compose -f docker/docker-compose.yml exec -T db psql -U mampf -d mampfsearch
 
 # Packages local transcripts, cache, and database dump into dist/
 export-seed:
