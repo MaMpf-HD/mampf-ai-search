@@ -130,3 +130,20 @@ def upload_vtt_file(vtt_path: Path, upload_url: str) -> None:
             response.raise_for_status()
     except (httpx.HTTPError, OSError) as exc:
         raise TranscriptUploadError(f"Failed to upload VTT to {_clean_url(upload_url)}: {exc}") from exc
+
+
+def notify_transcription_failed(failed_url: str, error: str) -> None:
+    """Notify MaMpf that the asynchronous ingestion pipeline finally failed."""
+    try:
+        token = _generate_bearer_token(failed_url)
+        response = httpx.post(
+            failed_url,
+            headers={"Authorization": f"Bearer {token}"},
+            json={"error": error},
+            timeout=10.0,
+        )
+        response.raise_for_status()
+    except (httpx.HTTPError, OSError, ValueError) as exc:
+        raise TranscriptUploadError(
+            f"Failed to notify transcription failure to {_clean_url(failed_url)}: {exc}"
+        ) from exc

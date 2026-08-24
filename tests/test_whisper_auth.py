@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch, MagicMock
 
 from app.core.config import get_settings
-from app.services.whisper import _download_audio, upload_vtt_file
+from app.services.whisper import _download_audio, notify_transcription_failed, upload_vtt_file
 
 
 def _verify_token(token_str: str, expected_secret: str, expected_scope: str):
@@ -83,7 +83,30 @@ def test_upload_vtt_attaches_bearer_header(monkeypatch, tmp_path):
         assert auth_header.startswith("Bearer ")
 
         token = auth_header[len("Bearer ") :]
-        _verify_token(token, "test-secret-key-12345678901234567890", "/api/webhooks/media/42/transcripts")
+    _verify_token(token, "test-secret-key-12345678901234567890", "/api/webhooks/media/42/transcripts")
+
+
+@pytest.mark.offline
+def test_notify_transcription_failed_attaches_bearer_header(monkeypatch):
+    settings = get_settings()
+    monkeypatch.setattr(settings, "MAMPF_API_SECRET", "test-secret-key-12345678901234567890")
+    failed_url = "http://mampf:3000/api/webhooks/media/42/transcription_failed?token=xyz"
+
+    with patch("httpx.post") as mock_post:
+        mock_response = MagicMock()
+        mock_response.raise_for_status.return_value = None
+        mock_post.return_value = mock_response
+
+        notify_transcription_failed(failed_url, "Whisper unavailable")
+
+        _, kwargs = mock_post.call_args
+        assert kwargs["json"] == {"error": "Whisper unavailable"}
+        auth_header = kwargs["headers"]["Authorization"]
+        _verify_token(
+            auth_header[len("Bearer "):],
+            "test-secret-key-12345678901234567890",
+            "/api/webhooks/media/42/transcription_failed",
+        )
 
 
 @pytest.mark.offline
@@ -113,4 +136,3 @@ def test_upload_vtt_raises_when_secret_missing(monkeypatch, tmp_path):
 
     with pytest.raises(TranscriptUploadError, match="MAMPF_API_SECRET is not configured"):
         upload_vtt_file(vtt_file, upload_url)
-

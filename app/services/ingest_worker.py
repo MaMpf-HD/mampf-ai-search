@@ -2,6 +2,7 @@ import logging
 import sys
 
 from app.services.ingest import ingest_media_pipeline
+from app.services.whisper import notify_transcription_failed
 from app.core.config import get_settings
 from app.core.exceptions import IngestionPipelineError, EmbeddingError
 
@@ -21,6 +22,18 @@ for _lib in ("openai", "httpcore", "httpcore2", "httpx", "urllib3", "sqlalchemy"
 logging.getLogger('sqlalchemy.engine.Engine').disabled = True
 
 settings = get_settings()
+
+
+def ingest_job_failure(job, connection, exc_type, exc_value, traceback):
+    """Notify MaMpf after RQ has exhausted all retries for an ingest job."""
+    failed_url = job.meta.get("transcription_failed_url")
+    if not failed_url:
+        return
+
+    try:
+        notify_transcription_failed(failed_url, str(exc_value))
+    except Exception:
+        logger.exception("Failed to notify MaMpf about failed job %s", job.id)
 
 # Worker script running in the local CPU-only worker container.
 

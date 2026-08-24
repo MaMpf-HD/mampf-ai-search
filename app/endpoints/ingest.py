@@ -4,7 +4,7 @@ from rq import Queue, Retry
 from fastapi import APIRouter, Depends
 from app.core import deps
 from app.core.config import get_settings
-from app.services.ingest_worker import ingest_media_job
+from app.services.ingest_worker import ingest_job_failure, ingest_media_job
 from app.utils.urls import to_container_url
 
 logger = logging.getLogger(__name__)
@@ -17,6 +17,7 @@ def ingest_media(
     course_rails_id: int,
     video_url: str,
     transcript_upload_url: str,
+    transcription_failed_url: str | None = None,
     lecture_rails_id: int | None = None,
     lesson_rails_id: int | None = None,
     q: Queue = Depends(deps.get_transcription_queue),
@@ -33,6 +34,8 @@ def ingest_media(
     
     video_url = to_container_url(video_url)
     transcript_upload_url = to_container_url(transcript_upload_url)
+    if transcription_failed_url is not None:
+        transcription_failed_url = to_container_url(transcription_failed_url)
 
     job = q.enqueue(
         ingest_media_job, 
@@ -44,7 +47,9 @@ def ingest_media(
         lecture_rails_id,
         lesson_rails_id,
         job_timeout=settings.JOB_TIMEOUT_SECONDS,
-        retry=Retry(max=2, interval=[30, 120])
+        retry=Retry(max=2, interval=[30, 120]),
+        meta={"transcription_failed_url": transcription_failed_url},
+        on_failure=ingest_job_failure,
     )
     
     return {
