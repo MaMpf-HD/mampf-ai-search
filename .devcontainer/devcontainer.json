@@ -1,0 +1,26 @@
+{
+  "name": "MaMpfsearch Dev Environment",
+  "dockerComposeFile": "../docker/docker-compose.yml",
+  "initializeCommand": "docker network inspect mampf_dev >/dev/null 2>&1 || docker network create mampf_dev",
+  "service": "api",
+  "workspaceFolder": "/workspace",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+      "moby": false
+    },
+    "ghcr.io/jsburckhardt/devcontainer-features/just:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.fastapi"
+      ]
+    }
+  },
+  "forwardPorts": [8000, 5432],
+  "postCreateCommand": "bash .devcontainer/post-create.sh"
+}

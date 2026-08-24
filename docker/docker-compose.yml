@@ -1,0 +1,95 @@
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    extra_hosts:
+      # Required for the SSH-tunneled GPU services on the Docker host.
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - ../.env
+    environment:
+      POSTGRES_HOST: db
+    volumes:
+      - ..:/workspace
+    # Resolve `app` by name so Docker applies its supplementary groups from
+    # /etc/group at container start (numeric "1000:1000" would not), which the
+    # devcontainer's post-create.sh uses to grant docker socket access.
+    user: "app"
+    security_opt:
+      - no-new-privileges:true
+    command: bash -c "alembic upgrade head && fastapi dev app/main.py --host 0.0.0.0"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 5s
+      retries: 5
+    ports:
+      - "8000:8000"
+    networks:
+      - default
+      - mampf_dev
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.worker
+    extra_hosts:
+      # Required for the SSH-tunneled GPU services on the Docker host.
+      - "host.docker.internal:host-gateway"
+    env_file:
+      - ../.env
+    environment:
+      POSTGRES_HOST: db
+    volumes:
+      - ..:/workspace
+    user: "app"
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - default
+      - mampf_dev
+
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  db:
+    image: ankane/pgvector:latest
+    env_file:
+      - ../.env
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  postgres_data:
+
+networks:
+  default:
+    name: mampfsearch_network
+  mampf_dev:
+    external: true
