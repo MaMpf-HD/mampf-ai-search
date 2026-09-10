@@ -199,3 +199,41 @@ def test_public_health_and_ready_unsigned(client, monkeypatch):
 
     assert resp_ready.status_code == 200
     assert resp_ready.json()["status"] == "ok"
+
+
+@pytest.mark.offline
+def test_ingest_with_json_body_accepted(client, dev_secret):
+    from unittest.mock import MagicMock
+    from app.core import deps
+
+    mock_queue = MagicMock()
+    mock_job = MagicMock()
+    mock_job.id = "test-job-123"
+    mock_queue.enqueue.return_value = mock_job
+
+    app.dependency_overrides[deps.get_transcription_queue] = lambda: mock_queue
+
+    try:
+        token = create_api_token(dev_secret, "/lesson/ingest")
+        payload = {
+            "media_rails_id": 42,
+            "course_rails_id": 10,
+            "video_url": "http://example.com/video.mp4",
+            "transcript_upload_url": "http://example.com/upload",
+            "transcription_failed_url": "http://example.com/failed",
+            "lecture_rails_id": 5,
+            "lesson_rails_id": 7,
+        }
+
+        response = client.post(
+            "/lesson/ingest",
+            json=payload,
+            headers={"Authorization": f"Bearer {token}"},
+        )
+
+        assert response.status_code == 200
+        assert response.json() == {"status": "queued", "job_id": "test-job-123"}
+        assert mock_queue.enqueue.called
+    finally:
+        app.dependency_overrides.clear()
+

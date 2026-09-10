@@ -18,6 +18,15 @@ class SingleWordSegmentSchema(TypedDict):
     end: float
     score: float
 
+class IngestMediaRequest(BaseModel):
+    media_rails_id: int
+    course_rails_id: int
+    video_url: str
+    transcript_upload_url: str
+    transcription_failed_url: Optional[str] = None
+    lecture_rails_id: Optional[int] = None
+    lesson_rails_id: Optional[int] = None
+
 class TranscriptStoreData(BaseModel):
     word_segments: List[SingleWordSegmentSchema]
     language: str
