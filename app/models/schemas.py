@@ -1,7 +1,7 @@
 from app.core.config import get_settings
 from typing import Optional, List
 from typing_extensions import TypedDict # for python < 3.12, otherwise can be imported from typing
-from pydantic import BaseModel
+from pydantic import BaseModel, Field as PydanticField
 from sqlmodel import Field, SQLModel, Relationship, Column, Computed
 from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR
 from pgvector.sqlalchemy import Vector
@@ -26,10 +26,13 @@ class IngestMediaRequest(BaseModel):
     transcription_failed_url: Optional[str] = None
     lecture_rails_id: Optional[int] = None
     lesson_rails_id: Optional[int] = None
+    # Uniquely identifies this recording for transcript cache invalidation.
+    video_version: str = PydanticField(pattern=r"^[A-Za-z0-9_-]+$")
 
 class TranscriptStoreData(BaseModel):
     word_segments: List[SingleWordSegmentSchema]
     language: str
+    video_version: str
 
 class Chunk(SQLModel):
     text: str

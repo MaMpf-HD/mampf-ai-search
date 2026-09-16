@@ -203,6 +203,7 @@ def test_public_health_and_ready_unsigned(client, monkeypatch):
 
 @pytest.mark.offline
 def test_ingest_with_json_body_accepted(client, dev_secret):
+    from inspect import signature
     from unittest.mock import MagicMock
     from app.core import deps
 
@@ -223,6 +224,7 @@ def test_ingest_with_json_body_accepted(client, dev_secret):
             "transcription_failed_url": "http://example.com/failed",
             "lecture_rails_id": 5,
             "lesson_rails_id": 7,
+            "video_version": "test-version-hash",
         }
 
         response = client.post(
@@ -234,6 +236,37 @@ def test_ingest_with_json_body_accepted(client, dev_secret):
         assert response.status_code == 200
         assert response.json() == {"status": "queued", "job_id": "test-job-123"}
         assert mock_queue.enqueue.called
+        enqueue_args = mock_queue.enqueue.call_args[0]
+        job_args = signature(enqueue_args[0]).bind(*enqueue_args[1:]).arguments
+        assert job_args["video_version"] == "test-version-hash"
     finally:
         app.dependency_overrides.clear()
 
+
+@pytest.mark.offline
+@pytest.mark.parametrize("video_version", [None, "../other", ""])
+def test_ingest_requires_safe_video_version(client, dev_secret, video_version):
+    from unittest.mock import MagicMock
+    from app.core import deps
+
+    app.dependency_overrides[deps.get_transcription_queue] = lambda: MagicMock()
+    token = create_api_token(dev_secret, "/lesson/ingest")
+    payload = {
+        "media_rails_id": 42,
+        "course_rails_id": 10,
+        "video_url": "http://example.com/video.mp4",
+        "transcript_upload_url": "http://example.com/upload",
+    }
+    if video_version is not None:
+        payload["video_version"] = video_version
+
+    try:
+        response = client.post(
+            "/lesson/ingest",
+            json=payload,
+            headers={"Authorization": f"Bearer {token}"},
+        )
+
+        assert response.status_code == 422
+    finally:
+        app.dependency_overrides.clear()

@@ -21,7 +21,8 @@ def test_transcribe_lesson(require_whisper):
 
     assert len(word_segments) > 0, "No words detected!"
 
-    save_transcript(TEST_MEDIA_RAILS_ID, word_segments, language, vtt)
+    save_transcript(TEST_MEDIA_RAILS_ID, word_segments, language, vtt,
+                    video_version="test-version")
 
     if os.path.exists(audio_path):
         os.remove(audio_path)

@@ -21,7 +21,7 @@ def dev_secret():
     return get_settings().MAMPF_API_SECRET
 
 
-def _sample_words():
+def _sample_words() -> list[SingleWordSegmentSchema]:
     return [
         {"word": "test", "start": 0.0, "end": 1.0, "score": 1.0}
     ]
@@ -33,11 +33,14 @@ def test_delete_transcript(tmp_path, monkeypatch):
     media_id = 99999
 
     words = _sample_words()
-    save_transcript(media_id, words, "en", "WEBVTT\n\n00:00.000 --> 00:01.000\ntest\n")
+    version = "v1"
+    save_transcript(media_id, words, "en", "WEBVTT\n\n00:00.000 --> 00:01.000\ntest\n", video_version=version)
+    save_transcript(media_id, words, "en", "WEBVTT\n\n00:00.000 --> 00:01.000\ntest\n", video_version="v2")
 
-    assert load_transcript(media_id) is not None
+    assert load_transcript(media_id, video_version=version) is not None
     assert delete_transcript(media_id) is True
-    assert load_transcript(media_id) is None
+    assert load_transcript(media_id, video_version=version) is None
+    assert load_transcript(media_id, video_version="v2") is None
     assert delete_transcript(media_id) is False
 
 
@@ -66,8 +69,8 @@ def test_delete_media_service_with_mocks(tmp_path, monkeypatch):
 
     # Save dummy transcript to verify cleanup
     words = _sample_words()
-    save_transcript(media_rails_id, words, "en", "WEBVTT\n\n00:00.000 --> 00:01.000\ntest\n")
-    assert load_transcript(media_rails_id) is not None
+    save_transcript(media_rails_id, words, "en", "WEBVTT\n\n00:00.000 --> 00:01.000\ntest\n", video_version="v1")
+    assert load_transcript(media_rails_id, video_version="v1") is not None
 
     mock_redis = MagicMock()
 
@@ -84,7 +87,7 @@ def test_delete_media_service_with_mocks(tmp_path, monkeypatch):
     mock_redis.delete.assert_called_once_with(f"media_exists:{media_rails_id}")
 
     # Verify transcript store files deleted
-    assert load_transcript(media_rails_id) is None
+    assert load_transcript(media_rails_id, video_version="v1") is None
 
 
 @pytest.mark.offline

@@ -43,11 +43,12 @@ def ingest_media_job(
         video_url: str,
         transcript_upload_url: str,
         metadata: dict,
+        video_version: str,
         lecture_rails_id: int | None = None,
         lesson_rails_id: int | None = None
 ):
 
-    logger.info(f"Starting ingest_media_job for media_rails_id={media_rails_id}, lecture_rails_id={lecture_rails_id}, course_rails_id={course_rails_id}, lesson_rails_id={lesson_rails_id}")
+    logger.info(f"Starting ingest_media_job for media_rails_id={media_rails_id}, lecture_rails_id={lecture_rails_id}, course_rails_id={course_rails_id}, lesson_rails_id={lesson_rails_id}, video_version={video_version}")
     
     try:
         return ingest_media_pipeline(
@@ -57,7 +58,8 @@ def ingest_media_job(
             video_url=video_url,
             lesson_rails_id=lesson_rails_id,
             transcript_upload_url=transcript_upload_url,
-            metadata=metadata
+            metadata=metadata,
+            video_version=video_version
         )
     except (IngestionPipelineError, EmbeddingError):
         raise

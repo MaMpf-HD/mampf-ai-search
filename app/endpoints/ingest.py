@@ -23,10 +23,11 @@ def ingest_media(
         f"lesson_id={payload.lesson_rails_id}, "
         f"lecture_rails_id={payload.lecture_rails_id}, "
         f"course_rails_id={payload.course_rails_id}, "
+        f"video_version={payload.video_version}, "
         f"video_url={payload.video_url.split('?')[0]}, "
         f"transcript_upload_url={payload.transcript_upload_url.split('?')[0]}"
     )
-    
+
     video_url = to_container_url(payload.video_url)
     transcript_upload_url = to_container_url(payload.transcript_upload_url)
     transcription_failed_url = (
@@ -42,6 +43,7 @@ def ingest_media(
         video_url,
         transcript_upload_url,
         {}, # other metadata
+        payload.video_version,
         payload.lecture_rails_id,
         payload.lesson_rails_id,
         job_timeout=settings.JOB_TIMEOUT_SECONDS,
