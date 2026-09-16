@@ -29,6 +29,9 @@ class IngestMediaRequest(BaseModel):
     # Uniquely identifies this recording for transcript cache invalidation.
     video_version: str = PydanticField(pattern=r"^[A-Za-z0-9_-]+$")
 
+class InvalidateMediaRequest(BaseModel):
+    expected_video_version: Optional[str] = None
+
 class TranscriptStoreData(BaseModel):
     word_segments: List[SingleWordSegmentSchema]
     language: str
@@ -66,6 +69,7 @@ class Media(SQLModel, table=True):
     __tablename__ = "media"
     id: Optional[int] = Field(default=None, primary_key=True)
     rails_id: int = Field(unique=True, index=True)
+    video_version: Optional[str] = None
     name: str
     chunks: List[ChunkDB] = Relationship(back_populates="media")
     lesson_id: Optional[int] = Field(default=None, foreign_key="lessons.id")

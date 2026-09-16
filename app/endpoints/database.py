@@ -2,7 +2,11 @@ import logging
 from fastapi import APIRouter, Depends
 from app.core.config import get_settings
 from app.core import deps
-from app.services.database import media_exists, get_all_media_rails_ids, delete_media
+from app.models.schemas import InvalidateMediaRequest
+from app.services.database import (
+    media_exists, get_all_media_rails_ids, get_media_versions, delete_media,
+    invalidate_media,
+)
 
 from redis import Redis
 
@@ -23,11 +27,25 @@ def exists(
     
 @router.post("/list")
 def list_media():
-    
     media_rails_ids = get_all_media_rails_ids()
     return {
-        "media_rails_ids": media_rails_ids
+        "media_rails_ids": media_rails_ids,
     }
+
+@router.post("/versions")
+def list_media_versions():
+    return {"media_versions": get_media_versions()}
+
+@router.post("/media/{media_rails_id}/invalidate")
+def invalidate_media_endpoint(
+    media_rails_id: int,
+    payload: InvalidateMediaRequest,
+    redis_connection: Redis = Depends(deps.get_redis_connection),
+):
+    invalidated = invalidate_media(
+        media_rails_id, payload.expected_video_version, redis_connection
+    )
+    return {"invalidated": invalidated}
 
 @router.delete("/media/{media_rails_id}")
 def delete_media_endpoint(

@@ -47,6 +47,7 @@ def test_insert_db_updates_hierarchy_on_reingest(monkeypatch):
         lecture_rails_id=1500,
         course_rails_id=500,
         vectors=[],
+        video_version="new-version",
         lesson_rails_id=2500,
     )
 
@@ -54,5 +55,6 @@ def test_insert_db_updates_hierarchy_on_reingest(monkeypatch):
     assert existing_media.course_id == mock_course.id
     assert existing_media.lecture_id == mock_lecture.id
     assert existing_media.lesson_id == mock_lesson.id
+    assert existing_media.video_version == "new-version"
     mock_session.add.assert_called_with(existing_media)
     mock_session.flush.assert_called()

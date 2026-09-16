@@ -143,6 +143,40 @@ def test_valid_token_accepted(client, dev_secret, monkeypatch):
 
 
 @pytest.mark.offline
+def test_version_reconciliation_endpoints(client, dev_secret, monkeypatch):
+    import app.endpoints.database as endpoint_db
+
+    monkeypatch.setattr(app.state, "redis_conn", object(), raising=False)
+    monkeypatch.setattr(endpoint_db, "get_media_versions", lambda: {10: "version-a"})
+    observed = []
+
+    def invalidate(media_id, expected_version, redis_connection):
+        observed.append((media_id, expected_version))
+        return True
+
+    monkeypatch.setattr(endpoint_db, "invalidate_media", invalidate)
+
+    versions_token = create_api_token(dev_secret, "/lesson/versions")
+    response = client.post(
+        "/lesson/versions",
+        headers={"Authorization": f"Bearer {versions_token}"},
+    )
+    assert response.status_code == 200
+    assert response.json() == {"media_versions": {"10": "version-a"}}
+
+    path = "/lesson/media/10/invalidate"
+    invalidate_token = create_api_token(dev_secret, path)
+    response = client.post(
+        path,
+        json={"expected_video_version": "version-a"},
+        headers={"Authorization": f"Bearer {invalidate_token}"},
+    )
+    assert response.status_code == 200
+    assert response.json() == {"invalidated": True}
+    assert observed == [(10, "version-a")]
+
+
+@pytest.mark.offline
 def test_key_rotation_dual_secrets(client, monkeypatch):
     import app.endpoints.database as endpoint_db
 

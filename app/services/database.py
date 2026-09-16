@@ -34,7 +34,8 @@ def insert_db(
     lecture_rails_id: Optional[int], 
     course_rails_id: int,
     vectors: List[ChunkWithEmbedding], 
-    lesson_rails_id: Optional[int] = None
+    video_version: str,
+    lesson_rails_id: Optional[int] = None,
 ):
     engine = get_database_engine()
 
@@ -56,6 +57,7 @@ def insert_db(
                     f"Clearing existing chunks and updating hierarchy to perform an idempotent overwrite."
                 )
                 media = existing_media
+                media.video_version = video_version
                 media.course_id = course.id
                 media.lecture_id = lecture.id if lecture else None
                 media.lesson_id = lesson.id if lesson else None
@@ -67,6 +69,7 @@ def insert_db(
             else:
                 logger.info(f"Creating fresh media record for rails_id {media_rails_id}.")
                 media = create_media(media_rails_id, course.id, lecture.id if lecture else None, lesson.id if lesson else None, session)
+                media.video_version = video_version
             
             insert_chunks(vectors, media, session)
 
@@ -152,6 +155,39 @@ def get_all_media_rails_ids() -> List[int]:
             
     except SQLAlchemyError as e:
         raise DatabaseError(f"Database operation failed: {e}") from e
+
+def get_media_versions() -> dict[int, Optional[str]]:
+    engine = get_database_engine()
+    try:
+        with Session(engine) as session:
+            rows = session.exec(select(Media.rails_id, Media.video_version)).all()
+            return {rails_id: version for rails_id, version in rows}
+    except SQLAlchemyError as e:
+        raise DatabaseError(f"Database operation failed: {e}") from e
+
+def invalidate_media(media_rails_id: int, expected_video_version: Optional[str],
+                     redis_connection: Redis) -> bool:
+    engine = get_database_engine()
+    try:
+        with Session(engine) as session:
+            media = session.exec(
+                select(Media).where(Media.rails_id == media_rails_id).with_for_update()
+            ).first()
+            if media is None or media.video_version != expected_video_version:
+                return False
+            session.exec(delete(ChunkDB).where(ChunkDB.media_id == media.id))
+            session.delete(media)
+            session.commit()
+    except SQLAlchemyError as e:
+        raise DatabaseError(f"Failed to invalidate media {media_rails_id}: {e}") from e
+
+    try:
+        redis_connection.delete(f"media_exists:{media_rails_id}")
+    except RedisError as e:
+        logger.warning("Redis delete error for media %s: %s", media_rails_id, e)
+    if expected_video_version is not None:
+        delete_transcript(media_rails_id, expected_video_version)
+    return True
 
 def get_lecture_or_create(lecture_rails_id: int, course_id: int, session: Session) -> Lecture:
     

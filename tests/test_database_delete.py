@@ -8,7 +8,7 @@ from app.core.security import create_api_token
 from app.core.deps import get_redis_connection
 from app.models.schemas import SingleWordSegmentSchema
 from app.services.transcript_store import save_transcript, load_transcript, delete_transcript
-from app.services.database import delete_media
+from app.services.database import delete_media, invalidate_media
 
 
 @pytest.fixture
@@ -88,6 +88,31 @@ def test_delete_media_service_with_mocks(tmp_path, monkeypatch):
 
     # Verify transcript store files deleted
     assert load_transcript(media_rails_id, video_version="v1") is None
+
+
+@pytest.mark.offline
+def test_invalidate_media_only_deletes_observed_version(tmp_path, monkeypatch):
+    monkeypatch.setattr(get_settings(), "TRANSCRIPT_STORE_DIR", str(tmp_path))
+    from app.services import database as db_service
+
+    media = MagicMock(id=100, rails_id=12345, video_version="new-version")
+    session = MagicMock()
+    session.exec.return_value.first.return_value = media
+    context = MagicMock()
+    context.__enter__.return_value = session
+    monkeypatch.setattr(db_service, "get_database_engine", MagicMock())
+    monkeypatch.setattr(db_service, "Session", lambda engine: context)
+    redis = MagicMock()
+
+    assert invalidate_media(12345, "old-version", redis) is False
+    session.delete.assert_not_called()
+    redis.delete.assert_not_called()
+
+    media.video_version = "old-version"
+    assert invalidate_media(12345, "old-version", redis) is True
+    session.delete.assert_called_once_with(media)
+    session.commit.assert_called_once()
+    redis.delete.assert_called_once_with("media_exists:12345")
 
 
 @pytest.mark.offline

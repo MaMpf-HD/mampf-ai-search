@@ -50,7 +50,8 @@ def ingest_media_pipeline(media_rails_id: int,
 
         chunks: List[Chunk] = chunk_lesson(word_segments, language)
         vectors: List[ChunkWithEmbedding] = embed_lesson(chunks)
-        insert_db(media_rails_id, lecture_rails_id, course_rails_id, vectors, lesson_rails_id)
+        insert_db(media_rails_id, lecture_rails_id, course_rails_id, vectors,
+                  video_version, lesson_rails_id)
 
         return {"status": "complete", "media_id": media_rails_id}
 
