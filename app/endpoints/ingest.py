@@ -1,5 +1,6 @@
 import logging
 from rq import Queue, Retry
+from rq.job import JobStatus
 
 from fastapi import APIRouter, Depends
 from app.core import deps
@@ -36,21 +37,33 @@ def ingest_media(
         else None
     )
 
-    job = q.enqueue(
-        ingest_media_job, 
-        payload.media_rails_id, 
-        payload.course_rails_id,
-        video_url,
-        transcript_upload_url,
-        {}, # other metadata
-        payload.video_version,
-        payload.lecture_rails_id,
-        payload.lesson_rails_id,
-        job_timeout=settings.JOB_TIMEOUT_SECONDS,
-        retry=Retry(max=2, interval=[30, 120]),
-        meta={"transcription_failed_url": transcription_failed_url},
-        on_failure=ingest_job_failure,
-    )
+    job_id = f"ingest-{payload.media_rails_id}-{payload.video_version}"
+    with q.connection.lock(f"enqueue-{job_id}", timeout=30):
+        job = q.fetch_job(job_id)
+        if job is not None and job.get_status(refresh=True) == JobStatus.FAILED:
+            # Retain failed jobs for inspection until a new dispatch replaces them.
+            job.delete()
+            job = None
+
+        if job is None:
+            job = q.enqueue(
+                ingest_media_job,
+                payload.media_rails_id,
+                payload.course_rails_id,
+                video_url,
+                transcript_upload_url,
+                {},  # other metadata
+                payload.video_version,
+                payload.lecture_rails_id,
+                payload.lesson_rails_id,
+                job_id=job_id,
+                unique=True,
+                result_ttl=0,
+                job_timeout=settings.JOB_TIMEOUT_SECONDS,
+                retry=Retry(max=2, interval=[30, 120]),
+                meta={"transcription_failed_url": transcription_failed_url},
+                on_failure=ingest_job_failure,
+            )
     
     return {
         "status": "queued",

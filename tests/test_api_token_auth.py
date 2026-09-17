@@ -237,6 +237,7 @@ def test_public_health_and_ready_unsigned(client, monkeypatch):
 
 @pytest.mark.offline
 def test_ingest_with_json_body_accepted(client, dev_secret):
+    from contextlib import nullcontext
     from inspect import signature
     from unittest.mock import MagicMock
     from app.core import deps
@@ -245,6 +246,8 @@ def test_ingest_with_json_body_accepted(client, dev_secret):
     mock_job = MagicMock()
     mock_job.id = "test-job-123"
     mock_queue.enqueue.return_value = mock_job
+    mock_queue.fetch_job.return_value = None
+    mock_queue.connection.lock.return_value = nullcontext()
 
     app.dependency_overrides[deps.get_transcription_queue] = lambda: mock_queue
 
