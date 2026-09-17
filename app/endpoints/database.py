@@ -2,10 +2,11 @@ import logging
 from fastapi import APIRouter, Depends
 from app.core.config import get_settings
 from app.core import deps
-from app.models.schemas import InvalidateMediaRequest
+from app.models.schemas import InvalidateMediaRequest, SyncMediaHierarchyRequest
 from app.services.database import (
-    media_exists, get_all_media_rails_ids, get_media_versions, delete_media,
-    invalidate_media,
+    media_exists, get_all_media_rails_ids, get_media_versions,
+    get_media_hierarchies, delete_media, invalidate_media,
+    sync_media_hierarchy,
 )
 
 from redis import Redis
@@ -34,7 +35,19 @@ def list_media():
 
 @router.post("/versions")
 def list_media_versions():
-    return {"media_versions": get_media_versions()}
+    return {"media_versions": get_media_versions(),
+            "media_hierarchies": get_media_hierarchies()}
+
+@router.post("/media/{media_rails_id}/hierarchy")
+def sync_media_hierarchy_endpoint(
+    media_rails_id: int,
+    payload: SyncMediaHierarchyRequest,
+):
+    updated = sync_media_hierarchy(
+        media_rails_id, payload.video_version, payload.course_rails_id,
+        payload.lecture_rails_id, payload.lesson_rails_id
+    )
+    return {"updated": updated}
 
 @router.post("/media/{media_rails_id}/invalidate")
 def invalidate_media_endpoint(

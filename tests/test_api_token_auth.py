@@ -148,6 +148,8 @@ def test_version_reconciliation_endpoints(client, dev_secret, monkeypatch):
 
     monkeypatch.setattr(app.state, "redis_conn", object(), raising=False)
     monkeypatch.setattr(endpoint_db, "get_media_versions", lambda: {10: "version-a"})
+    monkeypatch.setattr(endpoint_db, "get_media_hierarchies",
+                        lambda: {10: [1, 2, 3, 1, 2]})
     observed = []
 
     def invalidate(media_id, expected_version, redis_connection):
@@ -162,7 +164,10 @@ def test_version_reconciliation_endpoints(client, dev_secret, monkeypatch):
         headers={"Authorization": f"Bearer {versions_token}"},
     )
     assert response.status_code == 200
-    assert response.json() == {"media_versions": {"10": "version-a"}}
+    assert response.json() == {
+        "media_versions": {"10": "version-a"},
+        "media_hierarchies": {"10": [1, 2, 3, 1, 2]},
+    }
 
     path = "/lesson/media/10/invalidate"
     invalidate_token = create_api_token(dev_secret, path)
@@ -174,6 +179,30 @@ def test_version_reconciliation_endpoints(client, dev_secret, monkeypatch):
     assert response.status_code == 200
     assert response.json() == {"invalidated": True}
     assert observed == [(10, "version-a")]
+
+
+@pytest.mark.offline
+def test_hierarchy_sync_endpoint(client, dev_secret, monkeypatch):
+    import app.endpoints.database as endpoint_db
+
+    observed = []
+
+    def sync(media_id, video_version, course_id, lecture_id, lesson_id):
+        observed.append((media_id, video_version, course_id, lecture_id,
+                         lesson_id))
+        return True
+
+    monkeypatch.setattr(endpoint_db, "sync_media_hierarchy", sync)
+    path = "/lesson/media/10/hierarchy"
+    token = create_api_token(dev_secret, path)
+    response = client.post(path, json={
+        "video_version": "version-a", "course_rails_id": 1,
+        "lecture_rails_id": 2, "lesson_rails_id": 3,
+    }, headers={"Authorization": f"Bearer {token}"})
+
+    assert response.status_code == 200
+    assert response.json() == {"updated": True}
+    assert observed == [(10, "version-a", 1, 2, 3)]
 
 
 @pytest.mark.offline

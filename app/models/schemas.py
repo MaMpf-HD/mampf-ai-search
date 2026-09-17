@@ -32,6 +32,12 @@ class IngestMediaRequest(BaseModel):
 class InvalidateMediaRequest(BaseModel):
     expected_video_version: Optional[str] = None
 
+class SyncMediaHierarchyRequest(BaseModel):
+    video_version: str = PydanticField(pattern=r"^[A-Za-z0-9_-]+$")
+    course_rails_id: int
+    lecture_rails_id: Optional[int] = None
+    lesson_rails_id: Optional[int] = None
+
 class TranscriptStoreData(BaseModel):
     word_segments: List[SingleWordSegmentSchema]
     language: str
