@@ -36,6 +36,7 @@ def _verify_token(token_str: str, expected_secret: str, expected_scope: str):
 def test_download_audio_attaches_bearer_header(monkeypatch, tmp_path):
     settings = get_settings()
     monkeypatch.setattr(settings, "MAMPF_API_SECRET", "test-secret-key-12345678901234567890")
+    monkeypatch.setattr(settings, "DEVELOPMENT", True)
 
     audio_path = tmp_path / "audio.wav"
     video_url = "http://mampf:3000/media/42/video/transcription_stream?token=abc"
@@ -47,6 +48,9 @@ def test_download_audio_attaches_bearer_header(monkeypatch, tmp_path):
         assert mock_run.called
         cmd = mock_run.call_args[0][0]
 
+        assert cmd[cmd.index("-protocol_whitelist") + 1] == "http,https,tcp,tls"
+        assert cmd[cmd.index("-tls_verify") + 1] == "1"
+
         assert "-headers" in cmd
         headers_idx = cmd.index("-headers")
         headers_val = cmd[headers_idx + 1]
@@ -56,6 +60,19 @@ def test_download_audio_attaches_bearer_header(monkeypatch, tmp_path):
 
         token = headers_val[len("Authorization: Bearer ") : -2]
         _verify_token(token, "test-secret-key-12345678901234567890", "/media/42/video/transcription_stream")
+
+
+@pytest.mark.offline
+def test_download_audio_allows_only_verified_https_in_production(monkeypatch, tmp_path):
+    settings = get_settings()
+    monkeypatch.setattr(settings, "DEVELOPMENT", False)
+    video_url = "https://mampf.example/media/42/video/transcription_stream?token=abc"
+
+    with patch("subprocess.run") as mock_run:
+        _download_audio(video_url, tmp_path / "audio.wav")
+        cmd = mock_run.call_args.args[0]
+        assert cmd[cmd.index("-protocol_whitelist") + 1] == "https,tcp,tls"
+        assert cmd[cmd.index("-tls_verify") + 1] == "1"
 
 
 @pytest.mark.offline

@@ -97,7 +97,10 @@ def _download_audio(video_url: str, audio_path: Path) -> None:
 
     command = [
         "ffmpeg", "-y",
-        "-protocol_whitelist", "http,https,tcp,tls",
+        "-protocol_whitelist", (
+            "http,https,tcp,tls" if settings.DEVELOPMENT else "https,tcp,tls"
+        ),
+        "-tls_verify", "1",
         "-headers", f"Authorization: Bearer {token}\r\n",
         "-i", video_url,
         "-vn", "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", str(audio_path),
