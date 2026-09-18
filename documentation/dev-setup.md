@@ -91,6 +91,13 @@ Install the local lint and test dependencies with
 `python -m pip install -r app/requirements.dev.txt` in Python 3.11. The
 devcontainer installs these dependencies automatically.
 
+## CI
+
+CI runs only when requested manually. On GitHub, open the Actions tab, choose
+the **CI** workflow, click **Run workflow**, select the branch to test, and
+click **Run workflow**. The workflow is informational and is not a required
+merge check.
+
 ## Useful Commands
 
 ```bash
