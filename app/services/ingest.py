@@ -18,7 +18,7 @@ from app.core.exceptions import IngestionPipelineError, EmbeddingError
 
 # Only import for type checking, not imported on actual execution
 if TYPE_CHECKING:
-    from openai import OpenAI
+    from openai import OpenAI  # noqa: F401
 
 logger = logging.getLogger(__name__)
 settings = get_settings()

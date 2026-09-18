@@ -3,12 +3,12 @@ from app.core.config import get_settings
 
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
-from sqlalchemy.dialects import postgresql
 from pgvector.sqlalchemy import Vector
+from sqlmodel import SQLModel
 
 from alembic import context
 
-from app.models.schemas import *
+import app.models.schemas  # noqa: F401 - Register models with SQLModel.metadata.
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

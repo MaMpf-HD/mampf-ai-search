@@ -24,6 +24,13 @@ test:
         docker compose -f docker/docker-compose.yml run --rm api sh -c "pip install -q pytest && python -m pytest -q"
     fi
 
+lint:
+    python -m ruff check app tests alembic
+
+check:
+    just lint
+    just test
+
 # Preseeds transcript store, cache, and database from repository release
 seed:
     rm -rf {{justfile_directory()}}/data/transcripts {{justfile_directory()}}/data/cache

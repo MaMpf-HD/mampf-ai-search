@@ -1,5 +1,4 @@
 import json
-from pathlib import Path
 
 from app.services.chunking import chunk_lesson
 from app.core.config import get_settings

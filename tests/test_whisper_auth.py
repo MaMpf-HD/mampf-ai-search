@@ -3,7 +3,6 @@ import base64
 import hmac
 import hashlib
 import pytest
-from pathlib import Path
 from unittest.mock import patch, MagicMock
 
 from app.core.config import get_settings

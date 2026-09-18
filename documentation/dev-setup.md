@@ -82,20 +82,26 @@ automatically by each devcontainer's `initializeCommand`.
 ## Testing
 
 ```bash
-pytest -q                # runs test suite (auto-detects GPU services)
-just test                # run test suite in container
+just lint                # Ruff checks
+just test                # full suite; GPU tests skip when services are absent
+just check               # lint and tests
 ```
+
+Install the local lint and test dependencies with
+`python -m pip install -r app/requirements.dev.txt` in Python 3.11. The
+devcontainer installs these dependencies automatically.
 
 ## Useful Commands
 
 ```bash
-just dev                 # start MampfSearch without devcontainer
-just dev-down            # stop
-just dev-logs            # follow API logs
+just up                  # start MampfSearch without devcontainer
+just down                # stop
+just logs                # follow API and worker logs
 just seed                # download preseed data (transcripts, cache, DB dump)
 just export-seed         # package local transcripts, cache, and DB dump into dist/
 just tunnel user@gpu     # GPU SSH tunnel
 just test                # test suite
+just check               # lint and test suite
 just database-migrate    # apply Alembic migrations
 ```
 

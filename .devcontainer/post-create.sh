@@ -17,4 +17,4 @@ if [ -S /var/run/docker-host.sock ]; then
   fi
 fi
 
-pip install -r app/requirements.api.txt
+pip install -r app/requirements.dev.txt
