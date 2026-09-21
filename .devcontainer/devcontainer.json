@@ -1,6 +1,6 @@
 {
   "name": "MaMpfsearch Dev Environment",
-  "dockerComposeFile": "../docker/docker-compose.yml",
+  "dockerComposeFile": "../docker/compose.dev.yml",
   "initializeCommand": "docker network inspect mampf_dev >/dev/null 2>&1 || docker network create mampf_dev",
   "service": "api",
   "workspaceFolder": "/workspace",
