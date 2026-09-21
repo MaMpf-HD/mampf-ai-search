@@ -1,3 +1,9 @@
+"""
+Important Security Disclainer: 
+This endpoint is not secured through the code and must be secured through infrastructure so it is not publicly accessible.
+"""
+
+
 from __future__ import annotations
 
 import gc
