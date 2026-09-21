@@ -32,14 +32,61 @@ jobs:
     needs: quality
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    concurrency:
+      group: production-image-${{ github.sha }}
+      cancel-in-progress: false
+    env:
+      IMAGE_REPOSITORY: ghcr.io/mampf-hd/mampf-ai-search
     steps:
       - uses: actions/checkout@v7
 
+      - name: Set image metadata
+        id: image
+        run: |
+          short_sha="$(git rev-parse --short=12 "${GITHUB_SHA}")"
+          image_tag="sha-${short_sha}"
+          {
+            echo "created=$(git show -s --format=%cI "${GITHUB_SHA}")"
+            echo "image=${IMAGE_REPOSITORY}:${image_tag}"
+            echo "tag=${image_tag}"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@650006c6eb7dba73a995cc03b0b2d7f5ca915bee # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Ensure image tag is unused
+        env:
+          IMAGE: ${{ steps.image.outputs.image }}
+        run: |
+          if inspect_output="$(docker manifest inspect "${IMAGE}" 2>&1)"; then
+            echo "::error::Image tag already exists: ${IMAGE}"
+            exit 1
+          fi
+          if [[ "${inspect_output}" != *"manifest unknown"* ]] && \
+             [[ "${inspect_output}" != *"no such manifest"* ]]; then
+            printf '%s\n' "${inspect_output}" >&2
+            exit 1
+          fi
+
       - name: Build production image
+        env:
+          IMAGE_CREATED: ${{ steps.image.outputs.created }}
+          IMAGE_TAG: ${{ steps.image.outputs.tag }}
         run: |
           docker build \
             --build-arg "OS_SECURITY_REFRESH=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
             --file docker/production/Dockerfile \
+            --label "org.opencontainers.image.created=${IMAGE_CREATED}" \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.version=${IMAGE_TAG}" \
             --tag mampfsearch:ci \
             .
 
@@ -59,3 +106,62 @@ jobs:
           scanners: "vuln"
           vuln-type: "os,library"
           severity: "HIGH,CRITICAL"
+
+      - name: Publish production image
+        id: publish
+        env:
+          IMAGE: ${{ steps.image.outputs.image }}
+        run: |
+          docker tag mampfsearch:ci "${IMAGE}"
+          docker push "${IMAGE}"
+
+          inspect_output="$(docker buildx imagetools inspect "${IMAGE}")"
+          digest="$(awk '/^Digest:/ { print $2; exit }' <<< "${inspect_output}")"
+          if [[ ! "${digest}" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            printf '%s\n' "${inspect_output}" >&2
+            echo "Unable to determine published image digest" >&2
+            exit 1
+          fi
+          {
+            echo "digest=${digest}"
+            echo "digest_image=${IMAGE_REPOSITORY}@${digest}"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Write production image metadata
+        env:
+          IMAGE: ${{ steps.image.outputs.image }}
+          IMAGE_DIGEST: ${{ steps.publish.outputs.digest }}
+          IMAGE_DIGEST_REFERENCE: ${{ steps.publish.outputs.digest_image }}
+          IMAGE_TAG: ${{ steps.image.outputs.tag }}
+          SOURCE_REF: ${{ github.ref_name }}
+          HEAD_SHA: ${{ github.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          jq -n \
+            --arg image_repository "${IMAGE_REPOSITORY}" \
+            --arg tag "${IMAGE_TAG}" \
+            --arg image "${IMAGE}" \
+            --arg digest "${IMAGE_DIGEST}" \
+            --arg digest_image "${IMAGE_DIGEST_REFERENCE}" \
+            --arg source_ref "${SOURCE_REF}" \
+            --arg head_sha "${HEAD_SHA}" \
+            --arg event_name "${EVENT_NAME}" \
+            --arg run_id "${RUN_ID}" \
+            '{
+              image_repository: $image_repository,
+              tag: $tag,
+              image: $image,
+              digest: $digest,
+              digest_image: $digest_image,
+              source_ref: $source_ref,
+              head_sha: $head_sha,
+              event_name: $event_name,
+              run_id: $run_id
+            }' > production-image-metadata.json
+
+      - name: Upload production image metadata
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: production-image-metadata
+          path: production-image-metadata.json
