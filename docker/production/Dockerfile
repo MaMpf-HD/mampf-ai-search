@@ -27,6 +27,7 @@ WORKDIR /opt/mampfsearch
 COPY requirements/runtime.txt /tmp/requirements-runtime.txt
 RUN python -m pip install --no-cache-dir --require-hashes \
       -r /tmp/requirements-runtime.txt && \
+    python -m pip uninstall --yes setuptools wheel && \
     rm /tmp/requirements-runtime.txt
 
 COPY --chown=root:root app ./app
