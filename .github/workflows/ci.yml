@@ -26,3 +26,36 @@ jobs:
         run: python -m ruff check app tests alembic
       - name: Tests
         run: python -m pytest -q
+
+  production-image:
+    name: Production image
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build production image
+        run: |
+          docker build \
+            --build-arg "OS_SECURITY_REFRESH=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            --file docker/production/Dockerfile \
+            --tag mampfsearch:ci \
+            .
+
+      - name: Smoke test production image
+        env:
+          MAMPFSEARCH_SMOKE_IMAGE: mampfsearch:ci
+          MAMPFSEARCH_SMOKE_SKIP_BUILD: "true"
+        run: ./scripts/smoke-production-image.sh
+
+      - name: Scan production image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: mampfsearch:ci
+          format: "table"
+          exit-code: "1"
+          ignore-unfixed: "true"
+          scanners: "vuln"
+          vuln-type: "os,library"
+          severity: "HIGH,CRITICAL"
