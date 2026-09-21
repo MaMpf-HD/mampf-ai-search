@@ -18,10 +18,10 @@ jobs:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: |
-            app/requirements.api.txt
-            app/requirements.dev.txt
+            requirements/dev.txt
+
       - name: Install dependencies
-        run: python -m pip install -r app/requirements.dev.txt
+        run: python -m pip install --require-hashes -r requirements/dev.txt
       - name: Lint
         run: python -m ruff check app tests alembic
       - name: Tests
