@@ -8,6 +8,7 @@ compose_file="${repository_root}/docker/compose.production.yml"
 project_name="mampfsearch-smoke-$$-${RANDOM}"
 image_name="${MAMPFSEARCH_SMOKE_IMAGE:-mampfsearch:smoke}"
 host_port="${MAMPFSEARCH_SMOKE_PORT:-18080}"
+skip_build="${MAMPFSEARCH_SMOKE_SKIP_BUILD:-false}"
 
 export MAMPFSEARCH_IMAGE="${image_name}"
 export MAMPFSEARCH_BIND_ADDRESS=127.0.0.1
@@ -44,11 +45,23 @@ trap cleanup EXIT
 
 cd "${repository_root}"
 
-echo "Building ${image_name}"
-docker build \
-  --file docker/production/Dockerfile \
-  --tag "${image_name}" \
-  .
+case "${skip_build}" in
+  true)
+    echo "Using existing image ${image_name}"
+    docker image inspect "${image_name}" >/dev/null
+    ;;
+  false)
+    echo "Building ${image_name}"
+    docker build \
+      --file docker/production/Dockerfile \
+      --tag "${image_name}" \
+      .
+    ;;
+  *)
+    echo "MAMPFSEARCH_SMOKE_SKIP_BUILD must be true or false" >&2
+    exit 2
+    ;;
+esac
 
 echo "Starting the production stack and applying migrations"
 "${compose[@]}" up --detach --wait api worker
