@@ -129,6 +129,69 @@ jobs:
             echo "digest_image=${IMAGE_REPOSITORY}@${digest}"
           } >> "${GITHUB_OUTPUT}"
 
+      - name: Generate image SBOM
+        uses: anchore/sbom-action@3ad7283483fc7af8ff2b4ea19663c2d5ca935e26 # v0.24.2
+        with:
+          image: ${{ steps.publish.outputs.digest_image }}
+          format: spdx-json
+          output-file: image-sbom.spdx.json
+          upload-artifact: false
+          upload-release-assets: false
+
+      - name: Write image provenance
+        env:
+          WORKFLOW_PATH: .github/workflows/ci.yml
+        run: |
+          repository_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+          jq -n \
+            --arg repository "${repository_url}" \
+            --arg ref "${GITHUB_REF}" \
+            --arg workflow_path "${WORKFLOW_PATH}" \
+            --arg sha "${GITHUB_SHA}" \
+            --arg event_name "${GITHUB_EVENT_NAME}" \
+            --arg builder_id "${GITHUB_SERVER_URL}/${GITHUB_WORKFLOW_REF}" \
+            --arg run_id "${GITHUB_RUN_ID}" \
+            --arg run_attempt "${GITHUB_RUN_ATTEMPT}" \
+            --slurpfile event "${GITHUB_EVENT_PATH}" \
+            '{
+              buildDefinition: {
+                buildType: "https://slsa-framework.github.io/github-actions-buildtypes/workflow/v1",
+                externalParameters: {
+                  workflow: {
+                    ref: $ref,
+                    repository: $repository,
+                    path: $workflow_path
+                  },
+                  inputs: ($event[0].inputs // {})
+                },
+                internalParameters: {
+                  github: {event_name: $event_name}
+                },
+                resolvedDependencies: [{
+                  uri: ("git+" + $repository + "@" + $ref),
+                  digest: {gitCommit: $sha}
+                }]
+              },
+              runDetails: {
+                builder: {id: $builder_id},
+                metadata: {
+                  invocationId: (
+                    $repository + "/actions/runs/" + $run_id +
+                    "/attempts/" + $run_attempt
+                  )
+                }
+              }
+            }' > image-provenance.json
+
+      - name: Upload image supply-chain metadata
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: image-supply-chain
+          path: |
+            image-sbom.spdx.json
+            image-provenance.json
+          if-no-files-found: error
+
       - name: Install cosign
         run: |
           curl -fsSLo /tmp/cosign-linux-amd64 \
@@ -144,6 +207,24 @@ jobs:
         env:
           IMAGE_DIGEST_REFERENCE: ${{ steps.publish.outputs.digest_image }}
         run: cosign sign --yes "${IMAGE_DIGEST_REFERENCE}"
+
+      - name: Attest image SBOM
+        env:
+          IMAGE_DIGEST_REFERENCE: ${{ steps.publish.outputs.digest_image }}
+        run: |
+          cosign attest --yes \
+            --predicate image-sbom.spdx.json \
+            --type spdxjson \
+            "${IMAGE_DIGEST_REFERENCE}"
+
+      - name: Attest image provenance
+        env:
+          IMAGE_DIGEST_REFERENCE: ${{ steps.publish.outputs.digest_image }}
+        run: |
+          cosign attest --yes \
+            --predicate image-provenance.json \
+            --type slsaprovenance1 \
+            "${IMAGE_DIGEST_REFERENCE}"
 
       - name: Write production image metadata
         env:
