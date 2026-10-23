@@ -25,10 +25,7 @@ settings = get_settings()
 
 
 def ingest_job_failure(job, connection, exc_type, exc_value, traceback):
-    """Notify MaMpf after RQ has exhausted all retries for an ingest job."""
-    if job.should_retry:
-        return
-
+    """Notify MaMpf that an ingest job failed"""
     failed_url = job.meta.get("transcription_failed_url")
     if not failed_url:
         return

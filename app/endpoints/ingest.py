@@ -1,5 +1,5 @@
 import logging
-from rq import Queue, Retry
+from rq import Queue
 from rq.job import JobStatus
 
 from fastapi import APIRouter, Depends
@@ -40,8 +40,11 @@ def ingest_media(
     job_id = f"ingest-{payload.media_rails_id}-{payload.video_version}"
     with q.connection.lock(f"enqueue-{job_id}", timeout=30):
         job = q.fetch_job(job_id)
-        if job is not None and job.get_status(refresh=True) == JobStatus.FAILED:
-            # Retain failed jobs for inspection until a new dispatch replaces them.
+        status = job.get_status(refresh=True) if job is not None else None
+        if job is not None and status not in {JobStatus.QUEUED, JobStatus.STARTED}:
+            # Only a queued or running job blocks a new dispatch. Anything else
+            # is kept to check up to that point.
+            logger.info(f"Replacing job {job_id} with status={status}")
             job.delete()
             job = None
 
@@ -60,11 +63,15 @@ def ingest_media(
                 unique=True,
                 result_ttl=0,
                 job_timeout=settings.JOB_TIMEOUT_SECONDS,
-                retry=Retry(max=2, interval=[30, 120]),
                 meta={"transcription_failed_url": transcription_failed_url},
                 on_failure=ingest_job_failure,
             )
-    
+        else:
+            logger.warning(
+                f"Not enqueuing: job {job_id} already exists with "
+                f"status={status}, enqueued_at={job.enqueued_at}"
+            )
+
     return {
         "status": "queued",
         "job_id": job.id
