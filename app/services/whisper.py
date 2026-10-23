@@ -95,12 +95,16 @@ def _download_audio(video_url: str, audio_path: Path) -> None:
         logger.error("Failed to generate API token for audio download from %s: %s", _clean_url(video_url), exc)
         raise TranscriptionError(f"Cannot download audio: {exc}") from exc
 
+    # FFmpeg rejects -tls_verify for plain http inputs (used in development).
+    tls_options = (
+        ["-tls_verify", "1"] if urlsplit(video_url).scheme == "https" else []
+    )
     command = [
         "ffmpeg", "-y",
         "-protocol_whitelist", (
             "http,https,tcp,tls" if settings.DEVELOPMENT else "https,tcp,tls"
         ),
-        "-tls_verify", "1",
+        *tls_options,
         "-headers", f"Authorization: Bearer {token}\r\n",
         "-i", video_url,
         "-vn", "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", str(audio_path),

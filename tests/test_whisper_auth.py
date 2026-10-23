@@ -48,7 +48,7 @@ def test_download_audio_attaches_bearer_header(monkeypatch, tmp_path):
         cmd = mock_run.call_args[0][0]
 
         assert cmd[cmd.index("-protocol_whitelist") + 1] == "http,https,tcp,tls"
-        assert cmd[cmd.index("-tls_verify") + 1] == "1"
+        assert "-tls_verify" not in cmd
 
         assert "-headers" in cmd
         headers_idx = cmd.index("-headers")
