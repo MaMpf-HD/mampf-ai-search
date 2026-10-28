@@ -33,7 +33,7 @@ check:
 
 # Preseeds transcript store, cache, and database from repository release
 seed:
-    @docker compose -f docker/docker-compose.yml exec -T db true 2>/dev/null || { echo "just seed needs Docker access and a running MampfSearch db: run it on the host." >&2; exit 1; }
+    @docker compose -f docker/compose.dev.yml exec -T db true 2>/dev/null || { echo "just seed needs Docker access and a running MampfSearch db: run it on the host." >&2; exit 1; }
     rm -rf {{justfile_directory()}}/data/transcripts {{justfile_directory()}}/data/cache
     mkdir -p {{justfile_directory()}}/data
     curl -fSL "https://github.com/f-buerckel/mampf-init-data/releases/download/mampfsearch-data-pr/data.zip" -o {{justfile_directory()}}/data/data.zip
