@@ -1,0 +1,158 @@
+name: mampfsearch
+
+x-app-environment: &app-environment
+  DEVELOPMENT: "false"
+
+  # Secrets.
+  MAMPF_API_SECRET: ${MAMPF_API_SECRET:?Set MAMPF_API_SECRET}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+
+  # Infrastructure topology.
+  MAMPF_CONTAINER_BASE_URL: ${MAMPF_CONTAINER_BASE_URL:?Set MAMPF_CONTAINER_BASE_URL}
+
+  POSTGRES_HOST: ${POSTGRES_HOST:?Set POSTGRES_HOST}
+  POSTGRES_PORT: ${POSTGRES_PORT:?Set POSTGRES_PORT}
+  POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER}
+  POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB}
+
+  REDIS_HOST: ${REDIS_HOST:?Set REDIS_HOST}
+  REDIS_PORT: ${REDIS_PORT:?Set REDIS_PORT}
+  TRANSCRIPTION_QUEUE_NAME: ${TRANSCRIPTION_QUEUE_NAME:?Set TRANSCRIPTION_QUEUE_NAME}
+
+  EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:?Set EMBEDDING_BASE_URL}
+  EMBEDDING_MODEL_NAME: ${EMBEDDING_MODEL_NAME:?Set EMBEDDING_MODEL_NAME}
+
+  WHISPER_BASE_URL: ${WHISPER_BASE_URL:?Set WHISPER_BASE_URL}
+
+  AUDIO_DIR: ${AUDIO_DIR:?Set AUDIO_DIR}
+  TRANSCRIPT_STORE_DIR: ${TRANSCRIPT_STORE_DIR:?Set TRANSCRIPT_STORE_DIR}
+  CACHE_DIR: ${CACHE_DIR:?Set CACHE_DIR}
+
+x-app-service: &app-service
+  image: ${MAMPFSEARCH_IMAGE:-mampfsearch:local}
+  environment: *app-environment
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp:size=64m,mode=1777
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  networks:
+    - backend
+
+services:
+  db:
+    image: >-
+      pgvector/pgvector:0.8.6-pg17-bookworm@sha256:cf134a767f474095eeba57e0117be8e568e011a63f33fbf252f14c9b760f8e6f
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mampf}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-mampfsearch}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - backend
+
+  redis:
+    image: >-
+      redis:8.10.1-alpine3.23@sha256:ef216d85ec44f4fdf7c0e6df2d1757a4734ed32fbb278cabd3181b5a27353b79
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --appendonly
+      - "yes"
+      - --appendfsync
+      - everysec
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - backend
+
+  migrate:
+    <<: *app-service
+    command: ["migrate"]
+    restart: "no"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    <<: *app-service
+    command: ["api"]
+    restart: unless-stopped
+    environment:
+      <<: *app-environment
+      MAMPFSEARCH_PORT: ${MAMPFSEARCH_PORT:-8000}
+      MAMPFSEARCH_API_WORKERS: ${MAMPFSEARCH_API_WORKERS:-1}
+    ports:
+      - >-
+        ${MAMPFSEARCH_BIND_ADDRESS:-127.0.0.1}:${MAMPFSEARCH_HOST_PORT:-8000}:${MAMPFSEARCH_PORT:-8000}
+    volumes:
+      - transcripts:/var/lib/mampfsearch/transcripts
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://127.0.0.1:${MAMPFSEARCH_PORT:-8000}/health',
+          timeout=2).read()
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 5s
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    <<: *app-service
+    command: ["worker"]
+    restart: unless-stopped
+    volumes:
+      - audio:/var/lib/mampfsearch/audio
+      - transcripts:/var/lib/mampfsearch/transcripts
+      - cache:/var/lib/mampfsearch/cache
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  audio:
+  cache:
+  postgres_data:
+  redis_data:
+  transcripts:
+
+networks:
+  backend:

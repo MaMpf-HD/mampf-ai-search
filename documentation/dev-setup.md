@@ -45,7 +45,7 @@ On the GPU server, clone MampfSearch and run:
 
 ```bash
 cp .env.gpu.example .env
-docker compose -f docker/docker-compose.gpu.yml up --build
+docker compose -f docker/compose.gpu.yml up --build
 ```
 
 This starts Whisper on port 8003, the embedder on port 8001, and the reranker
@@ -85,6 +85,7 @@ automatically by each devcontainer's `initializeCommand`.
 just lint                # Ruff checks
 just test                # full suite; GPU tests skip when services are absent
 just check               # lint and tests
+just smoke-production    # build and test the production image in an isolated stack
 ```
 
 Install the local lint and test dependencies with
@@ -116,24 +117,24 @@ just database-migrate    # apply Alembic migrations
 
 Unlike the `api` service (which runs with `fastapi dev` and auto-reloads Python files on change using `watchfiles`), the `worker` service runs a persistent RQ process loop (`app/services/ingest_worker.py`) in memory. 
 
-Code edits affecting background jobs, ingestion, chunking, or embeddings require rebuilding the worker container (`docker compose -f docker/docker-compose.yml up -d --build worker` or recreating the container) so the worker process picks up the changes.
+Code edits affecting background jobs, ingestion, chunking, or embeddings require rebuilding the worker container (`docker compose -f docker/compose.dev.yml up -d --build worker` or recreating the container) so the worker process picks up the changes.
 
 ## Troubleshooting
 
-- **Worker does not execute new code**: The worker process does not auto-reload. Rebuild the worker container (`docker compose -f docker/docker-compose.yml up -d --build worker`).
+- **Worker does not execute new code**: The worker process does not auto-reload. Rebuild the worker container (`docker compose -f docker/compose.dev.yml up -d --build worker`).
 
 - **Ingestion fails with `Connection refused` for `mampf:3000`**: ensure both
   devcontainers are running. Test from the worker:
 
   ```bash
-  docker compose -f docker/docker-compose.yml exec worker curl -I http://mampf:3000/
+  docker compose -f docker/compose.dev.yml exec worker curl -I http://mampf:3000/
   ```
 
 - **Search client reports `Name or service not known` for `api`**: recreate
   the MampfSearch containers so they join `mampf_dev`:
 
   ```bash
-  docker compose -f docker/docker-compose.yml up -d --force-recreate api worker
+  docker compose -f docker/compose.dev.yml up -d --force-recreate api worker
   ```
 
 - **Model requests fail**: the GPU tunnel is down. `host.docker.internal` is
