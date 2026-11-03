@@ -1,0 +1,15 @@
+fastapi[standard]
+pydantic
+httpx
+openai
+rq
+redis
+pytest
+sqlmodel
+sqlalchemy
+pgvector
+alembic
+psycopg
+psycopg[binary]
+langdetect
+requests

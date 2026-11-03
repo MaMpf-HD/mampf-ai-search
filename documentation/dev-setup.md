@@ -1,0 +1,140 @@
+# Development Setup
+
+## Architecture
+
+```
+Local PC:  MaMpf +  MampfSearch (API, worker, db, redis)
+GPU host:  whisper :8003, embedder :8001, reranker :8002
+```
+
+The worker downloads media from MaMpf, sends audio to the remote Whisper
+service, and performs chunking, embedding, and database insertion.
+
+## Prerequisites
+
+- The [MaMpf](https://github.com/MaMpf-HD/mampf) repository cloned locally
+- An SSH account on the GPU host (only for transcription/embedding)
+
+Copy `.env.example` to `.env` in the MampfSearch repo.
+
+## Quick Start: Both Devcontainers
+
+1. **Open MampfSearch in a devcontainer.**
+   VS Code → *Reopen in Container*. The `mampf_dev` Docker network is created
+   automatically. The API starts on `http://localhost:8000`.
+
+2. **Open MaMpf in a devcontainer.**
+   VS Code → *Reopen in Container* (separate window). The same `mampf_dev`
+   network is reused.
+
+3. **Start MaMpf.**
+   Run the **Start MaMpf app** task
+
+4. **Start the GPU tunnel** (only if you need transcription/embedding):
+
+   ```bash
+   just tunnel user@gpu-host
+   ```
+
+   Forwards ports 8001–8003 to `host.docker.internal` inside the
+   MampfSearch containers.
+
+## GPU Host Setup
+
+On the GPU server, clone MampfSearch and run:
+
+```bash
+cp .env.gpu.example .env
+docker compose -f docker/docker-compose.gpu.yml up --build
+```
+
+This starts Whisper on port 8003, the embedder on port 8001, and the reranker
+on port 8002. The GPU `.env` is separate from the laptop `.env`.
+
+## How The Devcontainers Communicate
+
+Both devcontainers attach their app services to a single shared external
+Docker network called `mampf_dev`:
+
+```
+MaMpf app       →  mampf_dev  (alias: mampf)   →  http://mampf:3000
+MampfSearch api →  mampf_dev  (service: api)   →  http://api:8000
+MampfSearch worker → mampf_dev                 →  reaches mampf & api
+```
+
+Docker DNS resolves `mampf` and `api` to the respective containers. No host
+ports are published for this traffic. The `mampf_dev` network is created
+automatically by each devcontainer's `initializeCommand`.
+
+## What Changed In The MaMpf Repo
+
+1. **Network attachment** (`docker/development/compose.yml`):
+   the `app` service joins `mampf_dev` with alias `mampf`.
+
+2. **Devcontainer env** (`.devcontainer/compose.devcontainer.yml`):
+   sets `MAMPFSEARCH_BASE_URL=http://api:8000`. MampfSearch rewrites
+   localhost URLs using `MAMPF_CONTAINER_BASE_URL`.
+
+3. **Rails host allowlist** (`config/environments/development.rb`):
+   allows the `mampf` hostname used by the shared Docker network.
+
+
+## Testing
+
+```bash
+just lint                # Ruff checks
+just test                # full suite; GPU tests skip when services are absent
+just check               # lint and tests
+```
+
+Install the local lint and test dependencies with
+`python -m pip install -r app/requirements.dev.txt` in Python 3.11. The
+devcontainer installs these dependencies automatically.
+
+## CI
+
+CI runs only when requested manually. On GitHub, open the Actions tab, choose
+the **CI** workflow, click **Run workflow**, select the branch to test, and
+click **Run workflow**. The workflow is informational and is not a required
+merge check.
+
+## Useful Commands
+
+```bash
+just up                  # start MampfSearch without devcontainer
+just down                # stop
+just logs                # follow API and worker logs
+just seed                # download preseed data (transcripts, cache, DB dump)
+just export-seed         # package local transcripts, cache, and DB dump into dist/
+just tunnel user@gpu     # GPU SSH tunnel
+just test                # test suite
+just check               # lint and test suite
+just database-migrate    # apply Alembic migrations
+```
+
+## Note On Worker Code Reloads
+
+Unlike the `api` service (which runs with `fastapi dev` and auto-reloads Python files on change using `watchfiles`), the `worker` service runs a persistent RQ process loop (`app/services/ingest_worker.py`) in memory. 
+
+Code edits affecting background jobs, ingestion, chunking, or embeddings require rebuilding the worker container (`docker compose -f docker/docker-compose.yml up -d --build worker` or recreating the container) so the worker process picks up the changes.
+
+## Troubleshooting
+
+- **Worker does not execute new code**: The worker process does not auto-reload. Rebuild the worker container (`docker compose -f docker/docker-compose.yml up -d --build worker`).
+
+- **Ingestion fails with `Connection refused` for `mampf:3000`**: ensure both
+  devcontainers are running. Test from the worker:
+
+  ```bash
+  docker compose -f docker/docker-compose.yml exec worker curl -I http://mampf:3000/
+  ```
+
+- **Search client reports `Name or service not known` for `api`**: recreate
+  the MampfSearch containers so they join `mampf_dev`:
+
+  ```bash
+  docker compose -f docker/docker-compose.yml up -d --force-recreate api worker
+  ```
+
+- **Model requests fail**: the GPU tunnel is down. `host.docker.internal` is
+  used only for the SSH-forwarded GPU services (ports 8001–8003).
