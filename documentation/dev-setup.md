@@ -73,9 +73,7 @@ PYTHONPATH=. uvicorn app.services.reranker_server:app --host 127.0.0.1 --port 80
 `POST /rerank` takes a query and its candidate chunks, each as a list of
 sentences, and returns per chunk a score for ordering and a keep score per
 sentence for pruning (`app/models/reranking.py`). Like Whisper, it has no
-authentication. To check it against the model card's reference code, run
-`PYTHONPATH=. python scripts/check_reranker_server.py ~/models/mampf-reranker-sentences`
-while the server runs.
+authentication.
 
 The embedder (port 8001) is not part of this setup yet.
 
