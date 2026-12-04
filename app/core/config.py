@@ -50,10 +50,7 @@ class Settings(BaseSettings):
     # fails the readiness check quickly instead of hanging.
     HEALTH_PROBE_TIMEOUT: float = 3.0
     
-    WHISPER_MODEL_NAME: str = "large-v3"
-    WHISPER_DEVICE: str = "cuda"
-    WHISPER_BATCH_SIZE: int = 16 
-    WHISPER_COMPUTE_TYPE: str = "float16"
+    WHISPER_MODEL_NAME: str = "mlx-community/whisper-large-v3-mlx"
     WHISPER_BASE_URL: str = "http://localhost:8003"
     WHISPER_POLL_INTERVAL: float = 2.0
     WHISPER_REQUEST_TIMEOUT: float = 60.0

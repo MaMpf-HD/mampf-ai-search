@@ -41,15 +41,24 @@ Copy `.env.example` to `.env` in the MampfSearch repo.
 
 ## GPU Host Setup
 
-On the GPU server, clone MampfSearch and run:
+The model host is an Apple Silicon Mac. Docker on macOS cannot use the Apple
+GPU, so the Whisper server runs natively. On the Mac, with Homebrew and uv
+installed, clone MampfSearch and run:
 
 ```bash
-cp .env.gpu.example .env
-docker compose -f docker/compose.gpu.yml up --build
+brew install ffmpeg
+uv venv --python 3.10
+source .venv/bin/activate
+uv pip sync --require-hashes requirements/whisper.txt
+cp .env.mac.example .env
+PYTHONPATH=. uvicorn app.services.whisper_server:app --host 127.0.0.1 --port 8003
 ```
 
-This starts Whisper on port 8003, the embedder on port 8001, and the reranker
-on port 8002. The GPU `.env` is separate from the laptop `.env`.
+This starts Whisper on port 8003. The server has no authentication, so keep it
+bound to `127.0.0.1` and reach it through the SSH tunnel. The Mac `.env` is
+separate from the laptop `.env`.
+
+The embedder (port 8001) is not part of this setup yet.
 
 ## How The Devcontainers Communicate
 

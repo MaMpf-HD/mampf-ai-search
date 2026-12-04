@@ -1,5 +1,5 @@
 fastapi
-mlx-whisper ; sys_platform == "darwin"
+mlx-whisper
 pydantic-settings
 python-multipart
 torch
