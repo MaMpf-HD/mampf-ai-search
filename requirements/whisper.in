@@ -1,0 +1,8 @@
+fastapi
+mlx-whisper ; sys_platform == "darwin"
+pydantic-settings
+python-multipart
+torch
+torchaudio
+uvicorn[standard]
+whisperx
