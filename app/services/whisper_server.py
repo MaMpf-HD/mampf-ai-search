@@ -45,7 +45,10 @@ def health():
 async def submit(audio: UploadFile = File(...)):
     job_id = uuid.uuid4().hex
     job_dir = Path(tempfile.mkdtemp(prefix=f"mampf-whisper-{job_id}-"))
-    audio_path = job_dir / (audio.filename or "audio.wav")
+    # Never build the path from the client-supplied filename: an absolute or
+    # "../" name would write outside job_dir, and _run_job removes the parent.
+    # ffmpeg detects the format from the content, so no extension is needed.
+    audio_path = job_dir / "audio"
     with audio_path.open("wb") as target:
         shutil.copyfileobj(audio.file, target)
 
