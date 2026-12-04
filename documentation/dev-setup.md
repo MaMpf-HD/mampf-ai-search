@@ -59,6 +59,24 @@ This starts Whisper on port 8003. The server has no authentication, so keep it
 bound to `127.0.0.1` and reach it through the SSH tunnel. The Mac `.env` is
 separate from the laptop `.env`.
 
+The reranker server (port 8002) runs from the same venv. It loads the model
+from a local folder only, so download it first, at a fixed revision. The
+repository is private, so `hf download` needs a read token (`hf auth login`).
+
+```bash
+hf download MaMpf-HD/mampf-reranker-sentences --revision <commit> \
+  --local-dir ~/models/mampf-reranker-sentences
+# set RERANKING_MODEL_PATH in .env to that folder
+PYTHONPATH=. uvicorn app.services.reranker_server:app --host 127.0.0.1 --port 8002
+```
+
+`POST /rerank` takes a query and its candidate chunks, each as a list of
+sentences, and returns per chunk a score for ordering and a keep score per
+sentence for pruning (`app/models/reranking.py`). Like Whisper, it has no
+authentication. To check it against the model card's reference code, run
+`PYTHONPATH=. python scripts/check_reranker_server.py ~/models/mampf-reranker-sentences`
+while the server runs.
+
 The embedder (port 8001) is not part of this setup yet.
 
 ## How The Devcontainers Communicate

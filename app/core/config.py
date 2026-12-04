@@ -56,6 +56,11 @@ class Settings(BaseSettings):
     WHISPER_REQUEST_TIMEOUT: float = 60.0
     WHISPER_RESULT_TIMEOUT: float = 3600.0
 
+    # Reranker server (model host). The model loads from local files only.
+    RERANKING_MODEL_PATH: str = "MaMpf-HD/mampf-reranker-sentences"
+    RERANKING_DEVICE: str = "mps"
+    RERANKING_BATCH_SIZE: int = 16
+
     TRANSCRIPTION_QUEUE_NAME: str = "transcription"
     JOB_TIMEOUT_SECONDS: int = 3500
     

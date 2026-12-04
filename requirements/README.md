@@ -11,7 +11,7 @@ commands below cannot, so change them together with that file.
 | --- | --- | --- |
 | `runtime.in` | `runtime.txt` | production CPU image (API and worker) |
 | `dev.in` | `dev.txt` | CI: `runtime.in` plus test and lint tools |
-| `whisper.in` | `whisper.txt` | whisper server, natively on Apple Silicon |
+| `whisper.in` | `whisper.txt` | whisper and reranker servers, natively on Apple Silicon |
 
 ## Runtime and dev
 
