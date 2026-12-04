@@ -47,7 +47,7 @@ installed, clone MampfSearch and run:
 
 ```bash
 brew install ffmpeg
-uv venv --python 3.10
+uv venv --python 3.11
 source .venv/bin/activate
 uv pip sync --require-hashes requirements/whisper.txt
 cp .env.mac.example .env

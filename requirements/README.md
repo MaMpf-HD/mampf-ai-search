@@ -33,12 +33,12 @@ docker run --rm \
 The whisper server runs natively on Apple Silicon and uses MLX, so its lock is
 resolved for macOS only. pip-tools only resolves for the platform it runs on,
 so this lock is generated with uv (0.13.6), which can resolve for another
-platform. It covers Python 3.10 and newer.
+platform. It is resolved for Python 3.11, which the code requires at minimum.
 
 Regenerate from the repository root, on any platform:
 
 ```bash
-uv pip compile --python-platform aarch64-apple-darwin --python-version 3.10 \
+uv pip compile --python-platform aarch64-apple-darwin --python-version 3.11 \
   --generate-hashes --output-file requirements/whisper.txt requirements/whisper.in
 ```
 
