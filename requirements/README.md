@@ -3,6 +3,10 @@
 All `.txt` files in this directory are complete, hashed locks. Edit the `.in`
 files and regenerate; never edit a lock by hand.
 
+The project's Python version is defined in `.python-version` at the repository
+root. CI and `uv venv` read it from there. The Docker base images and the lock
+commands below cannot, so change them together with that file.
+
 | Input | Lock | Installed by |
 | --- | --- | --- |
 | `runtime.in` | `runtime.txt` | production CPU image (API and worker) |
@@ -33,7 +37,8 @@ docker run --rm \
 The whisper server runs natively on Apple Silicon and uses MLX, so its lock is
 resolved for macOS only. pip-tools only resolves for the platform it runs on,
 so this lock is generated with uv (0.13.6), which can resolve for another
-platform. It is resolved for Python 3.11, which the code requires at minimum.
+platform. `uv pip compile` does not read `.python-version`, so the version is
+passed explicitly.
 
 Regenerate from the repository root, on any platform:
 

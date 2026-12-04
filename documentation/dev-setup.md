@@ -43,11 +43,12 @@ Copy `.env.example` to `.env` in the MampfSearch repo.
 
 The model host is an Apple Silicon Mac. Docker on macOS cannot use the Apple
 GPU, so the Whisper server runs natively. On the Mac, with Homebrew and uv
-installed, clone MampfSearch and run:
+installed, clone MampfSearch and run the following. `uv venv` takes the Python
+version from `.python-version`.
 
 ```bash
 brew install ffmpeg
-uv venv --python 3.11
+uv venv
 source .venv/bin/activate
 uv pip sync --require-hashes requirements/whisper.txt
 cp .env.mac.example .env
