@@ -34,6 +34,9 @@ jobs_lock = threading.Lock()
 # Whisper itself runs on the Apple GPU through MLX. The wav2vec2 alignment model
 # is small and runs on the CPU.
 ALIGN_DEVICE = "cpu"
+# mlx_whisper downloads a model it cannot find locally. Fail at start instead.
+if not Path(settings.WHISPER_MODEL_PATH).is_dir():
+    raise RuntimeError(f"WHISPER_MODEL_PATH {settings.WHISPER_MODEL_PATH} is not a directory")
 
 
 @app.get("/health")
@@ -95,7 +98,7 @@ def _transcribe(audio_path: Path) -> tuple[list[dict], str, str]:
     # long lecture.
     raw = mlx_whisper.transcribe(
         audio,
-        path_or_hf_repo=settings.WHISPER_MODEL_NAME,
+        path_or_hf_repo=settings.WHISPER_MODEL_PATH,
         condition_on_previous_text=False,
     )
     language = raw["language"]
