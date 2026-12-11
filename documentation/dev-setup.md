@@ -87,7 +87,9 @@ sentence for pruning (`app/models/reranking.py`).
 The embedder (port 8001) is `llama-server` from a prebuilt llama.cpp release
 (`llama-<tag>-bin-macos-arm64.tar.gz`, checksum in the release), unpacked to
 `/opt/mampfsearch/llama.cpp/<tag>`. It is configured by its flags only;
-`--alias` must match `EMBEDDING_MODEL_NAME` on the client side.
+`--alias` must match `EMBEDDING_MODEL_NAME` on the client side, otherwise
+`/ready` reports the embedder as failed. Vectors of different models are not
+comparable, so after a model change every stored chunk has to be embedded again.
 
 ```bash
 /opt/mampfsearch/llama.cpp/<tag>/<path>/llama-server \

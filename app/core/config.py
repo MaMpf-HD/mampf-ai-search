@@ -40,7 +40,7 @@ class Settings(BaseSettings):
         return f"postgresql+psycopg://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
     
     EMBEDDING_BASE_URL: str = "http://localhost:8001/v1"
-    EMBEDDING_MODEL_NAME: str = "BAAI/bge-m3"
+    EMBEDDING_MODEL_NAME: str = "mampf-embedding-bge-m3"
     EMBEDDING_DIM: int = 1024
     EMBEDDING_BATCH_SIZE: int = 250
     EMBEDDING_SINGLE_TIMEOUT: float = 10
