@@ -46,9 +46,3 @@ Regenerate from the repository root, on any platform:
 uv pip compile --python-platform aarch64-apple-darwin --python-version 3.11 \
   --generate-hashes --output-file requirements/whisper.txt requirements/whisper.in
 ```
-
-Install on the Mac into the virtual environment:
-
-```bash
-uv pip sync --require-hashes requirements/whisper.txt
-```

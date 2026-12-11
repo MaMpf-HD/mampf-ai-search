@@ -52,14 +52,14 @@ class Settings(BaseSettings):
     
     # Whisper server (model host). A local MLX Whisper model; the server never
     # downloads it. Its alignment models are still downloaded per language.
-    WHISPER_MODEL_PATH: str = "/opt/mampfsearch/models/whisper-large-v3-mlx"
+    WHISPER_MODEL_PATH: str = "/path/to/whisper-model"
     WHISPER_BASE_URL: str = "http://localhost:8003"
     WHISPER_POLL_INTERVAL: float = 2.0
     WHISPER_REQUEST_TIMEOUT: float = 60.0
     WHISPER_RESULT_TIMEOUT: float = 3600.0
 
     # Reranker server (model host). The model loads from local files only.
-    RERANKING_MODEL_PATH: str = "/opt/mampfsearch/models/mampf-reranker-sentences"
+    RERANKING_MODEL_PATH: str = "/path/to/reranker-model"
     RERANKING_DEVICE: str = "mps"
     RERANKING_BATCH_SIZE: int = 16
 
