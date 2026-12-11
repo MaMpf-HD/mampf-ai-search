@@ -40,7 +40,7 @@ class Settings(BaseSettings):
         return f"postgresql+psycopg://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
     
     EMBEDDING_BASE_URL: str = "http://localhost:8001/v1"
-    EMBEDDING_MODEL_NAME: str = "BAAI/bge-m3"
+    EMBEDDING_MODEL_NAME: str = "mampf-embedding-bge-m3"
     EMBEDDING_DIM: int = 1024
     EMBEDDING_BATCH_SIZE: int = 250
     EMBEDDING_SINGLE_TIMEOUT: float = 10
@@ -50,14 +50,18 @@ class Settings(BaseSettings):
     # fails the readiness check quickly instead of hanging.
     HEALTH_PROBE_TIMEOUT: float = 3.0
     
-    WHISPER_MODEL_NAME: str = "large-v3"
-    WHISPER_DEVICE: str = "cuda"
-    WHISPER_BATCH_SIZE: int = 16 
-    WHISPER_COMPUTE_TYPE: str = "float16"
+    # Whisper server (model host). A local MLX Whisper model; the server never
+    # downloads it. Its alignment models are still downloaded per language.
+    WHISPER_MODEL_PATH: str = "/path/to/whisper-model"
     WHISPER_BASE_URL: str = "http://localhost:8003"
     WHISPER_POLL_INTERVAL: float = 2.0
     WHISPER_REQUEST_TIMEOUT: float = 60.0
     WHISPER_RESULT_TIMEOUT: float = 3600.0
+
+    # Reranker server (model host). The model loads from local files only.
+    RERANKING_MODEL_PATH: str = "/path/to/reranker-model"
+    RERANKING_DEVICE: str = "mps"
+    RERANKING_BATCH_SIZE: int = 16
 
     TRANSCRIPTION_QUEUE_NAME: str = "transcription"
     JOB_TIMEOUT_SECONDS: int = 3500

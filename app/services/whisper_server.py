@@ -16,10 +16,9 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
-import torch
+import mlx_whisper
 import whisperx
 from fastapi import FastAPI, File, HTTPException, UploadFile
-from whisperx.asr import FasterWhisperPipeline
 from whisperx.schema import AlignedTranscriptionResult
 from whisperx.utils import get_writer
 
@@ -32,8 +31,12 @@ app = FastAPI(title="MaMpfSearch Whisper service")
 executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix="whisper")
 jobs: dict[str, dict[str, Any]] = {}
 jobs_lock = threading.Lock()
-whisper_model: FasterWhisperPipeline | None = None
-model_lock = threading.Lock()
+# Whisper itself runs on the Apple GPU through MLX. The wav2vec2 alignment model
+# is small and runs on the CPU.
+ALIGN_DEVICE = "cpu"
+# mlx_whisper downloads a model it cannot find locally. Fail at start instead.
+if not Path(settings.WHISPER_MODEL_PATH).is_dir():
+    raise RuntimeError(f"WHISPER_MODEL_PATH {settings.WHISPER_MODEL_PATH} is not a directory")
 
 
 @app.get("/health")
@@ -45,7 +48,10 @@ def health():
 async def submit(audio: UploadFile = File(...)):
     job_id = uuid.uuid4().hex
     job_dir = Path(tempfile.mkdtemp(prefix=f"mampf-whisper-{job_id}-"))
-    audio_path = job_dir / (audio.filename or "audio.wav")
+    # Never build the path from the client-supplied filename: an absolute or
+    # "../" name would write outside job_dir, and _run_job removes the parent.
+    # ffmpeg detects the format from the content, so no extension is needed.
+    audio_path = job_dir / "audio"
     with audio_path.open("wb") as target:
         shutil.copyfileobj(audio.file, target)
 
@@ -85,40 +91,37 @@ def _run_job(job_id: str, audio_path: Path) -> None:
         shutil.rmtree(audio_path.parent, ignore_errors=True)
 
 
-def _get_whisper_model() -> FasterWhisperPipeline:
-    global whisper_model
-    with model_lock:
-        if whisper_model is None:
-            whisper_model = whisperx.load_model(
-                settings.WHISPER_MODEL_NAME,
-                device=settings.WHISPER_DEVICE,
-                compute_type=settings.WHISPER_COMPUTE_TYPE,
-            )
-        return whisper_model
-
-
 def _transcribe(audio_path: Path) -> tuple[list[dict], str, str]:
     audio = whisperx.load_audio(str(audio_path))
-    raw = _get_whisper_model().transcribe(audio, batch_size=settings.WHISPER_BATCH_SIZE)
+    # mlx_whisper caches the loaded model between calls. Each 30 second window
+    # is decoded independently so one bad window cannot derail the rest of a
+    # long lecture.
+    raw = mlx_whisper.transcribe(
+        audio,
+        path_or_hf_repo=settings.WHISPER_MODEL_PATH,
+        condition_on_previous_text=False,
+    )
     language = raw["language"]
+    segments = [
+        {"start": segment["start"], "end": segment["end"], "text": segment["text"]}
+        for segment in raw["segments"]
+    ]
     align_model, metadata = whisperx.load_align_model(
         language_code=language,
-        device=settings.WHISPER_DEVICE,
+        device=ALIGN_DEVICE,
     )
     try:
         aligned: AlignedTranscriptionResult = whisperx.align(
-            raw["segments"],
+            segments,
             align_model,
             metadata,
             audio,
-            settings.WHISPER_DEVICE,
+            ALIGN_DEVICE,
             return_char_alignments=False,
         )
     finally:
         del align_model
         gc.collect()
-        if torch.cuda.is_available():
-            torch.cuda.empty_cache()
 
     words = _ensure_all_words_have_timestamps(aligned)
     aligned["language"] = language

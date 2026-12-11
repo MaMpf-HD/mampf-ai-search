@@ -1,0 +1,8 @@
+fastapi
+mlx-whisper
+pydantic-settings
+python-multipart
+torch
+torchaudio
+uvicorn[standard]
+whisperx

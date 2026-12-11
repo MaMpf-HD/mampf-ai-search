@@ -62,6 +62,9 @@ def _request_transcription(audio_path: Path) -> tuple[List[SingleWordSegmentSche
                 f"{base_url}/result/{job_id}",
                 timeout=settings.WHISPER_REQUEST_TIMEOUT,
             )
+            # The service keeps jobs in memory only, so a restart loses them for good.
+            if response.status_code == 404:
+                raise TranscriptionError(f"Whisper service lost job {job_id}, probably by restarting")
             response.raise_for_status()
             result = response.json()
         except (httpx.HTTPError, ValueError) as exc:
