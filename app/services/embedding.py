@@ -39,7 +39,7 @@ def embed_lesson(chunks: List[Chunk]) -> List[ChunkWithEmbedding]:
         batch_texts = chunk_texts[i: i + settings.EMBEDDING_BATCH_SIZE]
         batch_chunks = chunks[i: i + settings.EMBEDDING_BATCH_SIZE]
 
-        sorted_embeddings = _embed_texts(tuple(batch_texts))
+        sorted_embeddings = _embed_texts(settings.EMBEDDING_MODEL_NAME, tuple(batch_texts))
 
         for embedding, chunk in zip(sorted_embeddings, batch_chunks):
             chunk_with_embedding = ChunkWithEmbedding(
@@ -51,11 +51,12 @@ def embed_lesson(chunks: List[Chunk]) -> List[ChunkWithEmbedding]:
     return chunks_with_embedding
 
 
+# The model is an argument so that it is part of the cache key.
 @cached("embeddings")
-def _embed_texts(batch_texts: tuple[str, ...]) -> list[list[float]]:
+def _embed_texts(model: str, batch_texts: tuple[str, ...]) -> list[list[float]]:
     try:
         response = get_embedding_client().embeddings.create(
-            model=settings.EMBEDDING_MODEL_NAME,
+            model=model,
             input=list(batch_texts),
             timeout=settings.EMBEDDING_BATCH_TIMEOUT,
         )

@@ -1,11 +1,22 @@
 # Dependency locks
 
-`runtime.in` contains the direct dependencies installed in the production CPU
-image. `dev.in` adds the local test and lint tools. The corresponding `.txt`
-files are complete, hashed locks generated with Python 3.11 and pip-tools
-7.5.1.
+All `.txt` files in this directory are complete, hashed locks. Edit the `.in`
+files and regenerate; never edit a lock by hand.
 
-Regenerate both locks from the repository root with:
+The project's Python version is defined in `.python-version` at the repository
+root. CI and `uv venv` read it from there. The Docker base images and the lock
+commands below cannot, so change them together with that file.
+
+| Input | Lock | Installed by |
+| --- | --- | --- |
+| `runtime.in` | `runtime.txt` | production CPU image (API and worker) |
+| `dev.in` | `dev.txt` | CI: `runtime.in` plus test and lint tools |
+| `whisper.in` | `whisper.txt` | whisper and reranker servers, natively on Apple Silicon |
+
+## Runtime and dev
+
+Generated with Python 3.11 and pip-tools 7.5.1. Regenerate both from the
+repository root with:
 
 ```bash
 docker run --rm \
@@ -21,5 +32,17 @@ docker run --rm \
       --output-file=requirements/dev.txt requirements/dev.in'
 ```
 
-Regenerate and review the locks whenever a direct dependency or the production
-Python version changes.
+## Whisper server
+
+The whisper server runs natively on Apple Silicon and uses MLX, so its lock is
+resolved for macOS only. pip-tools only resolves for the platform it runs on,
+so this lock is generated with uv (0.13.6), which can resolve for another
+platform. `uv pip compile` does not read `.python-version`, so the version is
+passed explicitly.
+
+Regenerate from the repository root, on any platform:
+
+```bash
+uv pip compile --python-platform aarch64-apple-darwin --python-version 3.11 \
+  --generate-hashes --output-file requirements/whisper.txt requirements/whisper.in
+```

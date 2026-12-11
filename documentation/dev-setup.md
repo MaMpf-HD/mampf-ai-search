@@ -39,17 +39,14 @@ Copy `.env.example` to `.env` in the MampfSearch repo.
    Forwards ports 8001–8003 to `host.docker.internal` inside the
    MampfSearch containers.
 
-## GPU Host Setup
+## Model Services
 
-On the GPU server, clone MampfSearch and run:
+The model services run on a separate host that is not managed in this
+repository. For development you only need the tunnel above.
 
-```bash
-cp .env.gpu.example .env
-docker compose -f docker/compose.gpu.yml up --build
-```
-
-This starts Whisper on port 8003, the embedder on port 8001, and the reranker
-on port 8002. The GPU `.env` is separate from the laptop `.env`.
+`EMBEDDING_MODEL_NAME` must match the model the embedder serves, otherwise
+`/ready` reports the embedder as failed. Vectors of different models are not
+comparable, so after a model change every stored chunk has to be embedded again.
 
 ## How The Devcontainers Communicate
 

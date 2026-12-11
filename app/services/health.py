@@ -62,6 +62,12 @@ def _check_queue(redis_connection) -> dict[str, Any]:
 
 def _check_embedder(openai_client: OpenAI) -> dict[str, Any]:
     def probe():
+        # llama-server answers requests for any model name, so a wrong model
+        # only shows up in the list of served models.
+        served = [model.id for model in openai_client.models.list(timeout=settings.HEALTH_PROBE_TIMEOUT).data]
+        if settings.EMBEDDING_MODEL_NAME not in served:
+            raise RuntimeError(f"Embedder serves {served}, expected {settings.EMBEDDING_MODEL_NAME!r}")
+
         openai_client.embeddings.create(
             model=settings.EMBEDDING_MODEL_NAME,
             input=["health"],

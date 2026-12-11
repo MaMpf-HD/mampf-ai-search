@@ -1,7 +1,10 @@
+from types import SimpleNamespace
+
 import pytest
 
 from app.core.config import get_settings
 from app.utils.caching import cached
+from app.services import embedding
 from app.services.chunking import chunk_lesson
 from app.services.transcript_store import load_transcript, save_transcript, vtt_path
 
@@ -42,6 +45,33 @@ def test_cache_hit_in_dev_and_bypass_in_prod(monkeypatch, tmp_path):
     monkeypatch.setattr(settings, "DEVELOPMENT", False)
     assert remote("cached") == {"value": "cached"}
     assert calls == ["cached", "cached"]
+
+
+@pytest.mark.offline
+def test_embedding_cache_is_separate_per_model(monkeypatch, tmp_path):
+    settings = get_settings()
+    monkeypatch.setattr(settings, "DEVELOPMENT", True)
+    monkeypatch.setattr(settings, "CACHE_DIR", tmp_path)
+
+    requested_models = []
+
+    def create(model, input, timeout):
+        requested_models.append(model)
+        vector = [float(len(requested_models))]
+        return SimpleNamespace(data=[SimpleNamespace(index=i, embedding=vector) for i in range(len(input))])
+
+    client = SimpleNamespace(embeddings=SimpleNamespace(create=create))
+    monkeypatch.setattr(embedding, "get_embedding_client", lambda: client)
+    chunks = chunk_lesson(_words(), "en", target_chunk_size=2, max_chunk_size=3, overlap_chunk_size=1)
+
+    def first_vector(model):
+        monkeypatch.setattr(settings, "EMBEDDING_MODEL_NAME", model)
+        return embedding.embed_lesson(chunks)[0].vector
+
+    assert first_vector("model-a") == [1.0]
+    assert first_vector("model-a") == [1.0]
+    assert first_vector("model-b") == [2.0]
+    assert requested_models == ["model-a", "model-b"]
 
 
 @pytest.mark.offline

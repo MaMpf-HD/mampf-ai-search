@@ -1,3 +1,5 @@
+from types import SimpleNamespace
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -18,6 +20,22 @@ def test_health_liveness():
     response = TestClient(app).get("/health")
     assert response.status_code == 200
     assert response.json() == {"status": "ok"}
+
+
+@pytest.mark.offline
+@pytest.mark.parametrize(("served", "ok"), [("expected-model", True), ("other-model", False)])
+def test_embedder_check_requires_the_configured_model(monkeypatch, served, ok):
+    monkeypatch.setattr(health.settings, "EMBEDDING_MODEL_NAME", "expected-model")
+    client = SimpleNamespace(
+        models=SimpleNamespace(list=lambda timeout: SimpleNamespace(data=[SimpleNamespace(id=served)])),
+        embeddings=SimpleNamespace(create=lambda **kwargs: None),
+    )
+
+    result = health._check_embedder(client)
+
+    assert result["ok"] is ok
+    if not ok:
+        assert "other-model" in result["error"]
 
 
 @pytest.mark.offline
