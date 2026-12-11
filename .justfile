@@ -51,13 +51,12 @@ export-seed:
 api-shell:
     docker compose -f docker/compose.dev.yml exec api bash
 
+# Deletes all indexed data and recreates an empty database from the committed migrations
 database-reset:
     docker compose -f docker/compose.dev.yml exec db psql -U mampf -d postgres -c "DROP DATABASE mampfsearch WITH (FORCE);"
     docker compose -f docker/compose.dev.yml exec db psql -U mampf -d postgres -c "CREATE DATABASE mampfsearch OWNER mampf;"
     docker compose -f docker/compose.dev.yml exec -T db psql -U mampf -d mampfsearch < docker/init.sql
-    rm -rf alembic/versions/*.py
-    just database-update "init"
-    just database-migrate
+    docker compose -f docker/compose.dev.yml exec api alembic upgrade head
 
 database-update message="update":
     docker compose -f docker/compose.dev.yml run --rm api alembic revision --autogenerate -m "{{message}}"
