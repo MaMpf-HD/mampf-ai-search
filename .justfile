@@ -12,7 +12,7 @@ logs service="api worker":
     docker compose -f docker/compose.dev.yml logs -f {{service}}
 
 tunnel remote:
-    ssh -L 0.0.0.0:8001:127.0.0.1:8001 -L 0.0.0.0:8002:127.0.0.1:8002 -L 0.0.0.0:8003:127.0.0.1:8003 {{remote}}
+    ssh -L 0.0.0.0:8001:10.44.0.15:8001 -L 0.0.0.0:8002:10.44.0.15:8002 -L 0.0.0.0:8003:10.44.0.15:8003 {{remote}}
 
 test:
     #!/usr/bin/env bash
