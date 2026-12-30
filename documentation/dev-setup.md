@@ -38,6 +38,9 @@ Copy `.env.example` to `.env` in the MampfSearch repo.
 
    Forwards ports 8001–8003 to `host.docker.internal` inside the
    MampfSearch containers.
+   On the GPU host, the model servers listen only on its WireGuard address
+   `10.44.0.15`, so the tunnel forwards to that address, not to `127.0.0.1`.
+   Your computer does not need WireGuard.
 
 ## Model Services
 

@@ -104,6 +104,9 @@ def _download_audio(video_url: str, audio_path: Path) -> None:
     )
     command = [
         "ffmpeg", "-y",
+        # Without this, FFmpeg exits 0 when the download breaks off, and the
+        # part it got would be transcribed as the whole video.
+        "-xerror",
         "-protocol_whitelist", (
             "http,https,tcp,tls" if settings.DEVELOPMENT else "https,tcp,tls"
         ),
