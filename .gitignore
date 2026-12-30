@@ -1,6 +1,5 @@
 tests/data/*.json
 data/
-alembic/versions/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -71,6 +70,9 @@ ipython_config.py
 
 # Environments
 .env
+.env.*
+!.env.example
+!.env.*.example
 .envrc
 .venv
 env/

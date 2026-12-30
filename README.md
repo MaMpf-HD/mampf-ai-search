@@ -1,8 +1,5 @@
 # MaMpfSearch
 
-> [!WARNING]  
-> There is no stable release of MaMpfSearch yet. All development happens on the wip/mampfsearch branch, which then periodically gets merged into the staging branch and after some testing eventually in the main branch.
-
 MaMpfSearch provides hybrid search and ingestion for MaMpf lecture media.
 
 The recommended development setup runs MaMpf, the API, the CPU-only worker,
