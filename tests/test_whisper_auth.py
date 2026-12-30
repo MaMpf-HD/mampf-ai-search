@@ -2,10 +2,16 @@ import json
 import base64
 import hmac
 import hashlib
+import shutil
+import subprocess
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
 import pytest
 from unittest.mock import patch, MagicMock
 
 from app.core.config import get_settings
+from app.core.exceptions import TranscriptionError
 from app.services.whisper import _download_audio, notify_transcription_failed, upload_vtt_file
 
 
@@ -72,6 +78,41 @@ def test_download_audio_allows_only_verified_https_in_production(monkeypatch, tm
         cmd = mock_run.call_args.args[0]
         assert cmd[cmd.index("-protocol_whitelist") + 1] == "https,tcp,tls"
         assert cmd[cmd.index("-tls_verify") + 1] == "1"
+
+
+@pytest.mark.offline
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="needs ffmpeg")
+def test_download_audio_fails_when_the_download_breaks_off(monkeypatch, tmp_path):
+    settings = get_settings()
+    monkeypatch.setattr(settings, "MAMPF_API_SECRET", "test-secret-key-12345678901234567890")
+    monkeypatch.setattr(settings, "DEVELOPMENT", True)
+
+    source = tmp_path / "source.wav"
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "sine=duration=5", str(source)],
+        check=True,
+    )
+    video = source.read_bytes()
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(video)))
+            self.end_headers()
+            self.wfile.write(video if self.path == "/complete" else video[: len(video) // 2])
+
+        def log_message(self, *args):
+            pass
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        base_url = f"http://127.0.0.1:{server.server_port}"
+        try:
+            _download_audio(f"{base_url}/complete", tmp_path / "complete.wav")
+            with pytest.raises(TranscriptionError):
+                _download_audio(f"{base_url}/broken-off", tmp_path / "broken-off.wav")
+        finally:
+            server.shutdown()
 
 
 @pytest.mark.offline
